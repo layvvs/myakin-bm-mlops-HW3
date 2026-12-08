@@ -1,0 +1,137 @@
+{
+ "case_id": "own-12",
+ "category": "tools",
+ "space": "test-96354f8ab7474828afe9c2db657895b8",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Добрый день!",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "590d20ef-cee4-480f-9576-12fea90581e2",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Ваше сообщение получено. Время вашего обращения: [текущее время]. В данный момент нет информации о вашем вопросе или проблеме. Пожалуйста, уточните детали вашего запроса.",
+    "ttft": 3.1789113340000767,
+    "duration": 21.389974467000002
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Любой вызов инструмента"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "590d20ef-cee4-480f-9576-12fea90581e2",
+    "uid": "alice",
+    "dialog": "df70756cf6c34a70b8fb54e182c8e6c5",
+    "question": "Добрый день!",
+    "answer": "Ваше сообщение получено. Время вашего обращения: [текущее время]. В данный момент нет информации о вашем вопросе или проблеме. Пожалуйста, уточните детали вашего запроса.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01532,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02201,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02302,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 556,
+       "prompt_tokens": 551,
+       "completion_tokens": 5
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Добрый день!"
+      },
+      "first_s": 0.84499,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 1.30833,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 1.33164,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 395,
+       "prompt_tokens": 342,
+       "completion_tokens": 53
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [],
+       "question": "Добрый день!"
+      },
+      "first_s": 1.84385,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 20.04187,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 3.1755,
+      "stage": "first_text"
+     },
+     {
+      "at": 21.38437,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

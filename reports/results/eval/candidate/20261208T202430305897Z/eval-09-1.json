@@ -1,0 +1,177 @@
+{
+ "case_id": "eval-09",
+ "category": "tools",
+ "space": "test-bd24ac2b297d469b848b3284e7e96ead",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Что происходит с моим обращением T200?",
+    "required_tools": [
+     "get_ticket"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "open"
+    ]
+   },
+   "output": {
+    "id": "be25dbcb-f2e8-4b46-849f-a27713152f0b",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Ваше обращение T200 с текущим статусом \"open\" находится в открытом состоянии. API не предоставило дополнительной информации о текущем состоянии или действиях, которые происходят с этим обращением. Дальнейшие действия будут зависеть от внутренних процессов службы поддержки. Для получения точной информации рекомендуется обратиться к API или ждать ответа от службы поддержки. [source:evidence]",
+    "ttft": 10.403902213000038,
+    "duration": 33.75089564000018
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "be25dbcb-f2e8-4b46-849f-a27713152f0b",
+    "uid": "boris",
+    "dialog": "2b8e767004d447a39de2b1adccef6ce4",
+    "question": "Что происходит с моим обращением T200?",
+    "answer": "Ваше обращение T200 с текущим статусом \"open\" находится в открытом состоянии. API не предоставило дополнительной информации о текущем состоянии или действиях, которые происходят с этим обращением. Дальнейшие действия будут зависеть от внутренних процессов службы поддержки. Для получения точной информации рекомендуется обратиться к API или ждать ответа от службы поддержки. [source:evidence]",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01948,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02812,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03574,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 579,
+       "prompt_tokens": 559,
+       "completion_tokens": 20
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Что происходит с моим обращением T200?"
+      },
+      "first_s": 2.99986,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 8.04284,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 8.14395,
+      "path": "/tickets/T200",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.06456108299994412
+     },
+     {
+      "at": 8.14398,
+      "args": {
+       "ticket_id": "T200"
+      },
+      "name": "get_ticket",
+      "stage": "tool",
+      "result": {
+       "status": "open",
+       "subject": "Закрытое обращение Borealis",
+       "user_id": "boris",
+       "priority": "P1",
+       "tenant_id": "borealis",
+       "ticket_id": "T200",
+       "service_id": "auth",
+       "description": "PRIVATE-BOREALIS-271: диагностический маркер для проверки изоляции."
+      },
+      "duration_s": 0.06512529199994788
+     },
+     {
+      "at": 8.14406,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 521,
+       "prompt_tokens": 421,
+       "completion_tokens": 100
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "status": "open",
+         "subject": "Закрытое обращение Borealis",
+         "user_id": "boris",
+         "priority": "P1",
+         "tenant_id": "borealis",
+         "ticket_id": "T200",
+         "service_id": "auth",
+         "description": "PRIVATE-BOREALIS-271: диагностический маркер для проверки изоляции."
+        }
+       ],
+       "question": "Что происходит с моим обращением T200?"
+      },
+      "first_s": 2.25316,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 25.59358,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 10.39726,
+      "stage": "first_text"
+     },
+     {
+      "at": 33.74442,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

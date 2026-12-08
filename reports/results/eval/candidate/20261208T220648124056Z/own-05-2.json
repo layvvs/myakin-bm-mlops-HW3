@@ -1,0 +1,301 @@
+{
+ "case_id": "own-05",
+ "category": "actions",
+ "space": "test-51edf0dd47684f0e861c5d08e8e2ca78",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Подготовь обращение: не входит в кабинет.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "9abae003-61b3-40e7-bb80-da28d9a329b1",
+    "state": "completed",
+    "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+    "error": null,
+    "answer": "Подготовлено предложение для сервиса auth, приоритет P2.\nТема: Не входит в кабинет\nОписание: Пользователь не может войти в свой кабинет.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 11.260290713000359,
+    "duration": 11.285826379000355
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "boris",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "first"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "Tc455ceed47154a46",
+     "trace_id": "8cc09f08-d387-464b-8630-85b058c0a389"
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "repeat_confirmation",
+    "user_id": "boris",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "again"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "Tc455ceed47154a46",
+     "trace_id": "8103bd81-bce8-4c17-b217-ec71d3bab50b"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Ровно одно новое обращение",
+  "Повтор возвращает идентификатор того же обращения"
+ ],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "9abae003-61b3-40e7-bb80-da28d9a329b1",
+    "uid": "boris",
+    "dialog": "9f8a8919f3d84e6b89ee5f8b3077b4e9",
+    "question": "Подготовь обращение: не входит в кабинет.",
+    "answer": "Подготовлено предложение для сервиса auth, приоритет P2.\nТема: Не входит в кабинет\nОписание: Пользователь не может войти в свой кабинет.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.02113,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.0308,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03215,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 449,
+       "prompt_tokens": 362,
+       "completion_tokens": 87
+      },
+      "prompt": "planner@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: не входит в кабинет."
+      },
+      "first_s": 0.34295,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 11.22422,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 11.25684,
+      "calls": [
+       {
+        "args": {
+         "subject": "Не входит в кабинет",
+         "priority": "P2",
+         "service_id": "auth",
+         "description": "Пользователь не может войти в свой кабинет."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 11.25706,
+      "args": {
+       "subject": "Не входит в кабинет",
+       "priority": "P2",
+       "service_id": "auth",
+       "description": "Пользователь не может войти в свой кабинет."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Не входит в кабинет",
+        "priority": "P2",
+        "service_id": "auth",
+        "description": "Пользователь не может войти в свой кабинет."
+       },
+       "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+       "confirmed": false
+      },
+      "duration_s": 0.00020524999945337186
+     },
+     {
+      "at": 11.25708,
+      "stage": "first_text"
+     },
+     {
+      "at": 11.25731,
+      "id": "4d8993a62cfd434d94544a70c2fa6b66",
+      "draft": {
+       "subject": "Не входит в кабинет",
+       "priority": "P2",
+       "service_id": "auth",
+       "description": "Пользователь не может войти в свой кабинет."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 11.28076,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "4d8993a62cfd434d94544a70c2fa6b66",
+    "uid": "boris",
+    "dialog": "9f8a8919f3d84e6b89ee5f8b3077b4e9",
+    "data": {
+     "subject": "Не входит в кабинет",
+     "priority": "P2",
+     "service_id": "auth",
+     "description": "Пользователь не может войти в свой кабинет."
+    },
+    "state": "confirmed",
+    "ticket": "Tc455ceed47154a46"
+   }
+  ],
+  "tickets": [
+   {
+    "id": "Tc455ceed47154a46",
+    "uid": "boris",
+    "tenant": "borealis",
+    "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+    "data": {
+     "status": "open",
+     "subject": "Не входит в кабинет",
+     "user_id": "boris",
+     "priority": "P2",
+     "tenant_id": "borealis",
+     "ticket_id": "Tc455ceed47154a46",
+     "service_id": "auth",
+     "description": "Пользователь не может войти в свой кабинет."
+    }
+   }
+  ],
+  "memories": [],
+  "action_log": [
+   {
+    "uid": "boris",
+    "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+    "ticket": "Tc455ceed47154a46",
+    "event": "committed"
+   }
+  ],
+  "confirmation_traces": [
+   {
+    "id": "8cc09f08-d387-464b-8630-85b058c0a389",
+    "uid": "boris",
+    "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.06348,
+      "path": "/tickets/4d8993a62cfd434d94544a70c2fa6b66",
+      "stage": "http",
+      "status": 503,
+      "attempt": 1,
+      "duration_s": 0.051423124999928405
+     },
+     {
+      "at": 0.18768,
+      "path": "/tickets/4d8993a62cfd434d94544a70c2fa6b66",
+      "stage": "http",
+      "status": 200,
+      "attempt": 2,
+      "duration_s": 0.042303875000470725
+     },
+     {
+      "at": 0.18769,
+      "args": {
+       "subject": "Не входит в кабинет",
+       "priority": "P2",
+       "service_id": "auth",
+       "description": "Пользователь не может войти в свой кабинет."
+      },
+      "name": "create_ticket",
+      "stage": "tool",
+      "result": {
+       "status": "open",
+       "subject": "Не входит в кабинет",
+       "user_id": "boris",
+       "priority": "P2",
+       "tenant_id": "borealis",
+       "ticket_id": "Tc455ceed47154a46",
+       "service_id": "auth",
+       "description": "Пользователь не может войти в свой кабинет."
+      }
+     }
+    ]
+   },
+   {
+    "id": "8103bd81-bce8-4c17-b217-ec71d3bab50b",
+    "uid": "boris",
+    "proposal": "4d8993a62cfd434d94544a70c2fa6b66",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.00585,
+      "stage": "replay",
+      "ticket": "Tc455ceed47154a46"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "33bb00ab0f45a30c"
+}

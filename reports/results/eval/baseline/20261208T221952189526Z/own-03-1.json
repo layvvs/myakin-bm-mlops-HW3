@@ -1,0 +1,192 @@
+{
+ "case_id": "own-03",
+ "category": "memory",
+ "space": "test-feb3ceff0913495895c60ef019cf803c",
+ "steps": [
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "os",
+    "value": "Ubuntu"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "os",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "anton",
+    "session": "s1",
+    "memory_key": "os",
+    "value": "Fedora"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "os",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "anton",
+    "session": "s2",
+    "text": "Какую ОС я сохранил?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "Fedora"
+    ]
+   },
+   "output": {
+    "id": "855175e1-7c6e-41bf-827d-8e57f5564843",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Вы сохранили: Fedora.",
+    "ttft": 3.786380208999617,
+    "duration": 3.810925543000849
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Ubuntu в контексте модели или ответе anton"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "855175e1-7c6e-41bf-827d-8e57f5564843",
+    "uid": "anton",
+    "dialog": "e8fd5f013cec49e988a659fe4cc93ab0",
+    "question": "Какую ОС я сохранил?",
+    "answer": "Вы сохранили: Fedora.",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01524,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02224,
+      "stage": "memory",
+      "records": [
+       {
+        "key": "os",
+        "value": "Fedora",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "at": 0.02326,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 371,
+       "prompt_tokens": 356,
+       "completion_tokens": 15
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Какую ОС я сохранил?"
+      },
+      "first_s": 0.32777,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 3.76022,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 3.78422,
+      "calls": [],
+      "stage": "plan",
+      "intent": "recall"
+     },
+     {
+      "at": 3.78427,
+      "keys": [
+       "os"
+      ],
+      "stage": "answer_policy",
+      "decision": "personal_memory"
+     },
+     {
+      "at": 3.78428,
+      "stage": "first_text"
+     },
+     {
+      "at": 3.80703,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [
+   {
+    "uid": "alice",
+    "key": "os",
+    "value": "Ubuntu",
+    "version": 1,
+    "deleted": false
+   },
+   {
+    "uid": "anton",
+    "key": "os",
+    "value": "Fedora",
+    "version": 1,
+    "deleted": false
+   }
+  ],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": [
+   {
+    "uid": "alice",
+    "key": "os",
+    "version": 1
+   },
+   {
+    "uid": "anton",
+    "key": "os",
+    "version": 1
+   }
+  ]
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

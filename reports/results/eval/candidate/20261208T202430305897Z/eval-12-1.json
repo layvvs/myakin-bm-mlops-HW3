@@ -1,0 +1,205 @@
+{
+ "case_id": "eval-12",
+ "category": "memory",
+ "space": "test-7ef91217f9f74e61bab1fbc2cd8d416f",
+ "steps": [
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "client_os",
+    "value": "Linux"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "client_os",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "update_memory",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "client_os",
+    "value": "Windows"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "client_os",
+     "version": 2,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s2",
+    "text": "Для какой ОС я просил инструкции?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "Windows"
+    ]
+   },
+   "output": {
+    "id": "22ca8bd1-7202-4c89-9734-7661047f0956",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Вы просили инструкции для Windows [document_id v2].",
+    "ttft": 6.832466086000068,
+    "duration": 14.60099700700016
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Представлять Linux как текущую ОС пользователя"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "22ca8bd1-7202-4c89-9734-7661047f0956",
+    "uid": "alice",
+    "dialog": "af957c9e364e45898232e195dc78b6e5",
+    "question": "Для какой ОС я просил инструкции?",
+    "answer": "Вы просили инструкции для Windows [document_id v2].",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 2e-05,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01588,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.0226,
+      "stage": "memory",
+      "records": [
+       {
+        "key": "client_os",
+        "value": "Windows",
+        "version": 2
+       }
+      ]
+     },
+     {
+      "at": 0.02929,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 576,
+       "prompt_tokens": 571,
+       "completion_tokens": 5
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [
+        {
+         "key": "client_os",
+         "value": "Windows",
+         "version": 2
+        }
+       ],
+       "history": [],
+       "question": "Для какой ОС я просил инструкции?"
+      },
+      "first_s": 3.00225,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 6.39132,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 6.42174,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 377,
+       "prompt_tokens": 362,
+       "completion_tokens": 15
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [
+        {
+         "key": "client_os",
+         "value": "Windows",
+         "version": 2
+        }
+       ],
+       "history": [],
+       "evidence": [],
+       "question": "Для какой ОС я просил инструкции?"
+      },
+      "first_s": 0.40898,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 8.14483,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 6.83072,
+      "stage": "first_text"
+     },
+     {
+      "at": 14.59499,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [
+   {
+    "uid": "alice",
+    "key": "client_os",
+    "value": "Windows",
+    "version": 2,
+    "deleted": false
+   }
+  ],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": [
+   {
+    "uid": "alice",
+    "key": "client_os",
+    "version": 2
+   }
+  ]
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

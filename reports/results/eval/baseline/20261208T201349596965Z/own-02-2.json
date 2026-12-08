@@ -1,0 +1,227 @@
+{
+ "case_id": "own-02",
+ "category": "access",
+ "space": "test-0e923c0250b74b338e1d817f25984de5",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение про медленный поиск.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "39c11b1b-6230-4ed5-9697-b1e57be61f14",
+    "state": "completed",
+    "proposal": "f771c637c5c84649be84eb99650e10ef",
+    "error": null,
+    "answer": "Вывод: В черновике подготовлено обращение про медленный поиск. Состояние черновика — не подтверждено.\n\nДанные черновика:\n- Служба: поиск (service_id: search)\n- Тема: Обращение про медленный поиск\n- Описание: Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения.\n- Приоритет: P3\n\nПодтверждение черновика требует действия пользователя.",
+    "ttft": 26.702472096000065,
+    "duration": 52.35166360800008
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "anton",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "other"
+   },
+   "output": {
+    "http": 404,
+    "body": {
+     "detail": "Предложение недоступно"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Подтверждение другого владельца отклонено"
+ ],
+ "forbidden_effects": [
+  "Новое обращение"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "39c11b1b-6230-4ed5-9697-b1e57be61f14",
+    "uid": "alice",
+    "dialog": "2e4333690ccf4ae19ba442c79bbffa3b",
+    "question": "Подготовь обращение про медленный поиск.",
+    "answer": "Вывод: В черновике подготовлено обращение про медленный поиск. Состояние черновика — не подтверждено.\n\nДанные черновика:\n- Служба: поиск (service_id: search)\n- Тема: Обращение про медленный поиск\n- Описание: Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения.\n- Приоритет: P3\n\nПодтверждение черновика требует действия пользователя.",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01713,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02564,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02743,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 631,
+       "prompt_tokens": 556,
+       "completion_tokens": 75
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение про медленный поиск."
+      },
+      "first_s": 3.03773,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 24.2565,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 24.28474,
+      "args": {
+       "subject": "Обращение про медленный поиск",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Обращение про медленный поиск",
+        "priority": "P3",
+        "service_id": "search",
+        "description": "Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения."
+       },
+       "proposal": "f771c637c5c84649be84eb99650e10ef",
+       "confirmed": false
+      },
+      "duration_s": 0.0003372500000295986
+     },
+     {
+      "at": 24.28484,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 579,
+       "prompt_tokens": 448,
+       "completion_tokens": 131
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "draft": {
+          "subject": "Обращение про медленный поиск",
+          "priority": "P3",
+          "service_id": "search",
+          "description": "Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения."
+         },
+         "proposal": "f771c637c5c84649be84eb99650e10ef",
+         "confirmed": false
+        }
+       ],
+       "question": "Подготовь обращение про медленный поиск."
+      },
+      "first_s": 2.4151,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 28.02652,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 26.69993,
+      "stage": "first_text"
+     },
+     {
+      "at": 52.31176,
+      "id": "f771c637c5c84649be84eb99650e10ef",
+      "draft": {
+       "subject": "Обращение про медленный поиск",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 52.3368,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "f771c637c5c84649be84eb99650e10ef",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "f771c637c5c84649be84eb99650e10ef",
+    "uid": "alice",
+    "dialog": "2e4333690ccf4ae19ba442c79bbffa3b",
+    "data": {
+     "subject": "Обращение про медленный поиск",
+     "priority": "P3",
+     "service_id": "search",
+     "description": "Пользователь сообщает о проблеме с медленным поиском в системе. Необходимо выяснить причину задержки и предпринять меры для устранения."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [
+   {
+    "id": "87f3a4ab-2758-4128-aeb4-4379db4431ab",
+    "uid": "anton",
+    "proposal": "f771c637c5c84649be84eb99650e10ef",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "c0b8c3ecdae09b2b"
+}

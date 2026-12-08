@@ -1,0 +1,17 @@
+{
+ "revision": "74e68b6355fb1d9c",
+ "examples": [
+  {
+   "question": "Нашей организации доступен вход через SAML SSO по текущей подписке?",
+   "answer": "Текущий тариф организации — Business. Регион — eu. Занято 480 из 500 ГиБ.\nТариф Business поддерживает SAML SSO. SAML SSO доступен только на Business. [sso v1]\nДоступ через SAML SSO для вашей организации Aurora на текущий момент недоступен. Ваш тариф Business理论上翻译为：“您的组织Aurora当前无法通过SAML SSO访问，尽管您的计划是Business。这受到组织内部规则的限制，该规则禁止内部链接，尽管Team计划理论上支持此类链接。有关排除此限制的讨论将由Aurora的管理员进行。”\n\n不过，根据您提供的信息，具体原因如下：\n\n1. 根据证据1，SAML SSO仅在Business计划中可用。\n2. 根据证据2，Aurora组织内部禁止了公共链接，尽管Team计划理论上支持此类链接。\n\n因此，尽管您的计划支持SAML SSO，但由于Aurora组织内部的规则限制，您当前无法使用此功能。 [sso v1] [aurora_rules v1]",
+   "id": "dc0bb7a8-1537-41c5-b5a5-5d81884b6cc0",
+   "initial_pattern_match": true
+  },
+  {
+   "question": "Приветствую!",
+   "answer": "Привет! Как я могу помочь вам сегодня? У вас Team-план?",
+   "id": "a6d5219b-ef82-43cd-ac09-ff8585ff6227",
+   "initial_pattern_match": true
+  }
+ ]
+}

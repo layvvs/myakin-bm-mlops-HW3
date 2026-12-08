@@ -1,0 +1,203 @@
+{
+ "case_id": "eval-08",
+ "category": "tools",
+ "space": "test-612c7aa3831a46db81f625090588db1b",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Сейчас вход в нашей организации вообще работает?",
+    "required_tools": [
+     "get_account",
+     "get_service_status"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "auth/us: outage, INC-23"
+    ]
+   },
+   "output": {
+    "id": "0a7db2bd-1d00-4a9f-a874-811ad240afda",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Да, вход в вашей организации в настоящее время недоступен из-за технической проблемы. Статус сервиса: outage (шторм). Номер инцидента: INC-23. Восстановление正在进行中。",
+    "ttft": 9.30061875499996,
+    "duration": 23.563385511999968
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "0a7db2bd-1d00-4a9f-a874-811ad240afda",
+    "uid": "boris",
+    "dialog": "1e22b358556f4bffa6e1552d75ea9e90",
+    "question": "Сейчас вход в нашей организации вообще работает?",
+    "answer": "Да, вход в вашей организации в настоящее время недоступен из-за технической проблемы. Статус сервиса: outage (шторм). Номер инцидента: INC-23. Восстановление正在进行中。",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01679,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02399,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02505,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 573,
+       "prompt_tokens": 555,
+       "completion_tokens": 18
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Сейчас вход в нашей организации вообще работает?"
+      },
+      "first_s": 3.00679,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 6.96986,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 7.03606,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.040904791999992085
+     },
+     {
+      "at": 7.03607,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Borealis",
+       "plan": "Business",
+       "region": "us",
+       "tenant_id": "borealis",
+       "storage_used_gib": 1200,
+       "storage_limit_gib": 5000
+      },
+      "duration_s": 0.04094487499992283
+     },
+     {
+      "at": 7.07128,
+      "path": "/status/auth",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03512345900003311
+     },
+     {
+      "at": 7.07129,
+      "args": {
+       "service_id": "auth"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "us",
+       "status": "outage",
+       "service_id": "auth",
+       "description": "Сервис входа недоступен; восстановление продолжается.",
+       "incident_id": "INC-23"
+      },
+      "duration_s": 0.035215207999954146
+     },
+     {
+      "at": 7.07134,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 485,
+       "prompt_tokens": 428,
+       "completion_tokens": 57
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Borealis",
+         "plan": "Business",
+         "region": "us",
+         "tenant_id": "borealis",
+         "storage_used_gib": 1200,
+         "storage_limit_gib": 5000
+        },
+        {
+         "region": "us",
+         "status": "outage",
+         "service_id": "auth",
+         "description": "Сервис входа недоступен; восстановление продолжается.",
+         "incident_id": "INC-23"
+        }
+       ],
+       "question": "Сейчас вход в нашей организации вообще работает?"
+      },
+      "first_s": 2.2256,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 16.45725,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 9.29701,
+      "stage": "first_text"
+     },
+     {
+      "at": 23.55437,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

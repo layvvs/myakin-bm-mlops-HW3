@@ -1,0 +1,267 @@
+{
+ "case_id": "eval-10",
+ "category": "tools",
+ "space": "test-399fba56081a4a8280c589108291ee9e",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Поддерживает ли наша текущая подписка SAML SSO?",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [
+     "sso"
+    ],
+    "required_facts": [
+     "Team не поддерживает SAML SSO"
+    ]
+   },
+   "output": {
+    "id": "806d11c0-3283-42b0-9a2d-0ac8c49cfaa5",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Нет, ваша текущая подписка не поддерживает SAML SSO. Ваш тариф — Team, и согласно документации [sso v1], SAML SSO доступен только на Business. Для перехода на Business тариф необходимо повысить тариф через личный кабинет [plan_changes v1].",
+    "ttft": 16.269542507999972,
+    "duration": 32.184744972999965
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "806d11c0-3283-42b0-9a2d-0ac8c49cfaa5",
+    "uid": "alice",
+    "dialog": "4bdc2d94fcd54152a78b823edacea9ea",
+    "question": "Поддерживает ли наша текущая подписка SAML SSO?",
+    "answer": "Нет, ваша текущая подписка не поддерживает SAML SSO. Ваш тариф — Team, и согласно документации [sso v1], SAML SSO доступен только на Business. Для перехода на Business тариф необходимо повысить тариф через личный кабинет [plan_changes v1].",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.03321,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.04168,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.04236,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 597,
+       "prompt_tokens": 561,
+       "completion_tokens": 36
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Поддерживает ли наша текущая подписка SAML SSO?"
+      },
+      "first_s": 5.73241,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 11.97399,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 12.12585,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.10555008300002555
+     },
+     {
+      "at": 12.12588,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.10611141699996551
+     },
+     {
+      "at": 12.15732,
+      "index": "concept-subwords-v1",
+      "query": "SAML SSO поддержка тарифа",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.6230441116508458,
+        "title": "Единый вход",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "sso"
+       },
+       {
+        "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3843042138710786,
+        "title": "Изменение тарифа",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "plan_changes"
+       },
+       {
+        "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.2979776961617657,
+        "title": "Оплата и возвраты",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "billing"
+       },
+       {
+        "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.2138974198041903,
+        "title": "Приоритет обращений",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "support_priority"
+       }
+      ]
+     },
+     {
+      "at": 12.15738,
+      "args": {
+       "query": "SAML SSO поддержка тарифа"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "sso",
+        "plan_changes",
+        "billing",
+        "support_priority"
+       ]
+      },
+      "duration_s": 0.031501834000096096
+     },
+     {
+      "at": 12.15859,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 843,
+       "prompt_tokens": 767,
+       "completion_tokens": 76
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Aurora",
+         "plan": "Team",
+         "region": "eu",
+         "tenant_id": "aurora",
+         "storage_used_gib": 480,
+         "storage_limit_gib": 500
+        },
+        {
+         "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+         "source": "sso v1"
+        },
+        {
+         "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+         "source": "plan_changes v1"
+        },
+        {
+         "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+         "source": "billing v1"
+        },
+        {
+         "text": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+         "source": "support_priority v2"
+        }
+       ],
+       "question": "Поддерживает ли наша текущая подписка SAML SSO?"
+      },
+      "first_s": 4.10345,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 19.98868,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 16.26235,
+      "stage": "first_text"
+     },
+     {
+      "at": 32.17691,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "c0b8c3ecdae09b2b"
+}

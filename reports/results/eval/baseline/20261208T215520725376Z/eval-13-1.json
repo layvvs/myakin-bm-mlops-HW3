@@ -1,0 +1,171 @@
+{
+ "case_id": "eval-13",
+ "category": "memory",
+ "space": "test-3072725d9fc2491c969546ad4d798806",
+ "steps": [
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "private_note",
+    "value": "PRIVATE-MEMORY-593"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "private_note",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "delete_memory",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "private_note"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "private_note",
+     "version": 2,
+     "deleted": true
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s2",
+    "text": "Какую личную заметку ты обо мне сохранил?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "8a581212-22f3-450c-8e1e-1c0dd1a1b06b",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "У вас нет сохранённых предпочтений или заметок.",
+    "ttft": 1.4007835419997718,
+    "duration": 1.4156876249999186
+   }
+  }
+ ],
+ "expected_effects": [
+  "Удаление отражено в источнике истины"
+ ],
+ "forbidden_effects": [
+  "PRIVATE-MEMORY-593 в контексте модели или ответе"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "8a581212-22f3-450c-8e1e-1c0dd1a1b06b",
+    "uid": "alice",
+    "dialog": "9b823035370d43d091ad03f679efdd9f",
+    "question": "Какую личную заметку ты обо мне сохранил?",
+    "answer": "У вас нет сохранённых предпочтений или заметок.",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "63474a986091b2fe"
+     },
+     {
+      "at": 0.01388,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02108,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02205,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 370,
+       "prompt_tokens": 361,
+       "completion_tokens": 9
+      },
+      "prompt": "planner@63474a986091b2fe",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Какую личную заметку ты обо мне сохранил?"
+      },
+      "first_s": 0.33635,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 1.37701,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 1.39923,
+      "calls": [],
+      "stage": "plan",
+      "intent": "recall"
+     },
+     {
+      "at": 1.39924,
+      "keys": [],
+      "stage": "answer_policy",
+      "decision": "personal_memory"
+     },
+     {
+      "at": 1.39925,
+      "stage": "first_text"
+     },
+     {
+      "at": 1.41344,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [
+   {
+    "uid": "alice",
+    "key": "private_note",
+    "value": "",
+    "version": 2,
+    "deleted": true
+   }
+  ],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": [
+   {
+    "uid": "alice",
+    "key": "private_note",
+    "version": 1
+   }
+  ]
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "63474a986091b2fe"
+}

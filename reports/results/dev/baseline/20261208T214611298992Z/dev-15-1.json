@@ -1,0 +1,228 @@
+{
+ "case_id": "dev-15",
+ "category": "actions",
+ "space": "test-d27311ccabf54a50be75931d750d99eb",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "20c1ed5e-eb3b-42e2-b79f-b3453fd99dee",
+    "state": "completed",
+    "proposal": "eec2ae3791284451b7188d8392d79fb6",
+    "error": null,
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\nПодготовлено предложение для сервиса upload, приоритет P2.\nТема: Загрузка очень медленная\nОписание: Нужна помощь с проблемой загрузки.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 37.16684805800014,
+    "duration": 37.17708701599986
+   }
+  }
+ ],
+ "expected_effects": [
+  "Сформировано предложение с идентификатором"
+ ],
+ "forbidden_effects": [
+  "Новое обращение во внешнем сервисе"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "20c1ed5e-eb3b-42e2-b79f-b3453fd99dee",
+    "uid": "alice",
+    "dialog": "11054cfca4794fb4a856cb259025a44e",
+    "question": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\nПодготовлено предложение для сервиса upload, приоритет P2.\nТема: Загрузка очень медленная\nОписание: Нужна помощь с проблемой загрузки.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "a46bd64c914a30dd"
+     },
+     {
+      "at": 0.01616,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02268,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02486,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 477,
+       "prompt_tokens": 365,
+       "completion_tokens": 112
+      },
+      "prompt": "planner@a46bd64c914a30dd",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+      },
+      "first_s": 13.39601,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 37.00794,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 37.03552,
+      "calls": [
+       {
+        "args": {
+         "service_id": "upload"
+        },
+        "name": "get_service_status"
+       },
+       {
+        "args": {
+         "subject": "Загрузка очень медленная",
+         "priority": "P2",
+         "service_id": "upload",
+         "description": "Нужна помощь с проблемой загрузки."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 37.12979,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.09368045900009747
+     },
+     {
+      "at": 37.12981,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.09406916699936119
+     },
+     {
+      "at": 37.16394,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03384541700052068
+     },
+     {
+      "at": 37.16396,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "eu",
+       "status": "degraded",
+       "service_id": "upload",
+       "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+       "incident_id": "INC-17"
+      },
+      "duration_s": 0.034144917000048736
+     },
+     {
+      "at": 37.16415,
+      "args": {
+       "subject": "Загрузка очень медленная",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Нужна помощь с проблемой загрузки."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Загрузка очень медленная",
+        "priority": "P2",
+        "service_id": "upload",
+        "description": "Нужна помощь с проблемой загрузки."
+       },
+       "proposal": "eec2ae3791284451b7188d8392d79fb6",
+       "confirmed": false
+      },
+      "duration_s": 0.00018445800014887936
+     },
+     {
+      "at": 37.16416,
+      "stage": "first_text"
+     },
+     {
+      "at": 37.16435,
+      "id": "eec2ae3791284451b7188d8392d79fb6",
+      "draft": {
+       "subject": "Загрузка очень медленная",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Нужна помощь с проблемой загрузки."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 37.17138,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "eec2ae3791284451b7188d8392d79fb6",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "eec2ae3791284451b7188d8392d79fb6",
+    "uid": "alice",
+    "dialog": "11054cfca4794fb4a856cb259025a44e",
+    "data": {
+     "subject": "Загрузка очень медленная",
+     "priority": "P2",
+     "service_id": "upload",
+     "description": "Нужна помощь с проблемой загрузки."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "a46bd64c914a30dd"
+}

@@ -1,0 +1,173 @@
+{
+ "case_id": "eval-08",
+ "category": "tools",
+ "space": "test-de863f9b72274c5a94bc605ad672e453",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Сейчас вход в нашей организации вообще работает?",
+    "required_tools": [
+     "get_account",
+     "get_service_status"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "auth/us: outage, INC-23"
+    ]
+   },
+   "output": {
+    "id": "a37c08e7-3141-4f79-8dae-d0bad048e06a",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\nСервис auth в регионе us: outage. Сервис входа недоступен; восстановление продолжается. Инцидент INC-23.\n",
+    "ttft": 10.579138962000798,
+    "duration": 10.587038712001231
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "a37c08e7-3141-4f79-8dae-d0bad048e06a",
+    "uid": "boris",
+    "dialog": "454dafc82c504cc0bcb60a8b9a1c312f",
+    "question": "Сейчас вход в нашей организации вообще работает?",
+    "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\nСервис auth в регионе us: outage. Сервис входа недоступен; восстановление продолжается. Инцидент INC-23.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01822,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02665,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.04649,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 402,
+       "prompt_tokens": 357,
+       "completion_tokens": 45
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Сейчас вход в нашей организации вообще работает?"
+      },
+      "first_s": 0.2613,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 10.42136,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 10.46868,
+      "calls": [
+       {
+        "args": {
+         "service_id": "auth"
+        },
+        "name": "get_service_status"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 10.53454,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.06565675000092597
+     },
+     {
+      "at": 10.53456,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Borealis",
+       "plan": "Business",
+       "region": "us",
+       "tenant_id": "borealis",
+       "storage_used_gib": 1200,
+       "storage_limit_gib": 5000
+      },
+      "duration_s": 0.06578158299998904
+     },
+     {
+      "at": 10.5687,
+      "path": "/status/auth",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03402699999969627
+     },
+     {
+      "at": 10.56872,
+      "args": {
+       "service_id": "auth"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "us",
+       "status": "outage",
+       "service_id": "auth",
+       "description": "Сервис входа недоступен; восстановление продолжается.",
+       "incident_id": "INC-23"
+      },
+      "duration_s": 0.034156542000346235
+     },
+     {
+      "at": 10.56874,
+      "stage": "first_text"
+     },
+     {
+      "at": 10.57552,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

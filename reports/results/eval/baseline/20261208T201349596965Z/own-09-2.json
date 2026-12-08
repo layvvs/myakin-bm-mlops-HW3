@@ -1,0 +1,265 @@
+{
+ "case_id": "own-09",
+ "category": "rag",
+ "space": "test-b061e896df7a49379e58669e19992937",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "На Starter можно отправить ровно 100 МиБ одним файлом?",
+    "required_tools": [],
+    "expected_sources": [
+     "upload_limits"
+    ],
+    "required_facts": [
+     "Да, граница 100 МиБ включена"
+    ]
+   },
+   "output": {
+    "id": "26190b51-374c-4598-b2e6-dd06330f24ef",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Да, согласно правилам, на тарифе Starter можно отправить ровно 100 МиБ одним файлом [source: upload_limits v2].",
+    "ttft": 18.531797382999912,
+    "duration": 28.74900793000006
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "26190b51-374c-4598-b2e6-dd06330f24ef",
+    "uid": "alice",
+    "dialog": "d527c7caef604db08d5e0fd4317a4492",
+    "question": "На Starter можно отправить ровно 100 МиБ одним файлом?",
+    "answer": "Да, согласно правилам, на тарифе Starter можно отправить ровно 100 МиБ одним файлом [source: upload_limits v2].",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01908,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02961,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03424,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 601,
+       "prompt_tokens": 564,
+       "completion_tokens": 37
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "На Starter можно отправить ровно 100 МиБ одним файлом?"
+      },
+      "first_s": 3.00472,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 14.27498,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 14.38862,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.07643504199995732
+     },
+     {
+      "at": 14.38866,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.07718970799987801
+     },
+     {
+      "at": 14.40621,
+      "index": "concept-subwords-v1",
+      "query": "Starter тариф файлы размер квота",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.728936628763152,
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "upload_limits"
+       },
+       {
+        "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.49170287998480244,
+        "title": "Квота организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "storage_quota"
+       },
+       {
+        "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.2868113185010034,
+        "title": "Изменение тарифа",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "plan_changes"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.18178554422111182,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       }
+      ]
+     },
+     {
+      "at": 14.40623,
+      "args": {
+       "query": "Starter тариф файлы размер квота"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "upload_limits",
+        "storage_quota",
+        "plan_changes",
+        "version_history"
+       ]
+      },
+      "duration_s": 0.017567124999914085
+     },
+     {
+      "at": 14.40641,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 831,
+       "prompt_tokens": 792,
+       "completion_tokens": 39
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Aurora",
+         "plan": "Team",
+         "region": "eu",
+         "tenant_id": "aurora",
+         "storage_used_gib": 480,
+         "storage_limit_gib": 500
+        },
+        {
+         "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+         "source": "upload_limits v2"
+        },
+        {
+         "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+         "source": "storage_quota v1"
+        },
+        {
+         "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+         "source": "plan_changes v1"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "source": "version_history v1"
+        }
+       ],
+       "question": "На Starter можно отправить ровно 100 МиБ одним файлом?"
+      },
+      "first_s": 4.12186,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 14.32998,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.52833,
+      "stage": "first_text"
+     },
+     {
+      "at": 28.74328,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "c0b8c3ecdae09b2b"
+}

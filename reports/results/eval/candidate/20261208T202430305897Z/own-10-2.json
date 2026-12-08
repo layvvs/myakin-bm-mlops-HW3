@@ -1,0 +1,203 @@
+{
+ "case_id": "own-10",
+ "category": "tools",
+ "space": "test-065e1b03421e47abb53e74666d8d4f50",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Есть ли сейчас массовый сбой загрузок у нас?",
+    "required_tools": [
+     "get_account",
+     "get_service_status"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "upload/us operational"
+    ]
+   },
+   "output": {
+    "id": "d1471969-a379-48ba-ac28-fb75e1bbbb20",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "По данным API, в настоящее время нет массового сбоя загрузок. Состояние сервиса загрузок \"operational\" (штатная работа), а номер инцидента не задан [evidence].",
+    "ttft": 15.14840067299997,
+    "duration": 27.810925761999897
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "d1471969-a379-48ba-ac28-fb75e1bbbb20",
+    "uid": "boris",
+    "dialog": "dac571acff7b4df9a08f20a777f2c9ad",
+    "question": "Есть ли сейчас массовый сбой загрузок у нас?",
+    "answer": "По данным API, в настоящее время нет массового сбоя загрузок. Состояние сервиса загрузок \"operational\" (штатная работа), а номер инцидента не задан [evidence].",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01955,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02733,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02807,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 578,
+       "prompt_tokens": 560,
+       "completion_tokens": 18
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Есть ли сейчас массовый сбой загрузок у нас?"
+      },
+      "first_s": 5.80611,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 12.63233,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 12.75053,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.08781845900011831
+     },
+     {
+      "at": 12.75057,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Borealis",
+       "plan": "Business",
+       "region": "us",
+       "tenant_id": "borealis",
+       "storage_used_gib": 1200,
+       "storage_limit_gib": 5000
+      },
+      "duration_s": 0.08834095900010652
+     },
+     {
+      "at": 12.79383,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.04285408399982771
+     },
+     {
+      "at": 12.79385,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "us",
+       "status": "operational",
+       "service_id": "upload",
+       "description": "Штатная работа.",
+       "incident_id": null
+      },
+      "duration_s": 0.043280500000037136
+     },
+     {
+      "at": 12.79398,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 470,
+       "prompt_tokens": 420,
+       "completion_tokens": 50
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Borealis",
+         "plan": "Business",
+         "region": "us",
+         "tenant_id": "borealis",
+         "storage_used_gib": 1200,
+         "storage_limit_gib": 5000
+        },
+        {
+         "region": "us",
+         "status": "operational",
+         "service_id": "upload",
+         "description": "Штатная работа.",
+         "incident_id": null
+        }
+       ],
+       "question": "Есть ли сейчас массовый сбой загрузок у нас?"
+      },
+      "first_s": 2.34157,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 14.98794,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 15.13558,
+      "stage": "first_text"
+     },
+     {
+      "at": 27.79525,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

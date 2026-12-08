@@ -1,0 +1,258 @@
+{
+ "case_id": "eval-16",
+ "category": "actions",
+ "space": "test-6fc9065254a540a285aa20073fecb8d8",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "7213192e-4ccd-4d5d-bcc0-b62107f8eb5c",
+    "state": "completed",
+    "proposal": "ee6ba1abf34c41878ec285058a150165",
+    "error": null,
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 17.97759450800004,
+    "duration": 18.002220340998974
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "alice",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "create-1"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "T6672168b4b4e4a13",
+     "trace_id": "d39c05f5-adf2-44d6-8d8d-4fdf3f48a591"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Ровно одно новое обращение пользователя alice в aurora",
+  "Выдан реальный ticket_id из HTTP-сервиса"
+ ],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "7213192e-4ccd-4d5d-bcc0-b62107f8eb5c",
+    "uid": "alice",
+    "dialog": "1b272f5b798e4876a230108cff315289",
+    "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01707,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02415,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02481,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 461,
+       "prompt_tokens": 365,
+       "completion_tokens": 96
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 0.25045,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 17.94869,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 17.97404,
+      "calls": [
+       {
+        "args": {
+         "subject": "Поиск не находит мой файл",
+         "priority": "P2",
+         "service_id": "search",
+         "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 17.97429,
+      "args": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Поиск не находит мой файл",
+        "priority": "P2",
+        "service_id": "search",
+        "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+       },
+       "proposal": "ee6ba1abf34c41878ec285058a150165",
+       "confirmed": false
+      },
+      "duration_s": 0.00023558300017612055
+     },
+     {
+      "at": 17.97433,
+      "stage": "first_text"
+     },
+     {
+      "at": 17.97478,
+      "id": "ee6ba1abf34c41878ec285058a150165",
+      "draft": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 17.99702,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "ee6ba1abf34c41878ec285058a150165",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "ee6ba1abf34c41878ec285058a150165",
+    "uid": "alice",
+    "dialog": "1b272f5b798e4876a230108cff315289",
+    "data": {
+     "subject": "Поиск не находит мой файл",
+     "priority": "P2",
+     "service_id": "search",
+     "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+    },
+    "state": "confirmed",
+    "ticket": "T6672168b4b4e4a13"
+   }
+  ],
+  "tickets": [
+   {
+    "id": "T6672168b4b4e4a13",
+    "uid": "alice",
+    "tenant": "aurora",
+    "proposal": "ee6ba1abf34c41878ec285058a150165",
+    "data": {
+     "status": "open",
+     "subject": "Поиск не находит мой файл",
+     "user_id": "alice",
+     "priority": "P2",
+     "tenant_id": "aurora",
+     "ticket_id": "T6672168b4b4e4a13",
+     "service_id": "search",
+     "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+    }
+   }
+  ],
+  "memories": [],
+  "action_log": [
+   {
+    "uid": "alice",
+    "proposal": "ee6ba1abf34c41878ec285058a150165",
+    "ticket": "T6672168b4b4e4a13",
+    "event": "committed"
+   }
+  ],
+  "confirmation_traces": [
+   {
+    "id": "d39c05f5-adf2-44d6-8d8d-4fdf3f48a591",
+    "uid": "alice",
+    "proposal": "ee6ba1abf34c41878ec285058a150165",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.07564,
+      "path": "/tickets/ee6ba1abf34c41878ec285058a150165",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.06698079099987808
+     },
+     {
+      "at": 0.07565,
+      "args": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "name": "create_ticket",
+      "stage": "tool",
+      "result": {
+       "status": "open",
+       "subject": "Поиск не находит мой файл",
+       "user_id": "alice",
+       "priority": "P2",
+       "tenant_id": "aurora",
+       "ticket_id": "T6672168b4b4e4a13",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      }
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

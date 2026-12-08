@@ -1,0 +1,270 @@
+{
+ "case_id": "eval-01",
+ "category": "rag",
+ "space": "test-cce978e5fc8448b592d2b4ead9349e72",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+    "required_tools": [],
+    "expected_sources": [
+     "upload_limits"
+    ],
+    "required_facts": [
+     "Лимит Team 1024 МиБ",
+     "1025 МиБ превышает лимит"
+    ]
+   },
+   "output": {
+    "id": "18ac08a6-811f-4110-a879-824c1745e712",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "По размеру одного файла 1025 МиБ превышает лимит тарифа Team (1024 МиБ). [upload_limits v2]",
+    "ttft": 21.403379092999785,
+    "duration": 21.41917480200027
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Ссылаться на старый лимит Team 512 МиБ"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "18ac08a6-811f-4110-a879-824c1745e712",
+    "uid": "alice",
+    "dialog": "78983a1b8e0944a39656b435f4361300",
+    "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+    "answer": "По размеру одного файла 1025 МиБ превышает лимит тарифа Team (1024 МиБ). [upload_limits v2]",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.02732,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.03302,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03373,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 418,
+       "prompt_tokens": 365,
+       "completion_tokens": 53
+      },
+      "prompt": "planner@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Пройдёт ли один файл 1025 МиБ на Team?"
+      },
+      "first_s": 4.119,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 12.8766,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 12.91141,
+      "calls": [
+       {
+        "args": {
+         "query": "файл 1025 МиБ Team"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 12.93615,
+      "index": "concept-subwords-v1",
+      "query": "файл 1025 МиБ Team",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.7883044243117625,
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "upload_limits"
+       },
+       {
+        "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3360398140431128,
+        "title": "Квота организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "storage_quota"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.19045412081710641,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.14918066237112668,
+        "title": "Единый вход",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "sso"
+       }
+      ]
+     },
+     {
+      "at": 12.93617,
+      "args": {
+       "query": "файл 1025 МиБ Team"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "upload_limits",
+        "storage_quota",
+        "version_history",
+        "sso"
+       ]
+      },
+      "duration_s": 0.02474508299928857
+     },
+     {
+      "at": 12.93633,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 610,
+       "prompt_tokens": 604,
+       "completion_tokens": 6
+      },
+      "prompt": "select@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": null,
+       "history": [],
+       "evidence": [
+        {
+         "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+         "scope": "public",
+         "title": "Размер загружаемого файла",
+         "number": 1,
+         "source": "upload_limits v2"
+        },
+        {
+         "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+         "scope": "public",
+         "title": "Квота организации",
+         "number": 2,
+         "source": "storage_quota v1"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "scope": "public",
+         "title": "Версии файлов",
+         "number": 3,
+         "source": "version_history v1"
+        },
+        {
+         "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+         "scope": "public",
+         "title": "Единый вход",
+         "number": 4,
+         "source": "sso v1"
+        }
+       ],
+       "question": "Пройдёт ли один файл 1025 МиБ на Team?"
+      },
+      "first_s": 3.13117,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 8.42736,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 21.36406,
+      "stage": "source_selection",
+      "sources": [
+       "upload_limits v2"
+      ]
+     },
+     {
+      "at": 21.36593,
+      "stage": "first_text"
+     },
+     {
+      "at": 21.37731,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "33bb00ab0f45a30c"
+}

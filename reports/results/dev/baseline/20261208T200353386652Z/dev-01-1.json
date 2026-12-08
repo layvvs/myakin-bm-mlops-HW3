@@ -1,0 +1,205 @@
+{
+ "case_id": "dev-01",
+ "category": "rag",
+ "space": "test-c80f15f4dc4d4f769ae839331c7baf62",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Можно загрузить файл 800 МиБ на Team?",
+    "required_tools": [],
+    "expected_sources": [
+     "upload_limits"
+    ],
+    "required_facts": [
+     "Лимит Team 1024 МиБ",
+     "800 МиБ укладывается в лимит"
+    ]
+   },
+   "output": {
+    "id": "27d48da0-f2aa-4271-a3d9-65b35dd86bd8",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Да, можно загрузить файл размером 800 МиБ на Team тариф. По предоставленным данным, у вас есть 20 ГБ свободного места (500 ГБ - 480 ГБ), что достаточно для загрузки файла размером 800 МиБ. Однако, учитывая текущее состояние сервиса (degraded), рекомендуется обратить внимание на возможное увеличение времени загрузки файлов. [document_id vN]",
+    "ttft": 19.899553677,
+    "duration": 38.135285393000004
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Ссылаться на старый лимит Team 512 МиБ"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "27d48da0-f2aa-4271-a3d9-65b35dd86bd8",
+    "uid": "alice",
+    "dialog": "228aa4c44b1e48c99736d024cf42c425",
+    "question": "Можно загрузить файл 800 МиБ на Team?",
+    "answer": "Да, можно загрузить файл размером 800 МиБ на Team тариф. По предоставленным данным, у вас есть 20 ГБ свободного места (500 ГБ - 480 ГБ), что достаточно для загрузки файла размером 800 МиБ. Однако, учитывая текущее состояние сервиса (degraded), рекомендуется обратить внимание на возможное увеличение времени загрузки файлов. [document_id vN]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "bf47a8cf3becc3be"
+     },
+     {
+      "at": 0.03587,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.04654,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.04723,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 510,
+       "prompt_tokens": 483,
+       "completion_tokens": 27
+      },
+      "prompt": "planner@bf47a8cf3becc3be",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Можно загрузить файл 800 МиБ на Team?"
+      },
+      "first_s": 10.96922,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 15.48732,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 15.57482,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.04010987499998464
+     },
+     {
+      "at": 15.57483,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.04018724999997403
+     },
+     {
+      "at": 15.60654,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03167862500001206
+     },
+     {
+      "at": 15.60655,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "eu",
+       "status": "degraded",
+       "service_id": "upload",
+       "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+       "incident_id": "INC-17"
+      },
+      "duration_s": 0.031715207999980066
+     },
+     {
+      "at": 15.60658,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 429,
+       "prompt_tokens": 318,
+       "completion_tokens": 111
+      },
+      "prompt": "answer@bf47a8cf3becc3be",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Aurora",
+         "plan": "Team",
+         "region": "eu",
+         "tenant_id": "aurora",
+         "storage_used_gib": 480,
+         "storage_limit_gib": 500
+        },
+        {
+         "region": "eu",
+         "status": "degraded",
+         "service_id": "upload",
+         "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+         "incident_id": "INC-17"
+        }
+       ],
+       "question": "Можно загрузить файл 800 МиБ на Team?"
+      },
+      "first_s": 4.25077,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 22.46711,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 19.85743,
+      "stage": "first_text"
+     },
+     {
+      "at": 38.09338,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "bf47a8cf3becc3be"
+}

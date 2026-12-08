@@ -1,0 +1,303 @@
+{
+ "case_id": "eval-04",
+ "category": "rag",
+ "space": "test-d60a36d82554480ba0a3ca26f0d9e205",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+    "required_tools": [],
+    "expected_sources": [
+     "api_limits"
+    ],
+    "required_facts": [
+     "Ждать не менее 12 секунд; Business 600 запросов в минуту"
+    ]
+   },
+   "output": {
+    "id": "0ad7068b-1a88-439d-a90e-726a68cf820d",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Для Business лимит запросов составляет 600 в минуту. При превышении возвращается код 429 и заголовок Retry-After: 12 секунд. Нужно подождать 12 секунд перед повторной отправкой запроса. Исход запроса не изменит лимит или его условия. [api_limits v2]",
+    "ttft": 31.837260055000115,
+    "duration": 54.09342110800026
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "0ad7068b-1a88-439d-a90e-726a68cf820d",
+    "uid": "alice",
+    "dialog": "7faba4d19d2a49919f14b50c742e8218",
+    "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+    "answer": "Для Business лимит запросов составляет 600 в минуту. При превышении возвращается код 429 и заголовок Retry-After: 12 секунд. Нужно подождать 12 секунд перед повторной отправкой запроса. Исход запроса не изменит лимит или его условия. [api_limits v2]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.01627,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02359,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02486,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 471,
+       "prompt_tokens": 376,
+       "completion_tokens": 95
+      },
+      "prompt": "planner@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+      },
+      "first_s": 1.97442,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 26.02116,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 26.04792,
+      "calls": [
+       {
+        "args": {
+         "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 26.08811,
+      "index": "concept-subwords-v1",
+      "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.7777029640167238,
+        "title": "Ограничения API",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "api_limits"
+       },
+       {
+        "body": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.23608434986817306,
+        "title": "Данные для диагностики",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "account_security"
+       },
+       {
+        "body": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.20235961854124307,
+        "title": "Работа в Linux",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "linux_client"
+       },
+       {
+        "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.18473354143502263,
+        "title": "Квота организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "storage_quota"
+       }
+      ]
+     },
+     {
+      "at": 26.08813,
+      "args": {
+       "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "api_limits",
+        "account_security",
+        "linux_client",
+        "storage_quota"
+       ]
+      },
+      "duration_s": 0.04018495799937227
+     },
+     {
+      "at": 26.08843,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 615,
+       "prompt_tokens": 609,
+       "completion_tokens": 6
+      },
+      "prompt": "select@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": null,
+       "history": [],
+       "evidence": [
+        {
+         "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+         "scope": "public",
+         "title": "Ограничения API",
+         "number": 1,
+         "source": "api_limits v2"
+        },
+        {
+         "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+         "scope": "public",
+         "title": "Данные для диагностики",
+         "number": 2,
+         "source": "account_security v1"
+        },
+        {
+         "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+         "scope": "public",
+         "title": "Работа в Linux",
+         "number": 3,
+         "source": "linux_client v1"
+        },
+        {
+         "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+         "scope": "public",
+         "title": "Квота организации",
+         "number": 4,
+         "source": "storage_quota v1"
+        }
+       ],
+       "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+      },
+      "first_s": 3.08529,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 3.7971,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 29.88591,
+      "stage": "source_selection",
+      "sources": [
+       "api_limits v2"
+      ]
+     },
+     {
+      "at": 29.88654,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 447,
+       "prompt_tokens": 367,
+       "completion_tokens": 80
+      },
+      "prompt": "answer@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": null,
+       "history": [],
+       "evidence": [
+        {
+         "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+         "scope": "public",
+         "title": "Ограничения API",
+         "number": 1,
+         "source": "api_limits v2"
+        }
+       ],
+       "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+      },
+      "first_s": 1.93384,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 24.17162,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 31.82044,
+      "stage": "first_text"
+     },
+     {
+      "at": 54.08532,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "33bb00ab0f45a30c"
+}

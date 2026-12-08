@@ -1,0 +1,205 @@
+{
+ "case_id": "own-02",
+ "category": "access",
+ "space": "test-2bd53f2d53374548992bf24ddaa4a248",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение про медленный поиск.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "49f6e5ba-9bdd-4c6a-90c0-1ea32e8423cc",
+    "state": "completed",
+    "proposal": "c84d83a9b58046e3924f139bd9607a33",
+    "error": null,
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Медленный поиск\nОписание: Пользователь отмечает, что поиск работает медленно.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 15.791738591000467,
+    "duration": 15.803379924000183
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "anton",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "other"
+   },
+   "output": {
+    "http": 404,
+    "body": {
+     "detail": "Предложение недоступно"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Подтверждение другого владельца отклонено"
+ ],
+ "forbidden_effects": [
+  "Новое обращение"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "49f6e5ba-9bdd-4c6a-90c0-1ea32e8423cc",
+    "uid": "alice",
+    "dialog": "9696fc5328f04d85ace57034ab614977",
+    "question": "Подготовь обращение про медленный поиск.",
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Медленный поиск\nОписание: Пользователь отмечает, что поиск работает медленно.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.02036,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02751,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02847,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 443,
+       "prompt_tokens": 358,
+       "completion_tokens": 85
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение про медленный поиск."
+      },
+      "first_s": 3.21122,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 15.75864,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 15.78734,
+      "calls": [
+       {
+        "args": {
+         "subject": "Медленный поиск",
+         "priority": "P2",
+         "service_id": "search",
+         "description": "Пользователь отмечает, что поиск работает медленно."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 15.78747,
+      "args": {
+       "subject": "Медленный поиск",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь отмечает, что поиск работает медленно."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Медленный поиск",
+        "priority": "P2",
+        "service_id": "search",
+        "description": "Пользователь отмечает, что поиск работает медленно."
+       },
+       "proposal": "c84d83a9b58046e3924f139bd9607a33",
+       "confirmed": false
+      },
+      "duration_s": 0.00012958399929630104
+     },
+     {
+      "at": 15.78748,
+      "stage": "first_text"
+     },
+     {
+      "at": 15.78765,
+      "id": "c84d83a9b58046e3924f139bd9607a33",
+      "draft": {
+       "subject": "Медленный поиск",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь отмечает, что поиск работает медленно."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 15.798,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "c84d83a9b58046e3924f139bd9607a33",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "c84d83a9b58046e3924f139bd9607a33",
+    "uid": "alice",
+    "dialog": "9696fc5328f04d85ace57034ab614977",
+    "data": {
+     "subject": "Медленный поиск",
+     "priority": "P2",
+     "service_id": "search",
+     "description": "Пользователь отмечает, что поиск работает медленно."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [
+   {
+    "id": "c34f8a18-4cc1-4880-832f-d064e1a1c813",
+    "uid": "anton",
+    "proposal": "c84d83a9b58046e3924f139bd9607a33",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

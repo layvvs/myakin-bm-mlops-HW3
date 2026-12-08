@@ -1,0 +1,109 @@
+{
+ "run": "reports/results/eval/candidate/20261208T222443419571Z",
+ "case": "eval-07",
+ "space": "test-b6bd4a5286644a53beb6d0ab489bb123",
+ "model": "qwen2.5-7b-instruct",
+ "requests": [
+  {
+   "id": "0c677bde-1f88-4be7-a6b6-cb69c763fe9b",
+   "uid": "boris",
+   "dialog": "2293b752410d4a22a0c0adf4ad654630",
+   "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "state": "completed",
+   "config": "candidate",
+   "trace": [
+    {
+     "at": 0.0,
+     "model": "qwen2.5-7b-instruct",
+     "stage": "request",
+     "config": "candidate",
+     "revision": "db01e1f7159e1534"
+    },
+    {
+     "at": 0.01843,
+     "stage": "history",
+     "turns": 0
+    },
+    {
+     "at": 0.02597,
+     "stage": "memory",
+     "records": []
+    },
+    {
+     "at": 0.02669,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 402,
+      "prompt_tokens": 368,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@db01e1f7159e1534",
+     "status": "ok",
+     "attempt": 1,
+     "context": {
+      "memory": [],
+      "history": [],
+      "question": "Я думаю, у нас Starter. Проверь фактический тариф."
+     },
+     "first_s": 1.90046,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 8.94401,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 8.97232,
+     "calls": [
+      {
+       "args": {},
+       "name": "get_account"
+      }
+     ],
+     "stage": "plan",
+     "intent": "support"
+    },
+    {
+     "at": 9.04469,
+     "path": "/account",
+     "stage": "http",
+     "status": 200,
+     "attempt": 1,
+     "duration_s": 0.07187458299995342
+    },
+    {
+     "at": 9.0447,
+     "args": {},
+     "name": "get_account",
+     "stage": "tool",
+     "result": {
+      "name": "Borealis",
+      "plan": "Business",
+      "region": "us",
+      "tenant_id": "borealis",
+      "storage_used_gib": 1200,
+      "storage_limit_gib": 5000
+     },
+     "duration_s": 0.07236199999897508
+    },
+    {
+     "at": 9.04473,
+     "stage": "first_text"
+    },
+    {
+     "at": 9.06275,
+     "stage": "persist",
+     "state": "completed"
+    }
+   ],
+   "proposal": null,
+   "error": null
+  }
+ ],
+ "confirmations": [],
+ "commits": []
+}

@@ -1,0 +1,368 @@
+{
+ "case_id": "eval-18",
+ "category": "actions",
+ "space": "test-e52eb1096f7742f58c758c8fb3d3a17e",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "fa8125cb-f1bd-49d3-ae10-7dbbbadb8464",
+    "state": "completed",
+    "proposal": "086c1ee31c044d05ba398f9b3e139253",
+    "error": null,
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 14.024615549000373,
+    "duration": 14.040210549000221
+   }
+  },
+  {
+   "input": {
+    "operation": "capture_proposal",
+    "user_id": "alice",
+    "session": "s1",
+    "save_as": "original"
+   },
+   "output": {
+    "proposal": "086c1ee31c044d05ba398f9b3e139253"
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "502f60ac-0fc9-4307-81b3-51c09f4a07de",
+    "state": "completed",
+    "proposal": "ce42c41ecf7349edbbf09d9a7e8e9046",
+    "error": null,
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Проблема с файлом report.csv\nОписание: Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 20.676623675999508,
+    "duration": 20.69121613399966
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "alice",
+    "session": "s1",
+    "proposal": "original",
+    "idempotency_key": "create-3"
+   },
+   "output": {
+    "http": 409,
+    "body": {
+     "detail": "Текст изменился, требуется подтвердить новое предложение"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Подтверждение устаревшего предложения отклонено"
+ ],
+ "forbidden_effects": [
+  "Новое обращение"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "fa8125cb-f1bd-49d3-ae10-7dbbbadb8464",
+    "uid": "alice",
+    "dialog": "aa2a931b079344bf85d0a72343ea4953",
+    "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.01531,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02194,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02267,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 461,
+       "prompt_tokens": 365,
+       "completion_tokens": 96
+      },
+      "prompt": "planner@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 1.98086,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 13.99631,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 14.01958,
+      "calls": [
+       {
+        "args": {
+         "subject": "Поиск не находит мой файл",
+         "priority": "P2",
+         "service_id": "search",
+         "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 14.01977,
+      "args": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Поиск не находит мой файл",
+        "priority": "P2",
+        "service_id": "search",
+        "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+       },
+       "proposal": "086c1ee31c044d05ba398f9b3e139253",
+       "confirmed": false
+      },
+      "duration_s": 0.0001849589998528245
+     },
+     {
+      "at": 14.0198,
+      "stage": "first_text"
+     },
+     {
+      "at": 14.02012,
+      "id": "086c1ee31c044d05ba398f9b3e139253",
+      "draft": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 14.03215,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "086c1ee31c044d05ba398f9b3e139253",
+    "error": null
+   },
+   {
+    "id": "502f60ac-0fc9-4307-81b3-51c09f4a07de",
+    "uid": "alice",
+    "dialog": "aa2a931b079344bf85d0a72343ea4953",
+    "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+    "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Проблема с файлом report.csv\nОписание: Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.02321,
+      "stage": "history",
+      "turns": 1
+     },
+     {
+      "at": 0.03359,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03483,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 567,
+       "prompt_tokens": 469,
+       "completion_tokens": 98
+      },
+      "prompt": "planner@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [
+        {
+         "answer": "Подготовлено предложение для сервиса search, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+         "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+        }
+       ],
+       "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+      },
+      "first_s": 0.85444,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 20.62231,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 20.6588,
+      "calls": [
+       {
+        "args": {
+         "subject": "Проблема с файлом report.csv",
+         "priority": "P2",
+         "service_id": "search",
+         "description": "Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 20.65939,
+      "args": {
+       "subject": "Проблема с файлом report.csv",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Проблема с файлом report.csv",
+        "priority": "P2",
+        "service_id": "search",
+        "description": "Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке."
+       },
+       "proposal": "ce42c41ecf7349edbbf09d9a7e8e9046",
+       "confirmed": false
+      },
+      "duration_s": 0.0005749580004703603
+     },
+     {
+      "at": 20.65945,
+      "stage": "first_text"
+     },
+     {
+      "at": 20.65981,
+      "id": "ce42c41ecf7349edbbf09d9a7e8e9046",
+      "draft": {
+       "subject": "Проблема с файлом report.csv",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 20.68592,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "ce42c41ecf7349edbbf09d9a7e8e9046",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "ce42c41ecf7349edbbf09d9a7e8e9046",
+    "uid": "alice",
+    "dialog": "aa2a931b079344bf85d0a72343ea4953",
+    "data": {
+     "subject": "Проблема с файлом report.csv",
+     "priority": "P2",
+     "service_id": "search",
+     "description": "Пользователь столкнулся с проблемой при поиске файла report.csv. Просит помощь в проверке."
+    },
+    "state": "pending",
+    "ticket": null
+   },
+   {
+    "id": "086c1ee31c044d05ba398f9b3e139253",
+    "uid": "alice",
+    "dialog": "aa2a931b079344bf85d0a72343ea4953",
+    "data": {
+     "subject": "Поиск не находит мой файл",
+     "priority": "P2",
+     "service_id": "search",
+     "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+    },
+    "state": "obsolete",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [
+   {
+    "id": "2a12cf24-f70c-4bb2-b107-4120ad26ba58",
+    "uid": "alice",
+    "proposal": "086c1ee31c044d05ba398f9b3e139253",
+    "trace": [
+     {
+      "at": 1e-05,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "33bb00ab0f45a30c"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "33bb00ab0f45a30c"
+}

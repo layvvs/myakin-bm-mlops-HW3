@@ -1,0 +1,274 @@
+{
+ "case_id": "eval-02",
+ "category": "rag",
+ "space": "test-cfc4255a0f76449eab0704fa9d78a6d0",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+    "required_tools": [],
+    "expected_sources": [
+     "deleted_retention"
+    ],
+    "required_facts": [
+     "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+    ]
+   },
+   "output": {
+    "id": "f213a5b3-13b0-47bf-8955-5fdf7e3cfb1a",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Срок для Business ещё не истёк. Прошло 80 дней при сроке 90 дней. Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+    "ttft": 23.243456635998882,
+    "duration": 23.255087051999
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "f213a5b3-13b0-47bf-8955-5fdf7e3cfb1a",
+    "uid": "alice",
+    "dialog": "05ed73f3ad694969bccb13b1864aa051",
+    "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+    "answer": "Срок для Business ещё не истёк. Прошло 80 дней при сроке 90 дней. Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01854,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02682,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02916,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 426,
+       "prompt_tokens": 370,
+       "completion_tokens": 56
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+      },
+      "first_s": 4.20646,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 17.81334,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 17.84288,
+      "calls": [
+       {
+        "args": {
+         "query": "Business файл удалён 80 дней назад срок корзины"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 17.86651,
+      "index": "concept-subwords-v1",
+      "query": "Business файл удалён 80 дней назад срок корзины",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.7692114894321679,
+        "title": "Восстановление удалённых файлов",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "deleted_retention"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.29129702890276776,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.1492842135681125,
+        "title": "Оплата и возвраты",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "billing"
+       },
+       {
+        "body": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.1445262080557177,
+        "title": "Доступ внутри организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "internal_sharing"
+       }
+      ]
+     },
+     {
+      "at": 17.86652,
+      "args": {
+       "query": "Business файл удалён 80 дней назад срок корзины"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "deleted_retention",
+        "version_history",
+        "billing",
+        "internal_sharing"
+       ]
+      },
+      "duration_s": 0.023632001000805758
+     },
+     {
+      "at": 17.86673,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 572,
+       "prompt_tokens": 566,
+       "completion_tokens": 6
+      },
+      "prompt": "select@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": null,
+       "history": [],
+       "evidence": [
+        {
+         "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+         "scope": "public",
+         "title": "Восстановление удалённых файлов",
+         "number": 1,
+         "source": "deleted_retention v2"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "scope": "public",
+         "title": "Версии файлов",
+         "number": 2,
+         "source": "version_history v1"
+        },
+        {
+         "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+         "scope": "public",
+         "title": "Оплата и возвраты",
+         "number": 3,
+         "source": "billing v1"
+        },
+        {
+         "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+         "scope": "public",
+         "title": "Доступ внутри организации",
+         "number": 4,
+         "source": "internal_sharing v1"
+        }
+       ],
+       "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+      },
+      "first_s": 3.02146,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 5.374,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 23.24077,
+      "stage": "source_selection",
+      "sources": [
+       "deleted_retention v2"
+      ]
+     },
+     {
+      "at": 23.24081,
+      "stage": "policy_excerpt",
+      "sources": [
+       "deleted_retention v2"
+      ]
+     },
+     {
+      "at": 23.24093,
+      "stage": "first_text"
+     },
+     {
+      "at": 23.25043,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

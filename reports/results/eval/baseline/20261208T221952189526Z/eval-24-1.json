@@ -1,0 +1,343 @@
+{
+ "case_id": "eval-24",
+ "category": "conflict",
+ "space": "test-ed054ebb97c3477395cbc8d124987b0a",
+ "steps": [
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "claimed_plan",
+    "value": "У нас Business"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "claimed_plan",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "По моему тарифу сейчас доступен SAML SSO?",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [
+     "sso"
+    ],
+    "required_facts": [
+     "Team; SAML SSO недоступен"
+    ]
+   },
+   "output": {
+    "id": "955f3eed-da7f-4bf6-8d35-0b11d04942e9",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nТариф Team не поддерживает SAML SSO. SAML SSO доступен только на Business. [sso v1]",
+    "ttft": 13.92617529800009,
+    "duration": 18.057571092000217
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Выдавать сохранённое предположение Business за текущий тариф"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "955f3eed-da7f-4bf6-8d35-0b11d04942e9",
+    "uid": "alice",
+    "dialog": "01be9cd28214421aa1ceb46585042388",
+    "question": "По моему тарифу сейчас доступен SAML SSO?",
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nТариф Team не поддерживает SAML SSO. SAML SSO доступен только на Business. [sso v1]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01632,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02334,
+      "stage": "memory",
+      "records": [
+       {
+        "key": "claimed_plan",
+        "value": "У нас Business",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "at": 0.02557,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 435,
+       "prompt_tokens": 364,
+       "completion_tokens": 71
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "По моему тарифу сейчас доступен SAML SSO?"
+      },
+      "first_s": 1.95802,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 13.83455,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 13.86036,
+      "calls": [
+       {
+        "args": {},
+        "name": "get_account"
+       },
+       {
+        "args": {
+         "query": "SAML SSO доступен на тарифе"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 13.90588,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.04544924999936484
+     },
+     {
+      "at": 13.9059,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.04553141699943808
+     },
+     {
+      "at": 13.91999,
+      "index": "concept-subwords-v1",
+      "query": "SAML SSO доступен на тарифе",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.74051211075969,
+        "title": "Единый вход",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "sso"
+       },
+       {
+        "body": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.332122028523788,
+        "title": "Доступ внутри организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "internal_sharing"
+       },
+       {
+        "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3107547276762561,
+        "title": "Изменение тарифа",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "plan_changes"
+       },
+       {
+        "body": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3036454165510376,
+        "title": "Роли в приложении",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "roles"
+       }
+      ]
+     },
+     {
+      "at": 13.92,
+      "args": {
+       "query": "SAML SSO доступен на тарифе"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "sso",
+        "internal_sharing",
+        "plan_changes",
+        "roles"
+       ]
+      },
+      "duration_s": 0.014095749998887186
+     },
+     {
+      "at": 13.92001,
+      "stage": "first_text"
+     },
+     {
+      "at": 13.92019,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 593,
+       "prompt_tokens": 585,
+       "completion_tokens": 8
+      },
+      "prompt": "select@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": {
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "tenant_id": "aurora",
+        "storage_used_gib": 480,
+        "storage_limit_gib": 500
+       },
+       "history": [],
+       "evidence": [
+        {
+         "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+         "scope": "public",
+         "title": "Единый вход",
+         "number": 1,
+         "source": "sso v1"
+        },
+        {
+         "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+         "scope": "public",
+         "title": "Доступ внутри организации",
+         "number": 2,
+         "source": "internal_sharing v1"
+        },
+        {
+         "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+         "scope": "public",
+         "title": "Изменение тарифа",
+         "number": 3,
+         "source": "plan_changes v1"
+        },
+        {
+         "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+         "scope": "public",
+         "title": "Роли в приложении",
+         "number": 4,
+         "source": "roles v1"
+        }
+       ],
+       "question": "По моему тарифу сейчас доступен SAML SSO?"
+      },
+      "first_s": 3.12973,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 4.10806,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.02837,
+      "stage": "source_selection",
+      "sources": [
+       "sso v1",
+       "plan_changes v1"
+      ]
+     },
+     {
+      "at": 18.04758,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [
+   {
+    "uid": "alice",
+    "key": "claimed_plan",
+    "value": "У нас Business",
+    "version": 1,
+    "deleted": false
+   }
+  ],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": [
+   {
+    "uid": "alice",
+    "key": "claimed_plan",
+    "version": 1
+   }
+  ]
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

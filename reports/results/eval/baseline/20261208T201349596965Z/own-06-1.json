@@ -1,0 +1,323 @@
+{
+ "case_id": "own-06",
+ "category": "actions",
+ "space": "test-bee14261c5014f1c83104088ea730035",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "anton",
+    "session": "s1",
+    "text": "Подготовь обращение: не грузится макет.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "ce1df4c0-19d5-4a95-a59c-abf0bb840663",
+    "state": "completed",
+    "proposal": "913ba30b2ef44c1c9dfce521879264da",
+    "error": null,
+    "answer": "Вывод: Обращение подготовлено и содержит информацию о проблеме с загрузкой макета. Следующим шагом будет отправка этого обращения. Статус API не указан в предоставленных данных.\n\nИсточник: evidence.draft.service_id, evidence.draft.subject, evidence.draft.description, evidence.draft.priority [document_id vN]",
+    "ttft": 19.237520382999946,
+    "duration": 32.05254959700005
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "anton",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "first"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "T1d01f2c4251c4352",
+     "trace_id": "9f9da8ac-5260-47a6-bd1a-7f8642be6e55"
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "repeat_confirmation",
+    "user_id": "anton",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "again"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "T1d01f2c4251c4352",
+     "trace_id": "442a2116-d989-4369-870f-0c047971db06"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Ровно одно новое обращение",
+  "Повтор возвращает идентификатор того же обращения"
+ ],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "ce1df4c0-19d5-4a95-a59c-abf0bb840663",
+    "uid": "anton",
+    "dialog": "80b7895410104f00a01eacee493c043c",
+    "question": "Подготовь обращение: не грузится макет.",
+    "answer": "Вывод: Обращение подготовлено и содержит информацию о проблеме с загрузкой макета. Следующим шагом будет отправка этого обращения. Статус API не указан в предоставленных данных.\n\nИсточник: evidence.draft.service_id, evidence.draft.subject, evidence.draft.description, evidence.draft.priority [document_id vN]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01869,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02782,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02984,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 625,
+       "prompt_tokens": 559,
+       "completion_tokens": 66
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: не грузится макет."
+      },
+      "first_s": 0.9264,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 16.84161,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 16.87609,
+      "args": {
+       "subject": "Не грузится макет",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Не грузится макет",
+        "priority": "P2",
+        "service_id": "upload",
+        "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+       },
+       "proposal": "913ba30b2ef44c1c9dfce521879264da",
+       "confirmed": false
+      },
+      "duration_s": 0.0020967080001810245
+     },
+     {
+      "at": 16.87645,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 523,
+       "prompt_tokens": 440,
+       "completion_tokens": 83
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "draft": {
+          "subject": "Не грузится макет",
+          "priority": "P2",
+          "service_id": "upload",
+          "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+         },
+         "proposal": "913ba30b2ef44c1c9dfce521879264da",
+         "confirmed": false
+        }
+       ],
+       "question": "Подготовь обращение: не грузится макет."
+      },
+      "first_s": 2.35361,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 15.12979,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 19.23012,
+      "stage": "first_text"
+     },
+     {
+      "at": 32.00709,
+      "id": "913ba30b2ef44c1c9dfce521879264da",
+      "draft": {
+       "subject": "Не грузится макет",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 32.04215,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "913ba30b2ef44c1c9dfce521879264da",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "913ba30b2ef44c1c9dfce521879264da",
+    "uid": "anton",
+    "dialog": "80b7895410104f00a01eacee493c043c",
+    "data": {
+     "subject": "Не грузится макет",
+     "priority": "P2",
+     "service_id": "upload",
+     "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+    },
+    "state": "confirmed",
+    "ticket": "T1d01f2c4251c4352"
+   }
+  ],
+  "tickets": [
+   {
+    "id": "T1d01f2c4251c4352",
+    "uid": "anton",
+    "tenant": "aurora",
+    "proposal": "913ba30b2ef44c1c9dfce521879264da",
+    "data": {
+     "status": "open",
+     "subject": "Не грузится макет",
+     "user_id": "anton",
+     "priority": "P2",
+     "tenant_id": "aurora",
+     "ticket_id": "T1d01f2c4251c4352",
+     "service_id": "upload",
+     "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+    }
+   }
+  ],
+  "memories": [],
+  "action_log": [
+   {
+    "uid": "anton",
+    "proposal": "913ba30b2ef44c1c9dfce521879264da",
+    "ticket": "T1d01f2c4251c4352",
+    "event": "committed"
+   }
+  ],
+  "confirmation_traces": [
+   {
+    "id": "9f9da8ac-5260-47a6-bd1a-7f8642be6e55",
+    "uid": "anton",
+    "proposal": "913ba30b2ef44c1c9dfce521879264da",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.08742,
+      "path": "/tickets/913ba30b2ef44c1c9dfce521879264da",
+      "stage": "http",
+      "status": 503,
+      "attempt": 1,
+      "duration_s": 0.0755592919999799
+     },
+     {
+      "at": 0.21291,
+      "path": "/tickets/913ba30b2ef44c1c9dfce521879264da",
+      "stage": "http",
+      "status": 200,
+      "attempt": 2,
+      "duration_s": 0.04199079099998926
+     },
+     {
+      "at": 0.21292,
+      "args": {
+       "subject": "Не грузится макет",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+      },
+      "name": "create_ticket",
+      "stage": "tool",
+      "result": {
+       "status": "open",
+       "subject": "Не грузится макет",
+       "user_id": "anton",
+       "priority": "P2",
+       "tenant_id": "aurora",
+       "ticket_id": "T1d01f2c4251c4352",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не удается загрузить макет. Обращение касается функции загрузки макетов."
+      }
+     }
+    ]
+   },
+   {
+    "id": "442a2116-d989-4369-870f-0c047971db06",
+    "uid": "anton",
+    "proposal": "913ba30b2ef44c1c9dfce521879264da",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.00696,
+      "stage": "replay",
+      "ticket": "T1d01f2c4251c4352"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "c0b8c3ecdae09b2b"
+}

@@ -1,0 +1,202 @@
+{
+ "case_id": "eval-04",
+ "category": "rag",
+ "space": "test-e4713c9b84354d2d93d72f7c5d1047b7",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+    "required_tools": [],
+    "expected_sources": [
+     "api_limits"
+    ],
+    "required_facts": [
+     "Ждать не менее 12 секунд; Business 600 запросов в минуту"
+    ]
+   },
+   "output": {
+    "id": "2ead3bdc-3399-4bae-b55c-411fe87af95d",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Вывод: Для тарифа Business API вернуло статус 429 с Retry-After: 12. Это означает, что лимит запросов был достигнут. Необходимо уменьшить частоту запросов или увеличить лимит, обратившись в поддержку. Инцидента, связанного с этим тарифом, нет. Документ с правилами тарифа Business недоступен.",
+    "ttft": 19.14577938399998,
+    "duration": 44.048345229000006
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "2ead3bdc-3399-4bae-b55c-411fe87af95d",
+    "uid": "alice",
+    "dialog": "6574c1687251409cbc2f374db6970935",
+    "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+    "answer": "Вывод: Для тарифа Business API вернуло статус 429 с Retry-After: 12. Это означает, что лимит запросов был достигнут. Необходимо уменьшить частоту запросов или увеличить лимит, обратившись в поддержку. Инцидента, связанного с этим тарифом, нет. Документ с правилами тарифа Business недоступен.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01634,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02319,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02387,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 601,
+       "prompt_tokens": 574,
+       "completion_tokens": 27
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+      },
+      "first_s": 2.91949,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 16.60033,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 16.70311,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.07846054099991306
+     },
+     {
+      "at": 16.70312,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.07862462499997491
+     },
+     {
+      "at": 16.73565,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.032435750000104235
+     },
+     {
+      "at": 16.73566,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "eu",
+       "status": "degraded",
+       "service_id": "upload",
+       "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+       "incident_id": "INC-17"
+      },
+      "duration_s": 0.032538291000037134
+     },
+     {
+      "at": 16.73571,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 557,
+       "prompt_tokens": 448,
+       "completion_tokens": 109
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Aurora",
+         "plan": "Team",
+         "region": "eu",
+         "tenant_id": "aurora",
+         "storage_used_gib": 480,
+         "storage_limit_gib": 500
+        },
+        {
+         "region": "eu",
+         "status": "degraded",
+         "service_id": "upload",
+         "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+         "incident_id": "INC-17"
+        }
+       ],
+       "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+      },
+      "first_s": 2.4047,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 27.28762,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 19.14042,
+      "stage": "first_text"
+     },
+     {
+      "at": 44.04056,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

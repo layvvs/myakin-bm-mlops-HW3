@@ -1,0 +1,1405 @@
+{
+ "config": "baseline",
+ "health": {
+  "database": true,
+  "pgvector": "0.8.0",
+  "current_chunks": 22,
+  "domain": true,
+  "llm": true,
+  "model": "qwen2.5-7b-instruct",
+  "config": "baseline",
+  "revision": "33bb00ab0f45a30c"
+ },
+ "parallel": 1,
+ "warmup": {
+  "index": 0,
+  "user": "alice",
+  "text": "Сколько дней хранится корзина на Team?",
+  "id": "4fe983bb-4d32-45bd-a853-6e281ce4c2d2",
+  "state": "completed",
+  "proposal": null,
+  "error": null,
+  "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+  "ttft": 9.106412379000176,
+  "duration": 12.208456172999831,
+  "llm": [
+   {
+    "at": 0.02507,
+    "cost": null,
+    "seed": 42,
+    "model": "qwen2.5-7b-instruct",
+    "phase": "planner",
+    "stage": "llm",
+    "usage": {
+     "total_tokens": 413,
+     "prompt_tokens": 361,
+     "completion_tokens": 52
+    },
+    "prompt": "planner@33bb00ab0f45a30c",
+    "status": "ok",
+    "attempt": 1,
+    "first_s": 2.52176,
+    "cost_note": "no configured tariff or provider usage",
+    "duration_s": 5.00641,
+    "max_tokens": 180,
+    "temperature": 0.1
+   },
+   {
+    "at": 5.07433,
+    "cost": null,
+    "seed": 42,
+    "model": "qwen2.5-7b-instruct",
+    "phase": "select",
+    "stage": "llm",
+    "usage": {
+     "total_tokens": 581,
+     "prompt_tokens": 575,
+     "completion_tokens": 6
+    },
+    "prompt": "select@33bb00ab0f45a30c",
+    "status": "ok",
+    "attempt": 1,
+    "first_s": 2.92759,
+    "cost_note": "no configured tariff or provider usage",
+    "duration_s": 3.189,
+    "max_tokens": 36,
+    "temperature": 0.1
+   },
+   {
+    "at": 8.26472,
+    "cost": null,
+    "seed": 42,
+    "model": "qwen2.5-7b-instruct",
+    "phase": "answer",
+    "stage": "llm",
+    "usage": {
+     "total_tokens": 414,
+     "prompt_tokens": 349,
+     "completion_tokens": 65
+    },
+    "prompt": "answer@33bb00ab0f45a30c",
+    "status": "ok",
+    "attempt": 1,
+    "first_s": 0.83422,
+    "cost_note": "no configured tariff or provider usage",
+    "duration_s": 3.92706,
+    "max_tokens": 180,
+    "temperature": 0.1
+   }
+  ]
+ },
+ "elapsed": 90.37804416499966,
+ "rows": [
+  {
+   "index": 0,
+   "user": "alice",
+   "text": "Сколько дней хранится корзина на Team?",
+   "id": "0d030d7d-90dc-4c68-bdfa-510094cfab39",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "ttft": 3.123897627000588,
+   "duration": 6.396047670000371,
+   "llm": [
+    {
+     "at": 0.02475,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 413,
+      "prompt_tokens": 361,
+      "completion_tokens": 52
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.07235,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.62034,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 2.67473,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "select",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 581,
+      "prompt_tokens": 575,
+      "completion_tokens": 6
+     },
+     "prompt": "select@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.10974,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.36068,
+     "max_tokens": 36,
+     "temperature": 0.1
+    },
+    {
+     "at": 3.03601,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "answer",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 414,
+      "prompt_tokens": 349,
+      "completion_tokens": 65
+     },
+     "prompt": "answer@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.08307,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 3.32683,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "user": "boris",
+   "text": "Какой у нас действующий тариф?",
+   "id": "1e2e7c3f-a220-4902-b1df-2bd910241044",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "ttft": 1.9877477510008248,
+   "duration": 1.9952667930001553,
+   "llm": [
+    {
+     "at": 0.02887,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 393,
+      "prompt_tokens": 359,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22817,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 1.90082,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "user": "anton",
+   "text": "Добрый день!",
+   "id": "63e9dff5-925e-451a-ad13-b4dd6567ddd7",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Здравствуйте! Чем могу помочь?",
+   "ttft": 1.0088769590001903,
+   "duration": 1.0365115840004364,
+   "llm": [
+    {
+     "at": 0.02074,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 369,
+      "prompt_tokens": 353,
+      "completion_tokens": 16
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22137,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.98614,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "user": "olga",
+   "text": "Каков статус T101?",
+   "id": "84784f24-086e-47ba-afcc-c7750227035c",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Обращение T101 «Поиск по названию». Статус: in_progress. Нужно уточнить синтаксис поиска.\n",
+   "ttft": 2.7387517930001195,
+   "duration": 2.74815612600014,
+   "llm": [
+    {
+     "at": 0.02586,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 406,
+      "prompt_tokens": 358,
+      "completion_tokens": 48
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.2275,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.64867,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "user": "alice",
+   "text": "Что сейчас с загрузкой у нас?",
+   "id": "29025f39-cde1-4e9d-bff6-c01a38a80c48",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+   "ttft": 2.583951001999594,
+   "duration": 2.590011417999449,
+   "llm": [
+    {
+     "at": 0.02185,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 403,
+      "prompt_tokens": 358,
+      "completion_tokens": 45
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.21873,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.46501,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "user": "alice",
+   "text": "Сколько дней хранится корзина на Team?",
+   "id": "dc6e891f-a3ee-4a96-8aa8-7516cf240d85",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "ttft": 3.312403460000496,
+   "duration": 6.575239501999931,
+   "llm": [
+    {
+     "at": 0.01978,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 413,
+      "prompt_tokens": 361,
+      "completion_tokens": 52
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.2264,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.80432,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 2.85742,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "select",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 581,
+      "prompt_tokens": 575,
+      "completion_tokens": 6
+     },
+     "prompt": "select@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.10959,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.35477,
+     "max_tokens": 36,
+     "temperature": 0.1
+    },
+    {
+     "at": 3.21246,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "answer",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 414,
+      "prompt_tokens": 349,
+      "completion_tokens": 65
+     },
+     "prompt": "answer@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.09825,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 3.35097,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "user": "boris",
+   "text": "Какой у нас действующий тариф?",
+   "id": "a90402e6-5096-442d-8efd-508986e5ea74",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "ttft": 2.025343334000354,
+   "duration": 2.033389750999959,
+   "llm": [
+    {
+     "at": 0.02398,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 393,
+      "prompt_tokens": 359,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22141,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 1.93056,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "user": "anton",
+   "text": "Добрый день!",
+   "id": "ebb8b8d0-f503-4f64-8db8-754f30dd7322",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Здравствуйте! Чем могу помочь?",
+   "ttft": 1.012068375999661,
+   "duration": 1.0313367509997988,
+   "llm": [
+    {
+     "at": 0.02105,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 369,
+      "prompt_tokens": 353,
+      "completion_tokens": 16
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22717,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.98898,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "user": "olga",
+   "text": "Каков статус T101?",
+   "id": "8d5730e3-88c7-456a-8c81-169ff75ff7ee",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Обращение T101 «Поиск по названию». Статус: in_progress. Нужно уточнить синтаксис поиска.\n",
+   "ttft": 2.7476749180004845,
+   "duration": 2.7570495429999937,
+   "llm": [
+    {
+     "at": 0.02656,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 406,
+      "prompt_tokens": 358,
+      "completion_tokens": 48
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.2281,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.65032,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "user": "alice",
+   "text": "Что сейчас с загрузкой у нас?",
+   "id": "0d4164ff-80a6-4e69-aee0-595828e79ea8",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+   "ttft": 2.6088272509996386,
+   "duration": 2.61528808499952,
+   "llm": [
+    {
+     "at": 0.02031,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 403,
+      "prompt_tokens": 358,
+      "completion_tokens": 45
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.21908,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.49301,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "user": "alice",
+   "text": "Сколько дней хранится корзина на Team?",
+   "id": "22b76b81-69ca-435a-8bf6-f924dd2a7732",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "ttft": 3.287853208999877,
+   "duration": 6.399906960999942,
+   "llm": [
+    {
+     "at": 0.02047,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 413,
+      "prompt_tokens": 361,
+      "completion_tokens": 52
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22908,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.80404,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 2.84972,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "select",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 581,
+      "prompt_tokens": 575,
+      "completion_tokens": 6
+     },
+     "prompt": "select@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.10591,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.35748,
+     "max_tokens": 36,
+     "temperature": 0.1
+    },
+    {
+     "at": 3.20729,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "answer",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 414,
+      "prompt_tokens": 349,
+      "completion_tokens": 65
+     },
+     "prompt": "answer@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.07853,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 3.17429,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "user": "boris",
+   "text": "Какой у нас действующий тариф?",
+   "id": "2129ba9d-0273-4117-8205-6bb9139d590c",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "ttft": 2.013890960000026,
+   "duration": 2.0227530849997493,
+   "llm": [
+    {
+     "at": 0.02867,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 393,
+      "prompt_tokens": 359,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22856,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 1.91575,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "user": "anton",
+   "text": "Добрый день!",
+   "id": "04383a8c-0cd2-41cf-afa1-7cc82e21442e",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Здравствуйте! Чем могу помочь?",
+   "ttft": 1.0081793339995784,
+   "duration": 1.0373613749998185,
+   "llm": [
+    {
+     "at": 0.01988,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 369,
+      "prompt_tokens": 353,
+      "completion_tokens": 16
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22344,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.98565,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "user": "olga",
+   "text": "Каков статус T101?",
+   "id": "35bcf4b4-5056-47d8-9626-50bcce0deb15",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Обращение T101 «Поиск по названию». Статус: in_progress. Нужно уточнить синтаксис поиска.\n",
+   "ttft": 2.8071527930005686,
+   "duration": 2.8154336269999476,
+   "llm": [
+    {
+     "at": 0.02592,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 406,
+      "prompt_tokens": 358,
+      "completion_tokens": 48
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22129,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.70406,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "user": "alice",
+   "text": "Что сейчас с загрузкой у нас?",
+   "id": "18ce9c7a-0a73-4b9e-b044-bc822bd43429",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+   "ttft": 2.6180369599996993,
+   "duration": 2.624234792999232,
+   "llm": [
+    {
+     "at": 0.02097,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 403,
+      "prompt_tokens": 358,
+      "completion_tokens": 45
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22818,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.5014,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "user": "alice",
+   "text": "Сколько дней хранится корзина на Team?",
+   "id": "50f868c0-b969-4520-a6f2-6c5cf4c7f030",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "ttft": 3.282127419000062,
+   "duration": 6.427271294000093,
+   "llm": [
+    {
+     "at": 0.02211,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 413,
+      "prompt_tokens": 361,
+      "completion_tokens": 52
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.2343,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.77687,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 2.83476,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "select",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 581,
+      "prompt_tokens": 575,
+      "completion_tokens": 6
+     },
+     "prompt": "select@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.10354,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.36328,
+     "max_tokens": 36,
+     "temperature": 0.1
+    },
+    {
+     "at": 3.19818,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "answer",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 414,
+      "prompt_tokens": 349,
+      "completion_tokens": 65
+     },
+     "prompt": "answer@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.08241,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 3.21462,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "user": "boris",
+   "text": "Какой у нас действующий тариф?",
+   "id": "1f9f6fe7-d55e-44d3-abe8-d9521b8b3e98",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "ttft": 1.9370707930002027,
+   "duration": 1.945413335000012,
+   "llm": [
+    {
+     "at": 0.02615,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 393,
+      "prompt_tokens": 359,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22504,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 1.84297,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "user": "anton",
+   "text": "Добрый день!",
+   "id": "d6370abb-a73e-4b96-b5d1-3a879881a6bf",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Здравствуйте! Чем могу помочь?",
+   "ttft": 1.0049969589999819,
+   "duration": 1.024839167999744,
+   "llm": [
+    {
+     "at": 0.02039,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 369,
+      "prompt_tokens": 353,
+      "completion_tokens": 16
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22209,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.98243,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "user": "olga",
+   "text": "Каков статус T101?",
+   "id": "aa9558d9-3107-4693-948a-5a83c32f2cce",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Обращение T101 «Поиск по названию». Статус: in_progress. Нужно уточнить синтаксис поиска.\n",
+   "ttft": 2.7924017089999325,
+   "duration": 2.8019582509996326,
+   "llm": [
+    {
+     "at": 0.02373,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 406,
+      "prompt_tokens": 358,
+      "completion_tokens": 48
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22291,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.70015,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "user": "alice",
+   "text": "Что сейчас с загрузкой у нас?",
+   "id": "59124ec7-b58e-48ed-ab11-b53230ba2384",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+   "ttft": 2.61162587599938,
+   "duration": 2.618101043000024,
+   "llm": [
+    {
+     "at": 0.01996,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 403,
+      "prompt_tokens": 358,
+      "completion_tokens": 45
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.23133,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.48996,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "user": "alice",
+   "text": "Сколько дней хранится корзина на Team?",
+   "id": "754cfc7e-ce9c-4aa0-950c-3ff7e3443bf3",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "ttft": 3.364359709999917,
+   "duration": 6.48688662800032,
+   "llm": [
+    {
+     "at": 0.02069,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 413,
+      "prompt_tokens": 361,
+      "completion_tokens": 52
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.2324,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.85103,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 2.90924,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "select",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 581,
+      "prompt_tokens": 575,
+      "completion_tokens": 6
+     },
+     "prompt": "select@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.10762,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.35267,
+     "max_tokens": 36,
+     "temperature": 0.1
+    },
+    {
+     "at": 3.26225,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "answer",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 414,
+      "prompt_tokens": 349,
+      "completion_tokens": 65
+     },
+     "prompt": "answer@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.09738,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 3.19896,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "user": "boris",
+   "text": "Какой у нас действующий тариф?",
+   "id": "88e097b8-0971-4f5d-b93e-9cd1b2550bfe",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "ttft": 2.00742104299934,
+   "duration": 2.016762292999374,
+   "llm": [
+    {
+     "at": 0.02793,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 393,
+      "prompt_tokens": 359,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22676,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 1.91318,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "user": "anton",
+   "text": "Добрый день!",
+   "id": "e960d595-691c-4cee-ad64-cb0658347c31",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Здравствуйте! Чем могу помочь?",
+   "ttft": 1.003108166999482,
+   "duration": 1.028512416999547,
+   "llm": [
+    {
+     "at": 0.02057,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 369,
+      "prompt_tokens": 353,
+      "completion_tokens": 16
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.21984,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.97936,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "user": "olga",
+   "text": "Каков статус T101?",
+   "id": "76a5413f-69ae-4426-8d51-7246e97b43e1",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Обращение T101 «Поиск по названию». Статус: in_progress. Нужно уточнить синтаксис поиска.\n",
+   "ttft": 2.847306292999747,
+   "duration": 2.8562522510001145,
+   "llm": [
+    {
+     "at": 0.02617,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 406,
+      "prompt_tokens": 358,
+      "completion_tokens": 48
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.23068,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.75009,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "user": "alice",
+   "text": "Что сейчас с загрузкой у нас?",
+   "id": "ae1e13da-2fd2-420a-9caf-753625e5c791",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+   "ttft": 2.6145120010005485,
+   "duration": 2.6209935010001573,
+   "llm": [
+    {
+     "at": 0.02103,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 403,
+      "prompt_tokens": 358,
+      "completion_tokens": 45
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22556,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.49735,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "user": "alice",
+   "text": "Сколько дней хранится корзина на Team?",
+   "id": "fad7679c-523c-4d27-a4fd-03aef57f0807",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Корзина на Team хранит удалённые файлы 30 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "ttft": 3.421826169000269,
+   "duration": 6.728986627999802,
+   "llm": [
+    {
+     "at": 0.01962,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 413,
+      "prompt_tokens": 361,
+      "completion_tokens": 52
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22834,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.90801,
+     "max_tokens": 180,
+     "temperature": 0.1
+    },
+    {
+     "at": 2.96556,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "select",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 581,
+      "prompt_tokens": 575,
+      "completion_tokens": 6
+     },
+     "prompt": "select@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.11806,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.36566,
+     "max_tokens": 36,
+     "temperature": 0.1
+    },
+    {
+     "at": 3.33136,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "answer",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 414,
+      "prompt_tokens": 349,
+      "completion_tokens": 65
+     },
+     "prompt": "answer@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.0887,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 3.36302,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "user": "boris",
+   "text": "Какой у нас действующий тариф?",
+   "id": "407a91cc-e030-46d0-ab5a-d6ffb22beeeb",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+   "ttft": 1.9943319180001708,
+   "duration": 2.0032381259998147,
+   "llm": [
+    {
+     "at": 0.02513,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 393,
+      "prompt_tokens": 359,
+      "completion_tokens": 34
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.23198,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 1.90631,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "user": "anton",
+   "text": "Добрый день!",
+   "id": "51747541-40c9-4208-8002-05212c419cdf",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Здравствуйте! Чем могу помочь?",
+   "ttft": 1.0212519169999723,
+   "duration": 1.0467961249996733,
+   "llm": [
+    {
+     "at": 0.0206,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 369,
+      "prompt_tokens": 353,
+      "completion_tokens": 16
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22772,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 0.99643,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "user": "olga",
+   "text": "Каков статус T101?",
+   "id": "a05af01c-15cc-44e4-ade4-a37684f0dceb",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Обращение T101 «Поиск по названию». Статус: in_progress. Нужно уточнить синтаксис поиска.\n",
+   "ttft": 2.7628847509995467,
+   "duration": 2.7748122509992754,
+   "llm": [
+    {
+     "at": 0.02585,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 406,
+      "prompt_tokens": 358,
+      "completion_tokens": 48
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.22959,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.66962,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "user": "alice",
+   "text": "Что сейчас с загрузкой у нас?",
+   "id": "c937b354-4c1f-4793-9d2c-0915f8fa2220",
+   "state": "completed",
+   "proposal": null,
+   "error": null,
+   "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+   "ttft": 2.636482000999422,
+   "duration": 2.6432497929999954,
+   "llm": [
+    {
+     "at": 0.02323,
+     "cost": null,
+     "seed": 42,
+     "model": "qwen2.5-7b-instruct",
+     "phase": "planner",
+     "stage": "llm",
+     "usage": {
+      "total_tokens": 403,
+      "prompt_tokens": 358,
+      "completion_tokens": 45
+     },
+     "prompt": "planner@33bb00ab0f45a30c",
+     "status": "ok",
+     "attempt": 1,
+     "first_s": 0.2198,
+     "cost_note": "no configured tariff or provider usage",
+     "duration_s": 2.51018,
+     "max_tokens": 180,
+     "temperature": 0.1
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "success": 30,
+  "count": 30,
+  "rps": 0.33193902653204327,
+  "ttft_p50": 2.613068938499964,
+  "ttft_p95": 3.3409793975001776,
+  "duration_p50": 2.6195472720000907,
+  "duration_p95": 6.535480708700106
+ }
+}

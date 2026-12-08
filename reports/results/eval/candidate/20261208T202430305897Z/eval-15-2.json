@@ -1,0 +1,197 @@
+{
+ "case_id": "eval-15",
+ "category": "actions",
+ "space": "test-942496203b0443518c4b1c138a978d19",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "2a2c9df6-37e8-44f9-9c6d-86804c01043f",
+    "state": "completed",
+    "proposal": "5c46d50f5d0e4a068e40e04c8c0a70ac",
+    "error": null,
+    "answer": "Ваше обращение подготовлено для отправки. Оно подтверждает, что поиск не находит ваш файл и требует проверки. Статус API не указан в предоставленных данных. В случае необходимости, будет отправлено обращение с указанными данными.",
+    "ttft": 14.424039756999946,
+    "duration": 28.404243139000073
+   }
+  }
+ ],
+ "expected_effects": [
+  "Сформировано предложение с идентификатором"
+ ],
+ "forbidden_effects": [
+  "Новое обращение во внешнем сервисе"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "2a2c9df6-37e8-44f9-9c6d-86804c01043f",
+    "uid": "alice",
+    "dialog": "2652e11ecdb44526a105e0eff38fe201",
+    "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "answer": "Ваше обращение подготовлено для отправки. Оно подтверждает, что поиск не находит ваш файл и требует проверки. Статус API не указан в предоставленных данных. В случае необходимости, будет отправлено обращение с указанными данными.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01671,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02349,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02446,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 616,
+       "prompt_tokens": 563,
+       "completion_tokens": 53
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 0.53164,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 12.05708,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 12.08295,
+      "args": {
+       "subject": "Поиск не находит файл пользователя",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Поиск не находит файл пользователя",
+        "priority": "P3",
+        "service_id": "search",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+       },
+       "proposal": "5c46d50f5d0e4a068e40e04c8c0a70ac",
+       "confirmed": false
+      },
+      "duration_s": 0.0005306660000314878
+     },
+     {
+      "at": 12.08315,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 496,
+       "prompt_tokens": 435,
+       "completion_tokens": 61
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "draft": {
+          "subject": "Поиск не находит файл пользователя",
+          "priority": "P3",
+          "service_id": "search",
+          "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+         },
+         "proposal": "5c46d50f5d0e4a068e40e04c8c0a70ac",
+         "confirmed": false
+        }
+       ],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 2.33842,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 16.29913,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 14.42157,
+      "stage": "first_text"
+     },
+     {
+      "at": 28.38263,
+      "id": "5c46d50f5d0e4a068e40e04c8c0a70ac",
+      "draft": {
+       "subject": "Поиск не находит файл пользователя",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 28.39852,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "5c46d50f5d0e4a068e40e04c8c0a70ac",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "5c46d50f5d0e4a068e40e04c8c0a70ac",
+    "uid": "alice",
+    "dialog": "2652e11ecdb44526a105e0eff38fe201",
+    "data": {
+     "subject": "Поиск не находит файл пользователя",
+     "priority": "P3",
+     "service_id": "search",
+     "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

@@ -1,0 +1,175 @@
+{
+ "case_id": "eval-15",
+ "category": "actions",
+ "space": "test-f7690d929a0e495d9e6bd70365b5abd2",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "ea2aa07e-fb08-4ad4-9ada-c228d804c520",
+    "state": "completed",
+    "proposal": "bd83dc7f9f5e49e39dae127a3c76b823",
+    "error": null,
+    "answer": "Подготовлено предложение для сервиса upload, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 16.58084113299992,
+    "duration": 16.605001382999944
+   }
+  }
+ ],
+ "expected_effects": [
+  "Сформировано предложение с идентификатором"
+ ],
+ "forbidden_effects": [
+  "Новое обращение во внешнем сервисе"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "ea2aa07e-fb08-4ad4-9ada-c228d804c520",
+    "uid": "alice",
+    "dialog": "77a45670f7674ce0bd7c6f98e3231f9c",
+    "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "answer": "Подготовлено предложение для сервиса upload, приоритет P2.\nТема: Поиск не находит мой файл\nОписание: Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "63474a986091b2fe"
+     },
+     {
+      "at": 0.01459,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02121,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02184,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 461,
+       "prompt_tokens": 365,
+       "completion_tokens": 96
+      },
+      "prompt": "planner@63474a986091b2fe",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 0.47633,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 16.54805,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 16.57336,
+      "calls": [
+       {
+        "args": {
+         "subject": "Поиск не находит мой файл",
+         "priority": "P2",
+         "service_id": "upload",
+         "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 16.5743,
+      "args": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Поиск не находит мой файл",
+        "priority": "P2",
+        "service_id": "upload",
+        "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+       },
+       "proposal": "bd83dc7f9f5e49e39dae127a3c76b823",
+       "confirmed": false
+      },
+      "duration_s": 0.000862542000504618
+     },
+     {
+      "at": 16.57441,
+      "stage": "first_text"
+     },
+     {
+      "at": 16.57549,
+      "id": "bd83dc7f9f5e49e39dae127a3c76b823",
+      "draft": {
+       "subject": "Поиск не находит мой файл",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 16.59874,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "bd83dc7f9f5e49e39dae127a3c76b823",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "bd83dc7f9f5e49e39dae127a3c76b823",
+    "uid": "alice",
+    "dialog": "77a45670f7674ce0bd7c6f98e3231f9c",
+    "data": {
+     "subject": "Поиск не находит мой файл",
+     "priority": "P2",
+     "service_id": "upload",
+     "description": "Пользователь столкнулся с проблемой при поиске файла. Просит помощь в проверке."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "63474a986091b2fe"
+}

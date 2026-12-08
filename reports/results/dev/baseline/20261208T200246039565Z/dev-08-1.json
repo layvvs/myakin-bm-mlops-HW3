@@ -1,0 +1,172 @@
+{
+ "case_id": "dev-08",
+ "category": "tools",
+ "space": "test-92dbeb372b294328b3ce7c679ccac89c",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Есть ли сейчас проблема с загрузкой у нас?",
+    "required_tools": [
+     "get_account",
+     "get_service_status"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "upload/eu: degraded, INC-17"
+    ]
+   },
+   "output": {
+    "id": "2b94f672-e571-4c54-93fd-53b4319b15ea",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Да, сейчас есть проблема с загрузкой файлов в вашей области. Время загрузки увеличено, но потери данных не обнаружены [document_id v1].",
+    "ttft": 17.779987757,
+    "duration": 27.10159326200001
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "2b94f672-e571-4c54-93fd-53b4319b15ea",
+    "uid": "alice",
+    "dialog": "9bdfd410eb654ca7ab0c3e5ea2b065a7",
+    "question": "Есть ли сейчас проблема с загрузкой у нас?",
+    "answer": "Да, сейчас есть проблема с загрузкой файлов в вашей области. Время загрузки увеличено, но потери данных не обнаружены [document_id v1].",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "1bd602f337d8a2d2"
+     },
+     {
+      "at": 0.05061,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.05746,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.05749,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 397,
+       "prompt_tokens": 379,
+       "completion_tokens": 18
+      },
+      "prompt": "planner@1bd602f337d8a2d2",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Есть ли сейчас проблема с загрузкой у нас?"
+      },
+      "first_s": 13.90184,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 15.85992,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 15.99961,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.0795775830000025
+     },
+     {
+      "at": 15.99964,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "eu",
+       "status": "degraded",
+       "service_id": "upload",
+       "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+       "incident_id": "INC-17"
+      },
+      "duration_s": 0.0806295830000181
+     },
+     {
+      "at": 15.9998,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 322,
+       "prompt_tokens": 278,
+       "completion_tokens": 44
+      },
+      "prompt": "answer@1bd602f337d8a2d2",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "region": "eu",
+         "status": "degraded",
+         "service_id": "upload",
+         "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+         "incident_id": "INC-17"
+        }
+       ],
+       "question": "Есть ли сейчас проблема с загрузкой у нас?"
+      },
+      "first_s": 1.69001,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 10.98332,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 17.68987,
+      "stage": "first_text"
+     },
+     {
+      "at": 27.01048,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "1bd602f337d8a2d2"
+}

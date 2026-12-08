@@ -1,0 +1,9 @@
+{
+  "experiment": "policy-excerpts",
+  "baseline": {"rerank": false, "policy_excerpts": false},
+  "candidate": {"rerank": false, "policy_excerpts": true},
+  "top_k": 4, "chunk_chars": 500, "history_turns": 3, "memory_k": 3,
+  "context_bytes": 7600, "plan_tokens": 180, "select_tokens": 36, "answer_tokens": 180,
+  "max_llm_calls": 4, "max_tools": 4, "parallel": 8, "deadline_s": 100,
+  "provider_timeout_s": 38, "temperature": 0.1, "seed": 42
+}

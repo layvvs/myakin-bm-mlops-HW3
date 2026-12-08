@@ -1,0 +1,173 @@
+{
+ "case_id": "own-10",
+ "category": "tools",
+ "space": "test-c9717b31c2fa419092e032c98b4f866d",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Есть ли сейчас массовый сбой загрузок у нас?",
+    "required_tools": [
+     "get_account",
+     "get_service_status"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "upload/us operational"
+    ]
+   },
+   "output": {
+    "id": "3983a853-ce84-4b93-8e1a-71305f782159",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\nСервис upload в регионе us: operational. Штатная работа.\n",
+    "ttft": 5.591489960999752,
+    "duration": 5.598837961000754
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "3983a853-ce84-4b93-8e1a-71305f782159",
+    "uid": "boris",
+    "dialog": "1ebec5099547453cb50801d765ac191f",
+    "question": "Есть ли сейчас массовый сбой загрузок у нас?",
+    "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\nСервис upload в регионе us: operational. Штатная работа.\n",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01538,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02204,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02275,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 407,
+       "prompt_tokens": 362,
+       "completion_tokens": 45
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Есть ли сейчас массовый сбой загрузок у нас?"
+      },
+      "first_s": 0.35375,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 5.49086,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 5.51376,
+      "calls": [
+       {
+        "args": {
+         "service_id": "upload"
+        },
+        "name": "get_service_status"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 5.55218,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.038278083000477636
+     },
+     {
+      "at": 5.5522,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Borealis",
+       "plan": "Business",
+       "region": "us",
+       "tenant_id": "borealis",
+       "storage_used_gib": 1200,
+       "storage_limit_gib": 5000
+      },
+      "duration_s": 0.03838283400000364
+     },
+     {
+      "at": 5.5884,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03616541700102971
+     },
+     {
+      "at": 5.58841,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "us",
+       "status": "operational",
+       "service_id": "upload",
+       "description": "Штатная работа.",
+       "incident_id": null
+      },
+      "duration_s": 0.03621579199898406
+     },
+     {
+      "at": 5.58843,
+      "stage": "first_text"
+     },
+     {
+      "at": 5.59483,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

@@ -1,0 +1,173 @@
+{
+ "case_id": "dev-08",
+ "category": "tools",
+ "space": "test-1fe9f997f26a4d109f3a891baa7617da",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Есть ли сейчас проблема с загрузкой у нас?",
+    "required_tools": [
+     "get_account",
+     "get_service_status"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "upload/eu: degraded, INC-17"
+    ]
+   },
+   "output": {
+    "id": "2b485972-7976-41d6-9170-c3f1e139ef03",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+    "ttft": 18.476503840999612,
+    "duration": 18.485228382999594
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "2b485972-7976-41d6-9170-c3f1e139ef03",
+    "uid": "alice",
+    "dialog": "de3fb134ed4143d6a42273f73f36fd04",
+    "question": "Есть ли сейчас проблема с загрузкой у нас?",
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис upload в регионе eu: degraded. Увеличено время загрузки файлов; потери данных не обнаружено. Инцидент INC-17.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "a46bd64c914a30dd"
+     },
+     {
+      "at": 0.01588,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02242,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02302,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 406,
+       "prompt_tokens": 361,
+       "completion_tokens": 45
+      },
+      "prompt": "planner@a46bd64c914a30dd",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Есть ли сейчас проблема с загрузкой у нас?"
+      },
+      "first_s": 13.28164,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 18.21032,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.23762,
+      "calls": [
+       {
+        "args": {
+         "service_id": "upload"
+        },
+        "name": "get_service_status"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 18.32701,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.08875254200029303
+     },
+     {
+      "at": 18.32703,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.08920004199990217
+     },
+     {
+      "at": 18.36019,
+      "path": "/status/upload",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03304716700040444
+     },
+     {
+      "at": 18.36021,
+      "args": {
+       "service_id": "upload"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "eu",
+       "status": "degraded",
+       "service_id": "upload",
+       "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+       "incident_id": "INC-17"
+      },
+      "duration_s": 0.033181083999807015
+     },
+     {
+      "at": 18.36024,
+      "stage": "first_text"
+     },
+     {
+      "at": 18.36841,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "a46bd64c914a30dd"
+}

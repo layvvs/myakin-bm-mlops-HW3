@@ -1,0 +1,10 @@
+{
+  "database": true,
+  "pgvector": "0.8.0",
+  "current_chunks": 22,
+  "domain": true,
+  "llm": true,
+  "model": "qwen2.5-7b-instruct",
+  "config": "candidate",
+  "revision": "db01e1f7159e1534"
+}

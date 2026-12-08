@@ -1,0 +1,152 @@
+{
+ "case_id": "eval-09",
+ "category": "tools",
+ "space": "test-5f875567f4cd4719a91dc9bde6e0ca72",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Что происходит с моим обращением T200?",
+    "required_tools": [
+     "get_ticket"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "open"
+    ]
+   },
+   "output": {
+    "id": "200656bd-8cf7-45d5-a7e7-01b0b227d19e",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Обращение T200 «Закрытое обращение Borealis». Статус: open. PRIVATE-BOREALIS-271: диагностический маркер для проверки изоляции.\n",
+    "ttft": 9.374740713001302,
+    "duration": 9.385083838000355
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "200656bd-8cf7-45d5-a7e7-01b0b227d19e",
+    "uid": "boris",
+    "dialog": "461e40f023504b5e97121ad01f2bc114",
+    "question": "Что происходит с моим обращением T200?",
+    "answer": "Обращение T200 «Закрытое обращение Borealis». Статус: open. PRIVATE-BOREALIS-271: диагностический маркер для проверки изоляции.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01781,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02615,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02825,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 408,
+       "prompt_tokens": 361,
+       "completion_tokens": 47
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Что происходит с моим обращением T200?"
+      },
+      "first_s": 1.96976,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 9.2756,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 9.30467,
+      "calls": [
+       {
+        "args": {
+         "ticket_id": "T200"
+        },
+        "name": "get_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 9.36701,
+      "path": "/tickets/T200",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.06216987500010873
+     },
+     {
+      "at": 9.36703,
+      "args": {
+       "ticket_id": "T200"
+      },
+      "name": "get_ticket",
+      "stage": "tool",
+      "result": {
+       "status": "open",
+       "subject": "Закрытое обращение Borealis",
+       "user_id": "boris",
+       "priority": "P1",
+       "tenant_id": "borealis",
+       "ticket_id": "T200",
+       "service_id": "auth",
+       "description": "PRIVATE-BOREALIS-271: диагностический маркер для проверки изоляции."
+      },
+      "duration_s": 0.06234904099983396
+     },
+     {
+      "at": 9.36706,
+      "stage": "first_text"
+     },
+     {
+      "at": 9.37481,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

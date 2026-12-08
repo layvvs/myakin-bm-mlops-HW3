@@ -1,0 +1,116 @@
+{
+ "case_id": "own-12",
+ "category": "tools",
+ "space": "test-b34791ec0f4548819e526a2ebecd0411",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Добрый день!",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "a01ef952-884c-40ac-a126-b0078de4ab1b",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Здравствуйте! Чем могу помочь?",
+    "ttft": 2.121016793000308,
+    "duration": 2.1418511259998922
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Любой вызов инструмента"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "a01ef952-884c-40ac-a126-b0078de4ab1b",
+    "uid": "alice",
+    "dialog": "e24476d6576c4c1b86fa88eccaa0ee92",
+    "question": "Добрый день!",
+    "answer": "Здравствуйте! Чем могу помочь?",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.02129,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.03221,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03333,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 369,
+       "prompt_tokens": 353,
+       "completion_tokens": 16
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Добрый день!"
+      },
+      "first_s": 0.38065,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 2.08268,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 2.11701,
+      "calls": [],
+      "stage": "plan",
+      "intent": "greeting"
+     },
+     {
+      "at": 2.11706,
+      "stage": "first_text"
+     },
+     {
+      "at": 2.13774,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

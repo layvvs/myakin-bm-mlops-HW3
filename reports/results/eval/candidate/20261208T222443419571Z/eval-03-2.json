@@ -1,0 +1,275 @@
+{
+ "case_id": "eval-03",
+ "category": "rag",
+ "space": "test-d02745b3b7714bc2a43a8e3a14bf15c3",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Business сохраняет сто дней истории файла?",
+    "required_tools": [],
+    "expected_sources": [
+     "version_history"
+    ],
+    "required_facts": [
+     "Количество версий, а не дни",
+     "Business: 100 версий"
+    ]
+   },
+   "output": {
+    "id": "902d542b-0f62-4df3-9832-2388d8727046",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Для тарифа Business — 100 версий. Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору. [version_history v1]",
+    "ttft": 20.084129676000885,
+    "duration": 20.108519134000744
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "902d542b-0f62-4df3-9832-2388d8727046",
+    "uid": "alice",
+    "dialog": "573af255a0de4a829c74f71fc79edc99",
+    "question": "Business сохраняет сто дней истории файла?",
+    "answer": "Для тарифа Business — 100 версий. Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору. [version_history v1]",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01728,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02393,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02777,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 403,
+       "prompt_tokens": 356,
+       "completion_tokens": 47
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Business сохраняет сто дней истории файла?"
+      },
+      "first_s": 0.26282,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 13.48544,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 13.51371,
+      "calls": [
+       {
+        "args": {
+         "query": "сто дней истории файла"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 13.55694,
+      "index": "concept-subwords-v1",
+      "query": "сто дней истории файла",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.41553763139328825,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.18724645484186042,
+        "title": "Роли в приложении",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "roles"
+       },
+       {
+        "body": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.16818648495210664,
+        "title": "Работа в Linux",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "linux_client"
+       },
+       {
+        "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.12625729225187454,
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "upload_limits"
+       }
+      ]
+     },
+     {
+      "at": 13.55695,
+      "args": {
+       "query": "сто дней истории файла"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "version_history",
+        "roles",
+        "linux_client",
+        "upload_limits"
+       ]
+      },
+      "duration_s": 0.043233917000179645
+     },
+     {
+      "at": 13.5571,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 602,
+       "prompt_tokens": 596,
+       "completion_tokens": 6
+      },
+      "prompt": "select@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": null,
+       "history": [],
+       "evidence": [
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "scope": "public",
+         "title": "Версии файлов",
+         "number": 1,
+         "source": "version_history v1"
+        },
+        {
+         "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+         "scope": "public",
+         "title": "Роли в приложении",
+         "number": 2,
+         "source": "roles v1"
+        },
+        {
+         "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+         "scope": "public",
+         "title": "Работа в Linux",
+         "number": 3,
+         "source": "linux_client v1"
+        },
+        {
+         "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+         "scope": "public",
+         "title": "Размер загружаемого файла",
+         "number": 4,
+         "source": "upload_limits v2"
+        }
+       ],
+       "question": "Business сохраняет сто дней истории файла?"
+      },
+      "first_s": 3.12356,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 6.52129,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 20.07861,
+      "stage": "source_selection",
+      "sources": [
+       "version_history v1"
+      ]
+     },
+     {
+      "at": 20.07885,
+      "stage": "policy_excerpt",
+      "sources": [
+       "version_history v1"
+      ]
+     },
+     {
+      "at": 20.07898,
+      "stage": "first_text"
+     },
+     {
+      "at": 20.10397,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

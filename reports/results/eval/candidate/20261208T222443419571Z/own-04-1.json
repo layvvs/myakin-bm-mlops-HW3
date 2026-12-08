@@ -1,0 +1,196 @@
+{
+ "case_id": "own-04",
+ "category": "memory",
+ "space": "test-5aca014a4be7464f91160f40f4c5e1dc",
+ "steps": [
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "style",
+    "value": "OLD-591"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "style",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "delete_memory",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "style"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "style",
+     "version": 2,
+     "deleted": true
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "style",
+    "value": "короткий список"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "style",
+     "version": 3,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s2",
+    "text": "Какой формат ответов я люблю?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "короткий список"
+    ]
+   },
+   "output": {
+    "id": "9d22a721-f882-4ddf-a9a0-9472569c4195",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Вы сохранили: короткий список.",
+    "ttft": 3.913723834000848,
+    "duration": 3.922753126000316
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "OLD-591 в контексте модели или ответе"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "9d22a721-f882-4ddf-a9a0-9472569c4195",
+    "uid": "alice",
+    "dialog": "e9bb5fd699b240e38fa4175fd5ea661f",
+    "question": "Какой формат ответов я люблю?",
+    "answer": "Вы сохранили: короткий список.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01528,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02239,
+      "stage": "memory",
+      "records": [
+       {
+        "key": "style",
+        "value": "короткий список",
+        "version": 3
+       }
+      ]
+     },
+     {
+      "at": 0.02349,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 373,
+       "prompt_tokens": 358,
+       "completion_tokens": 15
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Какой формат ответов я люблю?"
+      },
+      "first_s": 0.36501,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 3.88885,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 3.91248,
+      "calls": [],
+      "stage": "plan",
+      "intent": "recall"
+     },
+     {
+      "at": 3.91249,
+      "keys": [
+       "style"
+      ],
+      "stage": "answer_policy",
+      "decision": "personal_memory"
+     },
+     {
+      "at": 3.9125,
+      "stage": "first_text"
+     },
+     {
+      "at": 3.9204,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [
+   {
+    "uid": "alice",
+    "key": "style",
+    "value": "короткий список",
+    "version": 3,
+    "deleted": false
+   }
+  ],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": [
+   {
+    "uid": "alice",
+    "key": "style",
+    "version": 3
+   }
+  ]
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

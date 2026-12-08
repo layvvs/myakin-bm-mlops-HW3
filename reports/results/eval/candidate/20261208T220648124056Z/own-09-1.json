@@ -1,0 +1,301 @@
+{
+ "case_id": "own-09",
+ "category": "rag",
+ "space": "test-c81c6831a53f449f852b1595e61abd34",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "На Starter можно отправить ровно 100 МиБ одним файлом?",
+    "required_tools": [],
+    "expected_sources": [
+     "upload_limits"
+    ],
+    "required_facts": [
+     "Да, граница 100 МиБ включена"
+    ]
+   },
+   "output": {
+    "id": "f39240e9-c62d-4c09-8c0f-2adae240c67f",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nПо размеру одного файла 100 МиБ проходит по лимиту размера тарифа Starter (100 МиБ). [upload_limits v2]",
+    "ttft": 8.79449317000035,
+    "duration": 12.995392339000318
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "f39240e9-c62d-4c09-8c0f-2adae240c67f",
+    "uid": "alice",
+    "dialog": "0ee9359d024b431680d8686d485738e9",
+    "question": "На Starter можно отправить ровно 100 МиБ одним файлом?",
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nПо размеру одного файла 100 МиБ проходит по лимиту размера тарифа Starter (100 МиБ). [upload_limits v2]",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "33bb00ab0f45a30c"
+     },
+     {
+      "at": 0.01543,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02334,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.0245,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 435,
+       "prompt_tokens": 366,
+       "completion_tokens": 69
+      },
+      "prompt": "planner@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "На Starter можно отправить ровно 100 МиБ одним файлом?"
+      },
+      "first_s": 0.36966,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 8.68997,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 8.71475,
+      "calls": [
+       {
+        "args": {},
+        "name": "get_account"
+       },
+       {
+        "args": {
+         "query": "Starter 100 MiB файл"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 8.77231,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.057464792000246234
+     },
+     {
+      "at": 8.77233,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.05756908300008945
+     },
+     {
+      "at": 8.79017,
+      "index": "concept-subwords-v1",
+      "query": "Starter 100 MiB файл",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.620533571211791,
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "upload_limits"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3277694780323907,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.2774854446869843,
+        "title": "Квота организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "storage_quota"
+       },
+       {
+        "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.1842670741162918,
+        "title": "Публичные ссылки",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "public_links"
+       }
+      ]
+     },
+     {
+      "at": 8.79018,
+      "args": {
+       "query": "Starter 100 MiB файл"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "upload_limits",
+        "version_history",
+        "storage_quota",
+        "public_links"
+       ]
+      },
+      "duration_s": 0.017845999999735795
+     },
+     {
+      "at": 8.7902,
+      "stage": "first_text"
+     },
+     {
+      "at": 8.79045,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 663,
+       "prompt_tokens": 657,
+       "completion_tokens": 6
+      },
+      "prompt": "select@33bb00ab0f45a30c",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": {
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "tenant_id": "aurora",
+        "storage_used_gib": 480,
+        "storage_limit_gib": 500
+       },
+       "history": [],
+       "evidence": [
+        {
+         "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+         "scope": "public",
+         "title": "Размер загружаемого файла",
+         "number": 1,
+         "source": "upload_limits v2"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "scope": "public",
+         "title": "Версии файлов",
+         "number": 2,
+         "source": "version_history v1"
+        },
+        {
+         "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+         "scope": "public",
+         "title": "Квота организации",
+         "number": 3,
+         "source": "storage_quota v1"
+        },
+        {
+         "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+         "scope": "public",
+         "title": "Публичные ссылки",
+         "number": 4,
+         "source": "public_links v2"
+        }
+       ],
+       "question": "На Starter можно отправить ровно 100 МиБ одним файлом?"
+      },
+      "first_s": 3.43644,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 4.17823,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 12.96901,
+      "stage": "source_selection",
+      "sources": [
+       "upload_limits v2"
+      ]
+     },
+     {
+      "at": 12.98862,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "33bb00ab0f45a30c"
+}

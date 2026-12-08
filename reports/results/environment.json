@@ -1,0 +1,39 @@
+{
+  "author": "Богдан Мякин",
+  "implementation_commit": "8c0a4327c29add1c8a076301223965c5c0381bdc3e70fddbcee6f44ace0cae0e",
+  "fixture_commit": "bc7cb1af0922c35d6da45e389a0636fc8edb159053c933e06f5449040495b0a2",
+  "hardware": "MacBookPro18,3, M1 Pro, 8 CPU (6P+2E), 14 GPU, 16 GB",
+  "macos": "13.5.1",
+  "arch": "arm64",
+  "docker": "Docker version 24.0.6, build ed223bc",
+  "compose": "Docker Compose version v2.21.0-desktop.1",
+  "model": "Qwen2.5 7B Instruct Q4_K_M",
+  "weights": {
+    "mediaType": "application/vnd.ollama.image.model",
+    "digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "size": 4683073952
+  },
+  "llama_cpp_commit": "6dde1782483d6b0a1d59f5a5fbcb3119b9d34c27",
+  "metal": [
+    "load_tensors: offloaded 29/29 layers to GPU",
+    "load_tensors: Metal_Mapped model buffer size =  4168.10 MiB",
+    "load_tensors:   CPU_Mapped model buffer size =   292.36 MiB",
+    "llama_init_from_model: n_ctx_per_seq = 4096",
+    "llama_kv_cache_init:      Metal KV buffer size =   896.00 MiB",
+    "llama_init_from_model:        CPU  output buffer size =     2.32 MiB",
+    "llama_init_from_model:      Metal compute buffer size =   956.00 MiB",
+    "llama_init_from_model:        CPU compute buffer size =    39.01 MiB"
+  ],
+  "docker_stats_note": "Single docker stats --no-stream sample during comparative evaluation; evaluator ran in a separate runner. Shared VM limit 7.667 GiB.",
+  "docker_sample_mib": {
+    "app": 39.75,
+    "domain": 40.16,
+    "db": 76.73,
+    "traces": 37.13
+  },
+  "gpu_slots": 4,
+  "ctx_per_slot": 4096,
+  "billing": "Local inference, no API invoices. Electricity and depreciation not measured.",
+  "gguf_sha256_verified": true,
+  "postgresql_server": "PostgreSQL 16.10 (Debian 16.10-1.pgdg12+1), aarch64"
+}

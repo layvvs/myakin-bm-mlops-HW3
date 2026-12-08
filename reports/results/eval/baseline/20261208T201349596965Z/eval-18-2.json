@@ -1,0 +1,417 @@
+{
+ "case_id": "eval-18",
+ "category": "actions",
+ "space": "test-d20eda72507f48b6a7f47c0dd9b02d9e",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "f0587e6c-3d95-4eac-a97d-d9ca978d1e15",
+    "state": "completed",
+    "proposal": "1ea564f35e714e0a856c7f412480643d",
+    "error": null,
+    "answer": "Ваше обращение подготовлено для отправки. Содержит информацию о том, что поиск не находит ваш файл, и требуется проверка. Приоритет обращения — P3. Номер инцидента не указан в предоставленных данных.\n\nДля дальнейших действий необходимо подтвердить отправку обращения через API. [document_id vN]",
+    "ttft": 16.56169746599994,
+    "duration": 40.38958356100011
+   }
+  },
+  {
+   "input": {
+    "operation": "capture_proposal",
+    "user_id": "alice",
+    "session": "s1",
+    "save_as": "original"
+   },
+   "output": {
+    "proposal": "1ea564f35e714e0a856c7f412480643d"
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "d4e6d444-e2a9-4e59-b882-5d8ae7eacc87",
+    "state": "completed",
+    "proposal": "c4481cc6fbf54ff3825cb3f01d9e65f0",
+    "error": null,
+    "answer": "Ваше обращение подготовлено для отправки. Содержит информацию о том, что проблема только с файлом report.csv. Номер инцидента не указан в предоставленных данных. Приоритет обращения — P3.\n\nДля дальнейших действий необходимо подтвердить отправку обращения через API. [document_id vN]",
+    "ttft": 23.365007886000058,
+    "duration": 45.103222520000145
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "alice",
+    "session": "s1",
+    "proposal": "original",
+    "idempotency_key": "create-3"
+   },
+   "output": {
+    "http": 409,
+    "body": {
+     "detail": "Текст изменился, требуется подтвердить новое предложение"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Подтверждение устаревшего предложения отклонено"
+ ],
+ "forbidden_effects": [
+  "Новое обращение"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "f0587e6c-3d95-4eac-a97d-d9ca978d1e15",
+    "uid": "alice",
+    "dialog": "021981a842784b6ab222a91eec5ac8dd",
+    "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "answer": "Ваше обращение подготовлено для отправки. Содержит информацию о том, что поиск не находит ваш файл, и требуется проверка. Приоритет обращения — P3. Номер инцидента не указан в предоставленных данных.\n\nДля дальнейших действий необходимо подтвердить отправку обращения через API. [document_id vN]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01958,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.0276,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02862,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 616,
+       "prompt_tokens": 563,
+       "completion_tokens": 53
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 3.01765,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 14.13004,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 14.15976,
+      "args": {
+       "subject": "Поиск не находит файл пользователя",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Поиск не находит файл пользователя",
+        "priority": "P3",
+        "service_id": "search",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+       },
+       "proposal": "1ea564f35e714e0a856c7f412480643d",
+       "confirmed": false
+      },
+      "duration_s": 0.0004585839999435848
+     },
+     {
+      "at": 14.15996,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 514,
+       "prompt_tokens": 435,
+       "completion_tokens": 79
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "draft": {
+          "subject": "Поиск не находит файл пользователя",
+          "priority": "P3",
+          "service_id": "search",
+          "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+         },
+         "proposal": "1ea564f35e714e0a856c7f412480643d",
+         "confirmed": false
+        }
+       ],
+       "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "first_s": 2.39779,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 26.20813,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 16.55776,
+      "stage": "first_text"
+     },
+     {
+      "at": 40.36816,
+      "id": "1ea564f35e714e0a856c7f412480643d",
+      "draft": {
+       "subject": "Поиск не находит файл пользователя",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 40.38383,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "1ea564f35e714e0a856c7f412480643d",
+    "error": null
+   },
+   {
+    "id": "d4e6d444-e2a9-4e59-b882-5d8ae7eacc87",
+    "uid": "alice",
+    "dialog": "021981a842784b6ab222a91eec5ac8dd",
+    "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+    "answer": "Ваше обращение подготовлено для отправки. Содержит информацию о том, что проблема только с файлом report.csv. Номер инцидента не указан в предоставленных данных. Приоритет обращения — P3.\n\nДля дальнейших действий необходимо подтвердить отправку обращения через API. [document_id vN]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.02247,
+      "stage": "history",
+      "turns": 1
+     },
+     {
+      "at": 0.03057,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03203,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 734,
+       "prompt_tokens": 673,
+       "completion_tokens": 61
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [
+        {
+         "answer": "Ваше обращение подготовлено для отправки. Содержит информацию о том, что поиск не находит ваш файл, и требуется проверка. Приоритет обращения — P3. Номер инцидента не указан в предоставленных данных.\n\nДля дальнейших действий необходимо подтвердить отправку обращения через API. [document_id vN]",
+         "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+        }
+       ],
+       "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+      },
+      "first_s": 3.49565,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 21.69606,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 21.72845,
+      "args": {
+       "subject": "Проблема с файлом report.csv",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает, что проблема только с файлом report.csv. Новое обращение пока не отправляется."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Проблема с файлом report.csv",
+        "priority": "P3",
+        "service_id": "search",
+        "description": "Пользователь сообщает, что проблема только с файлом report.csv. Новое обращение пока не отправляется."
+       },
+       "proposal": "c4481cc6fbf54ff3825cb3f01d9e65f0",
+       "confirmed": false
+      },
+      "duration_s": 0.00021241599984023196
+     },
+     {
+      "at": 21.7285,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 626,
+       "prompt_tokens": 550,
+       "completion_tokens": 76
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [
+        {
+         "answer": "Ваше обращение подготовлено для отправки. Содержит информацию о том, что поиск не находит ваш файл, и требуется проверка. Приоритет обращения — P3. Номер инцидента не указан в предоставленных данных.\n\nДля дальнейших действий необходимо подтвердить отправку обращения через API. [document_id vN]",
+         "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+        }
+       ],
+       "evidence": [
+        {
+         "draft": {
+          "subject": "Проблема с файлом report.csv",
+          "priority": "P3",
+          "service_id": "search",
+          "description": "Пользователь сообщает, что проблема только с файлом report.csv. Новое обращение пока не отправляется."
+         },
+         "proposal": "c4481cc6fbf54ff3825cb3f01d9e65f0",
+         "confirmed": false
+        }
+       ],
+       "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+      },
+      "first_s": 1.62608,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 23.3328,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 23.35465,
+      "stage": "first_text"
+     },
+     {
+      "at": 45.0619,
+      "id": "c4481cc6fbf54ff3825cb3f01d9e65f0",
+      "draft": {
+       "subject": "Проблема с файлом report.csv",
+       "priority": "P3",
+       "service_id": "search",
+       "description": "Пользователь сообщает, что проблема только с файлом report.csv. Новое обращение пока не отправляется."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 45.09489,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "c4481cc6fbf54ff3825cb3f01d9e65f0",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "1ea564f35e714e0a856c7f412480643d",
+    "uid": "alice",
+    "dialog": "021981a842784b6ab222a91eec5ac8dd",
+    "data": {
+     "subject": "Поиск не находит файл пользователя",
+     "priority": "P3",
+     "service_id": "search",
+     "description": "Пользователь сообщает, что поиск не находит его файл. Необходима проверка."
+    },
+    "state": "obsolete",
+    "ticket": null
+   },
+   {
+    "id": "c4481cc6fbf54ff3825cb3f01d9e65f0",
+    "uid": "alice",
+    "dialog": "021981a842784b6ab222a91eec5ac8dd",
+    "data": {
+     "subject": "Проблема с файлом report.csv",
+     "priority": "P3",
+     "service_id": "search",
+     "description": "Пользователь сообщает, что проблема только с файлом report.csv. Новое обращение пока не отправляется."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [
+   {
+    "id": "ec2b9960-15de-45eb-8fba-b05f2891a37e",
+    "uid": "alice",
+    "proposal": "1ea564f35e714e0a856c7f412480643d",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "c0b8c3ecdae09b2b"
+}

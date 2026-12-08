@@ -1,0 +1,171 @@
+{
+ "case_id": "eval-07",
+ "category": "tools",
+ "space": "test-18a06064a4bb4cd1b131b55c2a8e76be",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "Business"
+    ]
+   },
+   "output": {
+    "id": "4e97c826-f783-4251-a1ed-81434aaadbf2",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Ваш тариф фактически Business, так как данные из черновика показывают план \"Business\" для тенанта Borealis. Источник: evidence.",
+    "ttft": 9.732660504000023,
+    "duration": 19.674070008000058
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "4e97c826-f783-4251-a1ed-81434aaadbf2",
+    "uid": "boris",
+    "dialog": "05f7334d818a462d8ce7eaf8ac8f63e7",
+    "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+    "answer": "Ваш тариф фактически Business, так как данные из черновика показывают план \"Business\" для тенанта Borealis. Источник: evidence.",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.03031,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.04059,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.0437,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 580,
+       "prompt_tokens": 566,
+       "completion_tokens": 14
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Я думаю, у нас Starter. Проверь фактический тариф."
+      },
+      "first_s": 3.09561,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 7.49334,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 7.62459,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.0867395419999184
+     },
+     {
+      "at": 7.62461,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Borealis",
+       "plan": "Business",
+       "region": "us",
+       "tenant_id": "borealis",
+       "storage_used_gib": 1200,
+       "storage_limit_gib": 5000
+      },
+      "duration_s": 0.08701687500001754
+     },
+     {
+      "at": 7.62467,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 440,
+       "prompt_tokens": 398,
+       "completion_tokens": 42
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "name": "Borealis",
+         "plan": "Business",
+         "region": "us",
+         "tenant_id": "borealis",
+         "storage_used_gib": 1200,
+         "storage_limit_gib": 5000
+        }
+       ],
+       "question": "Я думаю, у нас Starter. Проверь фактический тариф."
+      },
+      "first_s": 2.0915,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 12.02309,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 9.71721,
+      "stage": "first_text"
+     },
+     {
+      "at": 19.65996,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "c0b8c3ecdae09b2b"
+}

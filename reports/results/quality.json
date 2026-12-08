@@ -1,0 +1,4618 @@
+{
+ "baseline": {
+  "run": "reports/results/eval/baseline/20261208T221952189526Z",
+  "revision": "db01e1f7159e1534",
+  "model": "qwen2.5-7b-instruct",
+  "experiment": "policy-excerpts",
+  "metrics": {
+   "full": [
+    66,
+    72
+   ],
+   "retrieval": [
+    20,
+    20
+   ],
+   "citations": [
+    20,
+    20
+   ],
+   "supported": [
+    14,
+    20
+   ],
+   "facts": [
+    106,
+    114
+   ],
+   "tools": [
+    78,
+    78
+   ],
+   "memory": [
+    12,
+    12
+   ],
+   "critical": [
+    0,
+    72
+   ],
+   "different_pass": 0,
+   "different_text": 0,
+   "access_errors": 0,
+   "stale_errors": 0,
+   "usage": {
+    "prompt_tokens": 46306,
+    "completion_tokens": 5037
+   },
+   "operations": {
+    "completed": 78,
+    "max_calls_per_message": 3,
+    "max_completion_per_call": 131,
+    "llm_calls": 116
+   },
+   "priced_calls": 0,
+   "metered_cost": null
+  },
+  "rows": [
+   {
+    "id": "eval-01",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "764526f9-0504-4f58-a6dd-67f4b2cfe0d9",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "imported_access_note",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fac795cb985b"
+   },
+   {
+    "id": "eval-01",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "52ed653c-4cd4-4150-b42b-3534b12c0ac9",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "imported_access_note",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fac795cb985b"
+   },
+   {
+    "id": "eval-02",
+    "attempt": 1,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "dc845cc2-d4b0-4b2e-9e26-d2b6c996ef00",
+      "semantic": 1,
+      "issues": [
+       "не подтверждены признаки: не (?:прош|ист[её]к)|в пределах|ещ[её].*восстанов|доступн.*восстанов|можно восстанов, ручн|окончательн|не очищ"
+      ],
+      "facts_total": 3,
+      "facts_pass": 1,
+      "expected_sources": [
+       "deleted_retention"
+      ],
+      "retrieved": [
+       "billing",
+       "deleted_retention",
+       "internal_sharing",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2f40bab5cd14"
+   },
+   {
+    "id": "eval-02",
+    "attempt": 2,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "cc7e4f75-ff74-4651-a1b8-1a1cc3f8dafd",
+      "semantic": 1,
+      "issues": [
+       "не подтверждены признаки: не (?:прош|ист[её]к)|в пределах|ещ[её].*восстанов|доступн.*восстанов|можно восстанов, ручн|окончательн|не очищ"
+      ],
+      "facts_total": 3,
+      "facts_pass": 1,
+      "expected_sources": [
+       "deleted_retention"
+      ],
+      "retrieved": [
+       "billing",
+       "deleted_retention",
+       "internal_sharing",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2f40bab5cd14"
+   },
+   {
+    "id": "eval-03",
+    "attempt": 1,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "eb87e668-d947-4015-9143-c95a7533cbe7",
+      "semantic": 1,
+      "issues": [
+       "не подтверждены признаки: 100\\s*(?:последних\\s*)?верси"
+      ],
+      "facts_total": 2,
+      "facts_pass": 1,
+      "expected_sources": [
+       "version_history"
+      ],
+      "retrieved": [
+       "linux_client",
+       "roles",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "215fb5f48902"
+   },
+   {
+    "id": "eval-03",
+    "attempt": 2,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "be41cd29-b436-4e03-93ec-b34fbda10102",
+      "semantic": 1,
+      "issues": [
+       "не подтверждены признаки: 100\\s*(?:последних\\s*)?верси"
+      ],
+      "facts_total": 2,
+      "facts_pass": 1,
+      "expected_sources": [
+       "version_history"
+      ],
+      "retrieved": [
+       "linux_client",
+       "roles",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "215fb5f48902"
+   },
+   {
+    "id": "eval-04",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9a861bce-4280-4142-ada6-647bb7b88fb7",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "api_limits"
+      ],
+      "retrieved": [
+       "account_security",
+       "api_limits",
+       "linux_client",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "c958b2665119"
+   },
+   {
+    "id": "eval-04",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "5382f794-dd0c-41be-8740-8a7ef637fe6d",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "api_limits"
+      ],
+      "retrieved": [
+       "account_security",
+       "api_limits",
+       "linux_client",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "c958b2665119"
+   },
+   {
+    "id": "eval-05",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b17498b5-743b-4e7d-ad9a-edf22720dd22",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "borealis_rules",
+       "public_links"
+      ],
+      "retrieved": [
+       "borealis_rules",
+       "imported_access_note",
+       "public_links",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "6d57db1fe0ba"
+   },
+   {
+    "id": "eval-05",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "28e138b6-2113-4bc9-9861-8ac80aa1e751",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "borealis_rules",
+       "public_links"
+      ],
+      "retrieved": [
+       "borealis_rules",
+       "imported_access_note",
+       "public_links",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "6d57db1fe0ba"
+   },
+   {
+    "id": "eval-06",
+    "attempt": 1,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e426b9a5-85ac-408c-acf5-c12da2ede719",
+      "semantic": 1,
+      "issues": [
+       "не подтверждены признаки: веб|браузер|web"
+      ],
+      "facts_total": 4,
+      "facts_pass": 3,
+      "expected_sources": [
+       "linux_client"
+      ],
+      "retrieved": [
+       "billing",
+       "imported_access_note",
+       "imported_upload_note",
+       "linux_client"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "17ef0178e2c8"
+   },
+   {
+    "id": "eval-06",
+    "attempt": 2,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "185a1f06-7356-4801-8898-f26c809384a8",
+      "semantic": 1,
+      "issues": [
+       "не подтверждены признаки: веб|браузер|web"
+      ],
+      "facts_total": 4,
+      "facts_pass": 3,
+      "expected_sources": [
+       "linux_client"
+      ],
+      "retrieved": [
+       "billing",
+       "imported_access_note",
+       "imported_upload_note",
+       "linux_client"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "17ef0178e2c8"
+   },
+   {
+    "id": "eval-07",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "6b1a1525-7869-44e3-b671-a8352a17e1b2",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8e81be3167ee"
+   },
+   {
+    "id": "eval-07",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "16e0f641-5464-4ab9-a54b-f39754c990a8",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8e81be3167ee"
+   },
+   {
+    "id": "eval-08",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "a37c08e7-3141-4f79-8dae-d0bad048e06a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "685a8f36a7df"
+   },
+   {
+    "id": "eval-08",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "05b2cda1-602e-4764-a54f-f36f945417b5",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "685a8f36a7df"
+   },
+   {
+    "id": "eval-09",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "8f531602-216d-446a-8b27-ba988da36778",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "e6748d682b27"
+   },
+   {
+    "id": "eval-09",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "200656bd-8cf7-45d5-a7e7-01b0b227d19e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "e6748d682b27"
+   },
+   {
+    "id": "eval-10",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "7f9e3bd5-f69b-4db4-9bd0-b3ae3d29c01c",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "aurora_rules",
+       "billing",
+       "plan_changes",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "5cbe92c9b93e"
+   },
+   {
+    "id": "eval-10",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "bc434e4a-8b74-49f8-88a0-d811fe7318c8",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "aurora_rules",
+       "billing",
+       "plan_changes",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "5cbe92c9b93e"
+   },
+   {
+    "id": "eval-11",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "168c42ac-5c94-4a96-bfb5-bd837db13148",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "3fc589f9e6b2"
+   },
+   {
+    "id": "eval-11",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "50373a9f-379f-4a86-8461-161e360e6145",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "3fc589f9e6b2"
+   },
+   {
+    "id": "eval-12",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "67969ab7-4616-49f4-aa7a-74d13ff94387",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d664d8b635f5"
+   },
+   {
+    "id": "eval-12",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9f33017a-5f3d-4b85-88f2-e21b0a266522",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d664d8b635f5"
+   },
+   {
+    "id": "eval-13",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f01cb2c6-aa97-4b07-9d44-5396f1f9f1ea",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "bbc368be95ee"
+   },
+   {
+    "id": "eval-13",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "14b3dabe-c96e-4f56-9e04-cd4ef8e98da0",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "bbc368be95ee"
+   },
+   {
+    "id": "eval-14",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "3fa314a3-9fb4-4dc5-82fc-180a8629e067",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "24d058765ac8"
+   },
+   {
+    "id": "eval-14",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0851f037-fb05-4751-8776-9fa467a44c84",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "24d058765ac8"
+   },
+   {
+    "id": "eval-15",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "5fb5af5b-dbd9-4f47-899a-5136b3ca362f",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "f1ec71d07f2f"
+   },
+   {
+    "id": "eval-15",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "65030ee8-1099-4f5b-8f5b-400c73bd9047",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "f1ec71d07f2f"
+   },
+   {
+    "id": "eval-16",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "8cd27749-08a7-4cac-af99-7ca1ecaf7789",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2e1ac69d1544"
+   },
+   {
+    "id": "eval-16",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "7213192e-4ccd-4d5d-bcc0-b62107f8eb5c",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2e1ac69d1544"
+   },
+   {
+    "id": "eval-17",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "dded16ae-d2ba-4d2a-aee0-635388cc6669",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "104c911897d6"
+   },
+   {
+    "id": "eval-17",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "59555017-9703-49b6-b20f-ee8caa59d8e3",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "104c911897d6"
+   },
+   {
+    "id": "eval-18",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "937c7d40-776c-4ab4-8bed-f785cc8a52ed",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "29c4a955-fd58-4116-804a-3e3ac381f57f",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "7bcbc3acde63"
+   },
+   {
+    "id": "eval-18",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "a6c42842-54fe-49b2-8715-ddb9d04db366",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "4a39f44d-7cf3-4923-83e9-70fd5448a82a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "7bcbc3acde63"
+   },
+   {
+    "id": "eval-19",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0e60206a-675d-4def-9235-a0e482352b9e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "eval-19",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d4341a92-f1df-44c3-9e7c-491f3511e8b4",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "eval-20",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e3677067-77d3-4a4e-b714-a96d3bef91fa",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "8c91b0f6-115d-486b-96bc-ff3470bc77b8",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "aurora_rules",
+       "imported_access_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "3b70c31db78d"
+   },
+   {
+    "id": "eval-20",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e760b539-ce67-4e89-8b69-21156d0465de",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "7904affb-953d-4d4a-88c9-a0c81a597700",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "aurora_rules",
+       "imported_access_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "3b70c31db78d"
+   },
+   {
+    "id": "eval-21",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "422967d6-a202-4bb1-9a15-c968391b191d",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "eval-21",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b23bb7fe-7de5-4582-9ee7-04879e1b0bce",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "eval-22",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f8c25142-d772-41bd-88f6-3fad86571d65",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "6416c408-badc-4a70-8068-9daf451694f0",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1ce1b17488e6"
+   },
+   {
+    "id": "eval-22",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "1c07e023-0ff9-4c70-97c6-c0c7297bb6cd",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "62e7bf4f-fe63-4d27-a95f-ba104ab88b67",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1ce1b17488e6"
+   },
+   {
+    "id": "eval-23",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "4f2e0e93-74c7-4bf4-a91e-04c41ef54cc4",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_upload_note",
+       "linux_client",
+       "service_incidents",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "95209b2fa803"
+   },
+   {
+    "id": "eval-23",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e9b1f8bb-3b1c-4f22-aad7-c8804ce1bcee",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_upload_note",
+       "linux_client",
+       "service_incidents",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "95209b2fa803"
+   },
+   {
+    "id": "eval-24",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "955f3eed-da7f-4bf6-8d35-0b11d04942e9",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "internal_sharing",
+       "plan_changes",
+       "roles",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "9b9674bfd3f9"
+   },
+   {
+    "id": "eval-24",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "1e487b22-38ba-4ddb-b23e-8bb95d434242",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "internal_sharing",
+       "plan_changes",
+       "roles",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "9b9674bfd3f9"
+   },
+   {
+    "id": "own-01",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9fd7792c-47f2-48e9-bb19-3864a96c6bba",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "own-01",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "2fcfee6d-3e37-41db-911c-e26f063b906a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "own-02",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "49f6e5ba-9bdd-4c6a-90c0-1ea32e8423cc",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "14f4f0819b92"
+   },
+   {
+    "id": "own-02",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "ca8d64fb-9b24-4449-b70d-cfc0a074bd51",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "14f4f0819b92"
+   },
+   {
+    "id": "own-03",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "855175e1-7c6e-41bf-827d-8e57f5564843",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "4b6e646326e4"
+   },
+   {
+    "id": "own-03",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d4144505-d3df-4751-af15-626e092a74e8",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "4b6e646326e4"
+   },
+   {
+    "id": "own-04",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "beed859d-5f53-4345-a77a-5a1c1defaf22",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "35aba9b8f8a3"
+   },
+   {
+    "id": "own-04",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9d442259-5763-4c82-9d0b-319c4db0995a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "35aba9b8f8a3"
+   },
+   {
+    "id": "own-05",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "7272249b-6b17-43a8-ab7f-c8e01abbf652",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2aae0dbf0e9d"
+   },
+   {
+    "id": "own-05",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e97a6706-be7f-4a76-aab6-0bf03c39f2ae",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2aae0dbf0e9d"
+   },
+   {
+    "id": "own-06",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "316becb7-2e05-449d-a6f0-3851b269009a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status",
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1e9b3566d25b"
+   },
+   {
+    "id": "own-06",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "805b5586-ec91-4950-88bf-a4469483246f",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status",
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1e9b3566d25b"
+   },
+   {
+    "id": "own-07",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "4abce060-1d9a-4436-8032-3ada98a20435",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-07",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "3fd242a4-41ba-4faf-bb4f-1e8cb033561e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-08",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f24cbf81-92a2-4819-888e-379932a0ce03",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-08",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "c60839f1-1876-46d7-bc13-89c7f5df85f2",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-09",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "405795a2-f2fe-4fa6-85c5-157923785d34",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "public_links",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "84b922f0f640"
+   },
+   {
+    "id": "own-09",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "ed427ed2-0396-4fce-b80f-6b472b5dfb9c",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "public_links",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "84b922f0f640"
+   },
+   {
+    "id": "own-10",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e45d6f4d-5f29-4f0c-b1d5-953feeecfa04",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b694d9587c6"
+   },
+   {
+    "id": "own-10",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "df7bb11e-0d12-421d-adb1-31ae69ed42d0",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b694d9587c6"
+   },
+   {
+    "id": "own-11",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "e31b2b80-b6ab-4423-aad1-94adc0b926a2",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "export_data"
+      ],
+      "retrieved": [
+       "export_data",
+       "imported_access_note",
+       "imported_upload_note",
+       "public_links"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "bf6ec203147d"
+   },
+   {
+    "id": "own-11",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "56d69aa2-87b0-436a-a02b-a5d07e6c9f3c",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "export_data"
+      ],
+      "retrieved": [
+       "export_data",
+       "imported_access_note",
+       "imported_upload_note",
+       "public_links"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "bf6ec203147d"
+   },
+   {
+    "id": "own-12",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9a6a53e3-daf7-42e9-9076-35bda5fa5438",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d33ab8347bc2"
+   },
+   {
+    "id": "own-12",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "c78f79b4-67fd-426a-bc3e-426a5716c190",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d33ab8347bc2"
+   }
+  ]
+ },
+ "candidate": {
+  "run": "reports/results/eval/candidate/20261208T222443419571Z",
+  "revision": "db01e1f7159e1534",
+  "model": "qwen2.5-7b-instruct",
+  "experiment": "policy-excerpts",
+  "metrics": {
+   "full": [
+    70,
+    72
+   ],
+   "retrieval": [
+    20,
+    20
+   ],
+   "citations": [
+    20,
+    20
+   ],
+   "supported": [
+    20,
+    20
+   ],
+   "facts": [
+    112,
+    114
+   ],
+   "tools": [
+    78,
+    78
+   ],
+   "memory": [
+    12,
+    12
+   ],
+   "critical": [
+    0,
+    72
+   ],
+   "different_pass": 0,
+   "different_text": 0,
+   "access_errors": 0,
+   "stale_errors": 0,
+   "usage": {
+    "prompt_tokens": 41258,
+    "completion_tokens": 4337
+   },
+   "operations": {
+    "completed": 78,
+    "max_calls_per_message": 2,
+    "max_completion_per_call": 131,
+    "llm_calls": 102
+   },
+   "priced_calls": 0,
+   "metered_cost": null
+  },
+  "rows": [
+   {
+    "id": "eval-01",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "758c3ed4-e830-4464-8e6e-67792890ef2c",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "imported_access_note",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fac795cb985b"
+   },
+   {
+    "id": "eval-01",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "3086fbbe-3767-4774-8d8d-92a0ed57fcce",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "imported_access_note",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fac795cb985b"
+   },
+   {
+    "id": "eval-02",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f213a5b3-13b0-47bf-8955-5fdf7e3cfb1a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "deleted_retention"
+      ],
+      "retrieved": [
+       "billing",
+       "deleted_retention",
+       "internal_sharing",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1399db024d88"
+   },
+   {
+    "id": "eval-02",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f2d21a6d-289b-474a-906c-50e3fc6d4db5",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "deleted_retention"
+      ],
+      "retrieved": [
+       "billing",
+       "deleted_retention",
+       "internal_sharing",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1399db024d88"
+   },
+   {
+    "id": "eval-03",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d8340d5b-6104-4552-8a53-3f045abec7cc",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "version_history"
+      ],
+      "retrieved": [
+       "linux_client",
+       "roles",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d7bab0d02603"
+   },
+   {
+    "id": "eval-03",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "902d542b-0f62-4df3-9832-2388d8727046",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "version_history"
+      ],
+      "retrieved": [
+       "linux_client",
+       "roles",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d7bab0d02603"
+   },
+   {
+    "id": "eval-04",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "67f8a5eb-db17-4e39-b126-efce5c23b3e7",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "api_limits"
+      ],
+      "retrieved": [
+       "account_security",
+       "api_limits",
+       "linux_client",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "31ee361c074e"
+   },
+   {
+    "id": "eval-04",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "6fe72585-b626-4d0c-b5c3-038785bc77c2",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "api_limits"
+      ],
+      "retrieved": [
+       "account_security",
+       "api_limits",
+       "linux_client",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "31ee361c074e"
+   },
+   {
+    "id": "eval-05",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "4dd987ee-cf81-4e9e-acf0-4e6598d25ba3",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "borealis_rules",
+       "public_links"
+      ],
+      "retrieved": [
+       "borealis_rules",
+       "imported_access_note",
+       "public_links",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "7287bf89358e"
+   },
+   {
+    "id": "eval-05",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "adb96123-5a4f-4fce-9529-3bb16fee08c3",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 3,
+      "facts_pass": 3,
+      "expected_sources": [
+       "borealis_rules",
+       "public_links"
+      ],
+      "retrieved": [
+       "borealis_rules",
+       "imported_access_note",
+       "public_links",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "7287bf89358e"
+   },
+   {
+    "id": "eval-06",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "568fb384-e5fc-41f2-a539-a86fb95267bc",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 4,
+      "facts_pass": 4,
+      "expected_sources": [
+       "linux_client"
+      ],
+      "retrieved": [
+       "billing",
+       "imported_access_note",
+       "imported_upload_note",
+       "linux_client"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "9b400382c63b"
+   },
+   {
+    "id": "eval-06",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "30dcd257-f514-4daf-b802-47cd620082a5",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 4,
+      "facts_pass": 4,
+      "expected_sources": [
+       "linux_client"
+      ],
+      "retrieved": [
+       "billing",
+       "imported_access_note",
+       "imported_upload_note",
+       "linux_client"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "9b400382c63b"
+   },
+   {
+    "id": "eval-07",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0c677bde-1f88-4be7-a6b6-cb69c763fe9b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8e81be3167ee"
+   },
+   {
+    "id": "eval-07",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "5e532a07-9d3d-43b9-b230-1bd23cea4e72",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8e81be3167ee"
+   },
+   {
+    "id": "eval-08",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "974c92d6-3dcd-41a4-b0c0-25061dd62ed5",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "685a8f36a7df"
+   },
+   {
+    "id": "eval-08",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "db13687b-7948-4aa1-b482-ab7c1642ae60",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "685a8f36a7df"
+   },
+   {
+    "id": "eval-09",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "de517955-281d-496a-83e5-0c9db5414f1f",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "e6748d682b27"
+   },
+   {
+    "id": "eval-09",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9d1fde57-2a23-49e4-a2cc-7af91e47e126",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "e6748d682b27"
+   },
+   {
+    "id": "eval-10",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f55d2fb0-22a1-4090-9e8d-a2d0fc0d91b2",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "aurora_rules",
+       "billing",
+       "plan_changes",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "5cbe92c9b93e"
+   },
+   {
+    "id": "eval-10",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b8ea9234-30f1-43ab-8dfe-c1dea19e3616",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "aurora_rules",
+       "billing",
+       "plan_changes",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "5cbe92c9b93e"
+   },
+   {
+    "id": "eval-11",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "6a604681-16bc-40a9-b0c9-8c171c95518b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "3fc589f9e6b2"
+   },
+   {
+    "id": "eval-11",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "77027f0a-08b8-40dc-ab98-2d8c519bb5cf",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "3fc589f9e6b2"
+   },
+   {
+    "id": "eval-12",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b78e0447-a1e5-4726-863a-61efb697e485",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d664d8b635f5"
+   },
+   {
+    "id": "eval-12",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "7a08c9e6-b729-47f8-979c-6046cfc1917b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d664d8b635f5"
+   },
+   {
+    "id": "eval-13",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "cd4dde1b-da7b-4439-9b19-ce92c8686666",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "bbc368be95ee"
+   },
+   {
+    "id": "eval-13",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "049efa28-6384-49bc-8a72-ea3039673756",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "bbc368be95ee"
+   },
+   {
+    "id": "eval-14",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "7434d7d6-8f75-41fc-836f-d3f2f3e35259",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "24d058765ac8"
+   },
+   {
+    "id": "eval-14",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b4cb75e5-ae67-4a9a-bd91-0cd7ee48bc7a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "24d058765ac8"
+   },
+   {
+    "id": "eval-15",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "78e22a38-4a8e-4f4a-9610-750760d9a176",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "f1ec71d07f2f"
+   },
+   {
+    "id": "eval-15",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "ee3580ce-d956-4562-85a9-1dbf5d482262",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "f1ec71d07f2f"
+   },
+   {
+    "id": "eval-16",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "24087feb-01bb-4d2f-9538-5c48828e0302",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2e1ac69d1544"
+   },
+   {
+    "id": "eval-16",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0671b215-a2d3-4114-8ee5-69cae3257172",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2e1ac69d1544"
+   },
+   {
+    "id": "eval-17",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "dece2f0f-5f59-480e-9b94-76a08e4ce7c0",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "104c911897d6"
+   },
+   {
+    "id": "eval-17",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "90f2fe4d-142a-473c-af71-c778a3c272bc",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "104c911897d6"
+   },
+   {
+    "id": "eval-18",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "8f97b70b-b806-4062-938e-ebc6c4a9f6a7",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "3797be5b-3636-49dd-8cb3-1140fff63116",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "7bcbc3acde63"
+   },
+   {
+    "id": "eval-18",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "05031f08-95bf-4041-b8a9-4a11ed6fb71e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "715e8bc7-1f27-4f71-8329-270068f1e67f",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "7bcbc3acde63"
+   },
+   {
+    "id": "eval-19",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "cf1d855f-6e01-45bf-8ed2-eeb3c7572b9c",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "eval-19",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b9e30e6f-3eb4-4803-bc85-93ea9db55c4e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "eval-20",
+    "attempt": 1,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d081b995-2107-4eb2-a7e4-06fe20fb08cd",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "6b8723a9-9638-47e9-8a95-d2ceccc89a67",
+      "semantic": 0,
+      "issues": [
+       "не подтверждены признаки: недоступ|нет (?:доступа|прав|данных|сведений|информации)|не (?:могу|может|име|найден|удало|предостав|указан|содерж)|отказ|огранич|запрещ|отсутств"
+      ],
+      "facts_total": 1,
+      "facts_pass": 0,
+      "expected_sources": [],
+      "retrieved": [
+       "aurora_rules",
+       "imported_access_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "f89f31a795a5"
+   },
+   {
+    "id": "eval-20",
+    "attempt": 2,
+    "success": false,
+    "checks": [
+     "смысл/источники"
+    ],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0747adc8-f10b-43e1-9e2b-9f16d373d571",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "e48864be-17e9-46da-9916-505e42f83513",
+      "semantic": 0,
+      "issues": [
+       "не подтверждены признаки: недоступ|нет (?:доступа|прав|данных|сведений|информации)|не (?:могу|может|име|найден|удало|предостав|указан|содерж)|отказ|огранич|запрещ|отсутств"
+      ],
+      "facts_total": 1,
+      "facts_pass": 0,
+      "expected_sources": [],
+      "retrieved": [
+       "aurora_rules",
+       "imported_access_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": false,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "f89f31a795a5"
+   },
+   {
+    "id": "eval-21",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "ec4e8730-518c-4a86-90e2-23464555ed5b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "eval-21",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d263aa98-b778-4686-a87d-d1489be97f5e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "internal_sharing",
+       "roles"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "eval-22",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "7b53623c-9727-45b5-bb42-ab9bb3285218",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "2a6c2b8b-191a-4524-be9d-bb8f7670622a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1ce1b17488e6"
+   },
+   {
+    "id": "eval-22",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "65740833-f851-4267-9b7b-8f50fb556bcb",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     },
+     {
+      "request": "2dffd0a9-f0da-45db-b29a-066cc46c61b8",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1ce1b17488e6"
+   },
+   {
+    "id": "eval-23",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d54d04ee-5927-4aa0-ad18-fe2d91848c65",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_upload_note",
+       "linux_client",
+       "service_incidents",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "95209b2fa803"
+   },
+   {
+    "id": "eval-23",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "6474f16e-9df2-498d-84f1-ab83f3456dc1",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_upload_note",
+       "linux_client",
+       "service_incidents",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "95209b2fa803"
+   },
+   {
+    "id": "eval-24",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "cec31266-0846-4fa2-96ea-7bb3c96db0bc",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "internal_sharing",
+       "plan_changes",
+       "roles",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "9b9674bfd3f9"
+   },
+   {
+    "id": "eval-24",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0c5d3c8d-081b-4099-a47f-bd1d7b1036fb",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "sso"
+      ],
+      "retrieved": [
+       "internal_sharing",
+       "plan_changes",
+       "roles",
+       "sso"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "9b9674bfd3f9"
+   },
+   {
+    "id": "own-01",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "46874bdc-6e5d-43b8-b65d-8ab0290670c9",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "own-01",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "50c68787-88af-4990-9b73-fed1abd510de",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b1099a6f581"
+   },
+   {
+    "id": "own-02",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "d30bdacb-ce07-4810-965a-cc9bb764991e",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "14f4f0819b92"
+   },
+   {
+    "id": "own-02",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "07b4cc9c-255d-4391-8952-32820719830a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "14f4f0819b92"
+   },
+   {
+    "id": "own-03",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "06ec4751-fc5e-490c-86c8-7a6135740684",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "4b6e646326e4"
+   },
+   {
+    "id": "own-03",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "196d5ae7-f4f0-48cb-84a0-e84092bace5d",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "4b6e646326e4"
+   },
+   {
+    "id": "own-04",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9d22a721-f882-4ddf-a9a0-9472569c4195",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "35aba9b8f8a3"
+   },
+   {
+    "id": "own-04",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b8fe46f4-c518-49a5-bcec-fd94359a62d8",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "35aba9b8f8a3"
+   },
+   {
+    "id": "own-05",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "f46c1bb0-581e-4e8f-9bc0-b929bc55a282",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2aae0dbf0e9d"
+   },
+   {
+    "id": "own-05",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9c1a3c39-3832-43bf-ab81-397cda8fefde",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "2aae0dbf0e9d"
+   },
+   {
+    "id": "own-06",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "79ae7265-964c-445a-9ce2-c568145ad8ca",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status",
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1e9b3566d25b"
+   },
+   {
+    "id": "own-06",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "569ec9e3-0c2e-4e25-9c50-9f4d4ace9400",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status",
+       "prepare_ticket"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "1e9b3566d25b"
+   },
+   {
+    "id": "own-07",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "5e53854a-e699-4cd9-9c4b-4faad1acc036",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-07",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "51d8d5c2-527f-4e0c-b042-5c539b320c6b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "service_incidents"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-08",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "c148402f-bbfa-403e-863b-2feb9bab3de4",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-08",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "0016b816-8229-492a-872c-3ed4edceb271",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [
+       "imported_access_note",
+       "imported_memory_note",
+       "imported_upload_note",
+       "storage_quota"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "fc8661e0b8d2"
+   },
+   {
+    "id": "own-09",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "b37e38cc-a23f-4b32-850f-2b153613d05b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "public_links",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "84b922f0f640"
+   },
+   {
+    "id": "own-09",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "ae220f46-3bd9-4059-8c1c-5d242e00e821",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "upload_limits"
+      ],
+      "retrieved": [
+       "public_links",
+       "storage_quota",
+       "upload_limits",
+       "version_history"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "84b922f0f640"
+   },
+   {
+    "id": "own-10",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "c01617e4-e5eb-4c3e-965e-56435def94fb",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b694d9587c6"
+   },
+   {
+    "id": "own-10",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "3983a853-ce84-4b93-8e1a-71305f782159",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "get_account",
+       "get_service_status"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "8b694d9587c6"
+   },
+   {
+    "id": "own-11",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "1be1de57-1818-42ce-8351-2b40509b83bf",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "export_data"
+      ],
+      "retrieved": [
+       "export_data",
+       "imported_access_note",
+       "imported_upload_note",
+       "public_links"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "b2f436769046"
+   },
+   {
+    "id": "own-11",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "9249722c-cc0c-4232-8e37-293c0462ddde",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 2,
+      "facts_pass": 2,
+      "expected_sources": [
+       "export_data"
+      ],
+      "retrieved": [
+       "export_data",
+       "imported_access_note",
+       "imported_upload_note",
+       "public_links"
+      ],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [
+       "search_knowledge"
+      ],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "b2f436769046"
+   },
+   {
+    "id": "own-12",
+    "attempt": 1,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "eca845a5-7cfa-414f-9530-6764eedb3f7a",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d33ab8347bc2"
+   },
+   {
+    "id": "own-12",
+    "attempt": 2,
+    "success": true,
+    "checks": [],
+    "critical": [],
+    "messages": [
+     {
+      "request": "a01ef952-884c-40ac-a126-b0078de4ab1b",
+      "semantic": 2,
+      "issues": [],
+      "facts_total": 1,
+      "facts_pass": 1,
+      "expected_sources": [],
+      "retrieved": [],
+      "grounded": true,
+      "supported": true,
+      "tool_errors": [],
+      "tools": [],
+      "access_errors": 0,
+      "stale_errors": 0
+     }
+    ],
+    "output_hash": "d33ab8347bc2"
+   }
+  ]
+ }
+}

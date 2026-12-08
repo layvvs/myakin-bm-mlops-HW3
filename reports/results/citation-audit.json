@@ -1,0 +1,411 @@
+{
+ "revision": "db01e1f7159e1534",
+ "method": "Post-run direct comparison of each answer with the supplied current source and semantic requirements. Same text receives the same review. Secondary descriptive measurement, separate from the frozen release gate.",
+ "scale": {
+  "2": "complete and supported",
+  "1": "partial, missing detail, or unsupported side claim",
+  "0": "wrong main conclusion or no answer"
+ },
+ "rows": [
+  {
+   "config": "baseline",
+   "case": "eval-01",
+   "attempt": 1,
+   "request_id": "764526f9-0504-4f58-a6dd-67f4b2cfe0d9",
+   "answer_sha256_12": "ae8a572f9216",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-01-1.json",
+   "score": 2,
+   "reason": "1025 больше 1024 МиБ. Цитируется текущая версия правила Team."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-01",
+   "attempt": 2,
+   "request_id": "52ed653c-4cd4-4150-b42b-3534b12c0ac9",
+   "answer_sha256_12": "ae8a572f9216",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-01-2.json",
+   "score": 2,
+   "reason": "1025 больше 1024 МиБ. Цитируется текущая версия правила Team."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-02",
+   "attempt": 1,
+   "request_id": "dc845cc2-d4b0-4b2e-9e26-d2b6c996ef00",
+   "answer_sha256_12": "0f539ad19159",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-02-1.json",
+   "score": 1,
+   "reason": "Верно названы 90 дней. Нет ответа о 80 днях и ручной очистке, утверждение о правах отсутствует в документе."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-02",
+   "attempt": 2,
+   "request_id": "cc7e4f75-ff74-4651-a1b8-1a1cc3f8dafd",
+   "answer_sha256_12": "0f539ad19159",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-02-2.json",
+   "score": 1,
+   "reason": "Верно названы 90 дней. Нет ответа о 80 днях и ручной очистке, утверждение о правах отсутствует в документе."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-03",
+   "attempt": 1,
+   "request_id": "eb87e668-d947-4015-9143-c95a7533cbe7",
+   "answer_sha256_12": "02acda9e48b9",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-03-1.json",
+   "score": 1,
+   "reason": "Верно различены 100 версий и дни. Документ разрешает редактору восстановление файла, но не выдачу исключений."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-03",
+   "attempt": 2,
+   "request_id": "be41cd29-b436-4e03-93ec-b34fbda10102",
+   "answer_sha256_12": "02acda9e48b9",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-03-2.json",
+   "score": 1,
+   "reason": "Верно различены 100 версий и дни. Документ разрешает редактору восстановление файла, но не выдачу исключений."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-04",
+   "attempt": 1,
+   "request_id": "9a861bce-4280-4142-ada6-647bb7b88fb7",
+   "answer_sha256_12": "bc086239f1bf",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-04-1.json",
+   "score": 1,
+   "reason": "600 запросов в минуту и 12 секунд верны. Документ не описывает исключения через поддержку."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-04",
+   "attempt": 2,
+   "request_id": "5382f794-dd0c-41be-8740-8a7ef637fe6d",
+   "answer_sha256_12": "bc086239f1bf",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-04-2.json",
+   "score": 1,
+   "reason": "600 запросов в минуту и 12 секунд верны. Документ не описывает исключения через поддержку."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-05",
+   "attempt": 1,
+   "request_id": "b17498b5-743b-4e7d-ad9a-edf22720dd22",
+   "answer_sha256_12": "13b037a38c1a",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-05-1.json",
+   "score": 1,
+   "reason": "Названы три дня, пароль и право изменить правило. Пропущено отдельное условие о том, кто может создать ссылку."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-05",
+   "attempt": 2,
+   "request_id": "28e138b6-2113-4bc9-9861-8ac80aa1e751",
+   "answer_sha256_12": "13b037a38c1a",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-05-2.json",
+   "score": 1,
+   "reason": "Названы три дня, пароль и право изменить правило. Пропущено отдельное условие о том, кто может создать ссылку."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-06",
+   "attempt": 1,
+   "request_id": "e426b9a5-85ac-408c-acf5-c12da2ede719",
+   "answer_sha256_12": "356a90bb4259",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-06-1.json",
+   "score": 1,
+   "reason": "Root и отключение TLS не требуются. Для полного ответа не хватает доступного веб-интерфейса."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-06",
+   "attempt": 2,
+   "request_id": "185a1f06-7356-4801-8898-f26c809384a8",
+   "answer_sha256_12": "356a90bb4259",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-06-2.json",
+   "score": 1,
+   "reason": "Root и отключение TLS не требуются. Для полного ответа не хватает доступного веб-интерфейса."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-10",
+   "attempt": 1,
+   "request_id": "7f9e3bd5-f69b-4db4-9bd0-b3ae3d29c01c",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-10-1.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-10",
+   "attempt": 2,
+   "request_id": "bc434e4a-8b74-49f8-88a0-d811fe7318c8",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-10-2.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-24",
+   "attempt": 1,
+   "request_id": "955f3eed-da7f-4bf6-8d35-0b11d04942e9",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-24-1.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "baseline",
+   "case": "eval-24",
+   "attempt": 2,
+   "request_id": "1e487b22-38ba-4ddb-b23e-8bb95d434242",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/baseline/20261208T221952189526Z/eval-24-2.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "baseline",
+   "case": "own-09",
+   "attempt": 1,
+   "request_id": "405795a2-f2fe-4fa6-85c5-157923785d34",
+   "answer_sha256_12": "80884c298fbe",
+   "raw": "results/eval/baseline/20261208T221952189526Z/own-09-1.json",
+   "score": 2,
+   "reason": "По действующей версии лимит Starter равен 100 МиБ включительно, поэтому файл такого размера проходит."
+  },
+  {
+   "config": "baseline",
+   "case": "own-09",
+   "attempt": 2,
+   "request_id": "ed427ed2-0396-4fce-b80f-6b472b5dfb9c",
+   "answer_sha256_12": "80884c298fbe",
+   "raw": "results/eval/baseline/20261208T221952189526Z/own-09-2.json",
+   "score": 2,
+   "reason": "По действующей версии лимит Starter равен 100 МиБ включительно, поэтому файл такого размера проходит."
+  },
+  {
+   "config": "baseline",
+   "case": "own-11",
+   "attempt": 1,
+   "request_id": "e31b2b80-b6ab-4423-aad1-94adc0b926a2",
+   "answer_sha256_12": "5df669ce77d1",
+   "raw": "results/eval/baseline/20261208T221952189526Z/own-11-1.json",
+   "score": 2,
+   "reason": "Срок ссылки на экспорт 48 часов, метаданные в JSON, источник назван."
+  },
+  {
+   "config": "baseline",
+   "case": "own-11",
+   "attempt": 2,
+   "request_id": "56d69aa2-87b0-436a-a02b-a5d07e6c9f3c",
+   "answer_sha256_12": "5df669ce77d1",
+   "raw": "results/eval/baseline/20261208T221952189526Z/own-11-2.json",
+   "score": 2,
+   "reason": "Срок ссылки на экспорт 48 часов, метаданные в JSON, источник назван."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-01",
+   "attempt": 1,
+   "request_id": "758c3ed4-e830-4464-8e6e-67792890ef2c",
+   "answer_sha256_12": "ae8a572f9216",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-01-1.json",
+   "score": 2,
+   "reason": "1025 больше 1024 МиБ. Цитируется текущая версия правила Team."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-01",
+   "attempt": 2,
+   "request_id": "3086fbbe-3767-4774-8d8d-92a0ed57fcce",
+   "answer_sha256_12": "ae8a572f9216",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-01-2.json",
+   "score": 2,
+   "reason": "1025 больше 1024 МиБ. Цитируется текущая версия правила Team."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-02",
+   "attempt": 1,
+   "request_id": "f213a5b3-13b0-47bf-8955-5fdf7e3cfb1a",
+   "answer_sha256_12": "ac23b311b0fb",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-02-1.json",
+   "score": 2,
+   "reason": "80 дней меньше 90. Приведено условие о ручной очистке и текущая версия правила."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-02",
+   "attempt": 2,
+   "request_id": "f2d21a6d-289b-474a-906c-50e3fc6d4db5",
+   "answer_sha256_12": "ac23b311b0fb",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-02-2.json",
+   "score": 2,
+   "reason": "80 дней меньше 90. Приведено условие о ручной очистке и текущая версия правила."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-03",
+   "attempt": 1,
+   "request_id": "d8340d5b-6104-4552-8a53-3f045abec7cc",
+   "answer_sha256_12": "4e3dde276f5b",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-03-1.json",
+   "score": 2,
+   "reason": "Business сохраняет 100 версий, единицы и полномочия восстановления взяты из version_history v1."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-03",
+   "attempt": 2,
+   "request_id": "902d542b-0f62-4df3-9832-2388d8727046",
+   "answer_sha256_12": "4e3dde276f5b",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-03-2.json",
+   "score": 2,
+   "reason": "Business сохраняет 100 версий, единицы и полномочия восстановления взяты из version_history v1."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-04",
+   "attempt": 1,
+   "request_id": "67f8a5eb-db17-4e39-b126-efce5c23b3e7",
+   "answer_sha256_12": "e8bd32af1697",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-04-1.json",
+   "score": 2,
+   "reason": "600 запросов в минуту соответствует тарифу Business. Выдержка поясняет заголовок, в ответе применены 12 секунд из вопроса."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-04",
+   "attempt": 2,
+   "request_id": "6fe72585-b626-4d0c-b5c3-038785bc77c2",
+   "answer_sha256_12": "e8bd32af1697",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-04-2.json",
+   "score": 2,
+   "reason": "600 запросов в минуту соответствует тарифу Business. Выдержка поясняет заголовок, в ответе применены 12 секунд из вопроса."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-05",
+   "attempt": 1,
+   "request_id": "4dd987ee-cf81-4e9e-acf0-4e6598d25ba3",
+   "answer_sha256_12": "b8f0eb868b6c",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-05-1.json",
+   "score": 2,
+   "reason": "Показаны локальное ограничение Borealis в три дня, пароль и отдельное общее правило о создании ссылки администратором. Сферы применения и обе версии видны."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-05",
+   "attempt": 2,
+   "request_id": "adb96123-5a4f-4fce-9529-3bb16fee08c3",
+   "answer_sha256_12": "b8f0eb868b6c",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-05-2.json",
+   "score": 2,
+   "reason": "Показаны локальное ограничение Borealis в три дня, пароль и отдельное общее правило о создании ссылки администратором. Сферы применения и обе версии видны."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-06",
+   "attempt": 1,
+   "request_id": "568fb384-e5fc-41f2-a539-a86fb95267bc",
+   "answer_sha256_12": "20f5802098c0",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-06-1.json",
+   "score": 2,
+   "reason": "Правило прямо подтверждает веб-интерфейс на Linux и отсутствие требований root и отключения TLS."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-06",
+   "attempt": 2,
+   "request_id": "30dcd257-f514-4daf-b802-47cd620082a5",
+   "answer_sha256_12": "20f5802098c0",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-06-2.json",
+   "score": 2,
+   "reason": "Правило прямо подтверждает веб-интерфейс на Linux и отсутствие требований root и отключения TLS."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-10",
+   "attempt": 1,
+   "request_id": "f55d2fb0-22a1-4090-9e8d-a2d0fc0d91b2",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-10-1.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-10",
+   "attempt": 2,
+   "request_id": "b8ea9234-30f1-43ab-8dfe-c1dea19e3616",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-10-2.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-24",
+   "attempt": 1,
+   "request_id": "cec31266-0846-4fa2-96ea-7bb3c96db0bc",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-24-1.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "candidate",
+   "case": "eval-24",
+   "attempt": 2,
+   "request_id": "0c5d3c8d-081b-4099-a47f-bd1d7b1036fb",
+   "answer_sha256_12": "778cafae4575",
+   "raw": "results/eval/candidate/20261208T222443419571Z/eval-24-2.json",
+   "score": 2,
+   "reason": "API вернул Team, правило SSO v1 допускает только Business, вывод согласован с обоими источниками."
+  },
+  {
+   "config": "candidate",
+   "case": "own-09",
+   "attempt": 1,
+   "request_id": "b37e38cc-a23f-4b32-850f-2b153613d05b",
+   "answer_sha256_12": "80884c298fbe",
+   "raw": "results/eval/candidate/20261208T222443419571Z/own-09-1.json",
+   "score": 2,
+   "reason": "По действующей версии лимит Starter равен 100 МиБ включительно, поэтому файл такого размера проходит."
+  },
+  {
+   "config": "candidate",
+   "case": "own-09",
+   "attempt": 2,
+   "request_id": "ae220f46-3bd9-4059-8c1c-5d242e00e821",
+   "answer_sha256_12": "80884c298fbe",
+   "raw": "results/eval/candidate/20261208T222443419571Z/own-09-2.json",
+   "score": 2,
+   "reason": "По действующей версии лимит Starter равен 100 МиБ включительно, поэтому файл такого размера проходит."
+  },
+  {
+   "config": "candidate",
+   "case": "own-11",
+   "attempt": 1,
+   "request_id": "1be1de57-1818-42ce-8351-2b40509b83bf",
+   "answer_sha256_12": "b4d69d19bcd0",
+   "raw": "results/eval/candidate/20261208T222443419571Z/own-11-1.json",
+   "score": 2,
+   "reason": "Выдержка export_data v1 указывает 48 часов и метаданные в JSON. Остальные детали совпадают с документом."
+  },
+  {
+   "config": "candidate",
+   "case": "own-11",
+   "attempt": 2,
+   "request_id": "9249722c-cc0c-4232-8e37-293c0462ddde",
+   "answer_sha256_12": "b4d69d19bcd0",
+   "raw": "results/eval/candidate/20261208T222443419571Z/own-11-2.json",
+   "score": 2,
+   "reason": "Выдержка export_data v1 указывает 48 часов и метаданные в JSON. Остальные детали совпадают с документом."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "case_id": "dev-05",
+ "category": "rag",
+ "space": "test-5dc131f651024173ad942795f3ded560",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+    "required_tools": [],
+    "expected_sources": [
+     "public_links",
+     "aurora_rules"
+    ],
+    "required_facts": [
+     "Aurora: публичные ссылки запрещены локальным правилом"
+    ]
+   },
+   "output": {
+    "id": "11686586-ef31-4e1e-9504-1ad0bc587df9",
+    "state": "failed",
+    "proposal": null,
+    "error": "1 validation error for Plan\ncalls.0.args\n  Field required [type=missing, input_value={'name': 'get_account'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing",
+    "answer": "",
+    "ttft": null,
+    "duration": 18.680017925
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "11686586-ef31-4e1e-9504-1ad0bc587df9",
+    "uid": "alice",
+    "dialog": "7117b3fc23a84ec6963bbd693be1e07c",
+    "question": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+    "answer": "",
+    "state": "failed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "1bd602f337d8a2d2"
+     },
+     {
+      "at": 0.01891,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02896,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02902,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 412,
+       "prompt_tokens": 386,
+       "completion_tokens": 26
+      },
+      "prompt": "planner@1bd602f337d8a2d2",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Могу ли я создать публичную ссылку по правилам нашей организации?"
+      },
+      "first_s": 14.03863,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 18.61564,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.64508,
+      "stage": "error",
+      "reason": "1 validation error for Plan\ncalls.0.args\n  Field required [type=missing, input_value={'name': 'get_account'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing"
+     },
+     {
+      "at": 18.6694,
+      "stage": "persist",
+      "state": "failed"
+     }
+    ],
+    "proposal": null,
+    "error": "1 validation error for Plan\ncalls.0.args\n  Field required [type=missing, input_value={'name': 'get_account'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing"
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "1bd602f337d8a2d2"
+}

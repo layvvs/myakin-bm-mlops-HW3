@@ -1,0 +1,30 @@
+{
+  "commit": "8c0a4327c29add1c8a076301223965c5c0381bdc3e70fddbcee6f44ace0cae0e",
+  "before": {
+    "request": "cc9fd13b-5e04-4a42-9427-38a19371341a",
+    "proposal": "bdaa8ce6ca194e4eba74d16e7fd4a5f6",
+    "ticket": "Tc2dcb91e8bb349d9",
+    "current_chunks": 22,
+    "created_tickets": 1,
+    "memory": "Linux"
+  },
+  "after": {
+    "request": "cc9fd13b-5e04-4a42-9427-38a19371341a",
+    "proposal": "bdaa8ce6ca194e4eba74d16e7fd4a5f6",
+    "ticket": "Tc2dcb91e8bb349d9",
+    "current_chunks": 22,
+    "created_tickets": 1,
+    "memory": "Linux"
+  },
+  "operations": [
+    "fresh clone",
+    "up",
+    "seed",
+    "write",
+    "down",
+    "up",
+    "seed",
+    "seed",
+    "read"
+  ]
+}

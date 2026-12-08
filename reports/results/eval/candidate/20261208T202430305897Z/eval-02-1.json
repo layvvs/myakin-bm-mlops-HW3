@@ -1,0 +1,234 @@
+{
+ "case_id": "eval-02",
+ "category": "rag",
+ "space": "test-95a7adb9284b47c3b9c4fbda2ce2b044",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+    "required_tools": [],
+    "expected_sources": [
+     "deleted_retention"
+    ],
+    "required_facts": [
+     "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+    ]
+   },
+   "output": {
+    "id": "401149a0-2d6b-4ae6-afa7-de0372cbf393",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Вывод: Срок хранения удалённых файлов на тарифе Business составляет 90 дней. После истечения этого срока восстановление файлов средствами NimbusDesk недоступно. В данном случае 80 дней не превышают срок хранения, поэтому файл всё ещё находится в корзине и может быть восстановлен. Источник: deleted_retention v2.",
+    "ttft": 25.914274219999925,
+    "duration": 49.060885897999924
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "401149a0-2d6b-4ae6-afa7-de0372cbf393",
+    "uid": "alice",
+    "dialog": "5471512ba59141e9acb368c062ea76f4",
+    "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+    "answer": "Вывод: Срок хранения удалённых файлов на тарифе Business составляет 90 дней. После истечения этого срока восстановление файлов средствами NimbusDesk недоступно. В данном случае 80 дней не превышают срок хранения, поэтому файл всё ещё находится в корзине и может быть восстановлен. Источник: deleted_retention v2.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.04138,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.04736,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.04789,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 599,
+       "prompt_tokens": 568,
+       "completion_tokens": 31
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+      },
+      "first_s": 9.26744,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 18.62209,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.68495,
+      "index": "concept-subwords-v1",
+      "query": "Business файл удалён 80 дней срок хранения корзина",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.9334623142186325,
+        "title": "Восстановление удалённых файлов",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "deleted_retention"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3676096381124221,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.22516327766488697,
+        "title": "Публичные ссылки",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "public_links"
+       },
+       {
+        "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.15625693091127602,
+        "title": "Оплата и возвраты",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "billing"
+       }
+      ]
+     },
+     {
+      "at": 18.68496,
+      "args": {
+       "query": "Business файл удалён 80 дней срок хранения корзина"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "deleted_retention",
+        "version_history",
+        "public_links",
+        "billing"
+       ]
+      },
+      "duration_s": 0.014870208000047569
+     },
+     {
+      "at": 18.68503,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 784,
+       "prompt_tokens": 690,
+       "completion_tokens": 94
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+         "source": "deleted_retention v2"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "source": "version_history v1"
+        },
+        {
+         "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+         "source": "public_links v2"
+        },
+        {
+         "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+         "source": "billing v1"
+        }
+       ],
+       "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+      },
+      "first_s": 7.18685,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 30.31047,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 25.87196,
+      "stage": "first_text"
+     },
+     {
+      "at": 49.01589,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

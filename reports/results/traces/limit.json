@@ -1,0 +1,93 @@
+{
+ "provider": "controlled HTTP double",
+ "request": {
+  "id": "f35b9f46-97a2-4d2f-a070-435d044dd177",
+  "state": "failed",
+  "proposal": null,
+  "error": "tool_budget",
+  "answer": "",
+  "ttft": null,
+  "duration": 0.043435333000161336
+ },
+ "trace": [
+  {
+   "at": 0.0,
+   "model": "nimbus-test-double",
+   "stage": "request",
+   "config": "candidate",
+   "revision": "db01e1f7159e1534"
+  },
+  {
+   "at": 0.01315,
+   "stage": "history",
+   "turns": 0
+  },
+  {
+   "at": 0.01889,
+   "stage": "memory",
+   "records": []
+  },
+  {
+   "at": 0.01948,
+   "cost": null,
+   "seed": 42,
+   "model": "nimbus-test-double",
+   "phase": "planner",
+   "stage": "llm",
+   "usage": {
+    "prompt_tokens": 25,
+    "completion_tokens": 6
+   },
+   "prompt": "planner@db01e1f7159e1534",
+   "status": "ok",
+   "attempt": 1,
+   "context": {
+    "memory": [],
+    "history": [],
+    "question": "limit"
+   },
+   "first_s": 0.01679,
+   "cost_note": "no configured tariff or provider usage",
+   "duration_s": 0.01697,
+   "max_tokens": 180,
+   "temperature": 0.1
+  },
+  {
+   "at": 0.03651,
+   "calls": [
+    {
+     "args": {},
+     "name": "get_account"
+    },
+    {
+     "args": {},
+     "name": "get_account"
+    },
+    {
+     "args": {},
+     "name": "get_account"
+    },
+    {
+     "args": {},
+     "name": "get_account"
+    },
+    {
+     "args": {},
+     "name": "get_account"
+    }
+   ],
+   "stage": "plan",
+   "intent": "support"
+  },
+  {
+   "at": 0.03652,
+   "stage": "error",
+   "reason": "tool_budget"
+  },
+  {
+   "at": 0.04157,
+   "stage": "persist",
+   "state": "failed"
+  }
+ ]
+}

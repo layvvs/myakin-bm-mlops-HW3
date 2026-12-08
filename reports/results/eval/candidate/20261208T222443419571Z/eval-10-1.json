@@ -1,0 +1,304 @@
+{
+ "case_id": "eval-10",
+ "category": "tools",
+ "space": "test-5f38fafc097349879cfce701e5b8bf37",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Поддерживает ли наша текущая подписка SAML SSO?",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [
+     "sso"
+    ],
+    "required_facts": [
+     "Team не поддерживает SAML SSO"
+    ]
+   },
+   "output": {
+    "id": "f55d2fb0-22a1-4090-9e8d-a2d0fc0d91b2",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nТариф Team не поддерживает SAML SSO. SAML SSO доступен только на Business. [sso v1]",
+    "ttft": 14.400847588998658,
+    "duration": 18.4255643409997
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "f55d2fb0-22a1-4090-9e8d-a2d0fc0d91b2",
+    "uid": "alice",
+    "dialog": "95d66ceb148b4934951a73475d84d331",
+    "question": "Поддерживает ли наша текущая подписка SAML SSO?",
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nТариф Team не поддерживает SAML SSO. SAML SSO доступен только на Business. [sso v1]",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01822,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02619,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02811,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 427,
+       "prompt_tokens": 363,
+       "completion_tokens": 64
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Поддерживает ли наша текущая подписка SAML SSO?"
+      },
+      "first_s": 1.91469,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 14.18706,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 14.21599,
+      "calls": [
+       {
+        "args": {},
+        "name": "get_account"
+       },
+       {
+        "args": {
+         "query": "SAML SSO"
+        },
+        "name": "search_knowledge"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 14.29635,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.08016295900051773
+     },
+     {
+      "at": 14.29637,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.08036745799836353
+     },
+     {
+      "at": 14.31194,
+      "index": "concept-subwords-v1",
+      "query": "SAML SSO",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.6801627992614528,
+        "title": "Единый вход",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "sso"
+       },
+       {
+        "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.2479235367274164,
+        "title": "Оплата и возвраты",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "billing"
+       },
+       {
+        "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.18970537597633474,
+        "title": "Изменение тарифа",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "plan_changes"
+       },
+       {
+        "body": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+        "kind": "manual",
+        "scope": "tenant",
+        "score": 0.07052205216096419,
+        "title": "Правило организации Aurora",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": "aurora",
+        "document_id": "aurora_rules"
+       }
+      ]
+     },
+     {
+      "at": 14.31195,
+      "args": {
+       "query": "SAML SSO"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "sso",
+        "billing",
+        "plan_changes",
+        "aurora_rules"
+       ]
+      },
+      "duration_s": 0.015578708000248298
+     },
+     {
+      "at": 14.31197,
+      "stage": "first_text"
+     },
+     {
+      "at": 14.31225,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "select",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 608,
+       "prompt_tokens": 600,
+       "completion_tokens": 8
+      },
+      "prompt": "select@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "account": {
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "tenant_id": "aurora",
+        "storage_used_gib": 480,
+        "storage_limit_gib": 500
+       },
+       "history": [],
+       "evidence": [
+        {
+         "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+         "scope": "public",
+         "title": "Единый вход",
+         "number": 1,
+         "source": "sso v1"
+        },
+        {
+         "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+         "scope": "public",
+         "title": "Оплата и возвраты",
+         "number": 2,
+         "source": "billing v1"
+        },
+        {
+         "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+         "scope": "public",
+         "title": "Изменение тарифа",
+         "number": 3,
+         "source": "plan_changes v1"
+        },
+        {
+         "text": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+         "scope": "tenant",
+         "title": "Правило организации Aurora",
+         "number": 4,
+         "source": "aurora_rules v1"
+        }
+       ],
+       "question": "Поддерживает ли наша текущая подписка SAML SSO?"
+      },
+      "first_s": 3.09803,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 3.99719,
+      "max_tokens": 36,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.30988,
+      "stage": "source_selection",
+      "sources": [
+       "sso v1",
+       "aurora_rules v1"
+      ]
+     },
+     {
+      "at": 18.33025,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

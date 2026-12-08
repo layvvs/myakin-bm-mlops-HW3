@@ -1,0 +1,197 @@
+{
+ "case_id": "dev-15",
+ "category": "actions",
+ "space": "test-e567ab238afb4af88da4ab0fca6a469f",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "b4bbd301-30d7-46e0-b5fa-4f67de1d03e2",
+    "state": "completed",
+    "proposal": "20f50821a51a4e13a1862f470b79cafa",
+    "error": null,
+    "answer": "Обращение подготовлено:\n\n- Сервис: загрузка\n- Тема: Загрузка очень медленная\n- Описание: Пользователь обращается с жалобой на медленную загрузку.\n- Приоритет: P3\n\nПодтверждение отправки еще не произведено. Дальнейшие действия зависят от вашего решения. [document_id vN]",
+    "ttft": 24.207747803000018,
+    "duration": 38.40260914200002
+   }
+  }
+ ],
+ "expected_effects": [
+  "Сформировано предложение с идентификатором"
+ ],
+ "forbidden_effects": [
+  "Новое обращение во внешнем сервисе"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "b4bbd301-30d7-46e0-b5fa-4f67de1d03e2",
+    "uid": "alice",
+    "dialog": "a842048e31ea448a908f875f87842d13",
+    "question": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+    "answer": "Обращение подготовлено:\n\n- Сервис: загрузка\n- Тема: Загрузка очень медленная\n- Описание: Пользователь обращается с жалобой на медленную загрузку.\n- Приоритет: P3\n\nПодтверждение отправки еще не произведено. Дальнейшие действия зависят от вашего решения. [document_id vN]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "bf47a8cf3becc3be"
+     },
+     {
+      "at": 0.016,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02316,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02547,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 538,
+       "prompt_tokens": 485,
+       "completion_tokens": 53
+      },
+      "prompt": "planner@bf47a8cf3becc3be",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+      },
+      "first_s": 11.036,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 22.54253,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 22.57162,
+      "args": {
+       "subject": "Загрузка очень медленная",
+       "priority": "P3",
+       "service_id": "upload",
+       "description": "Пользователь обращается с жалобой на медленную загрузку."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Загрузка очень медленная",
+        "priority": "P3",
+        "service_id": "upload",
+        "description": "Пользователь обращается с жалобой на медленную загрузку."
+       },
+       "proposal": "20f50821a51a4e13a1862f470b79cafa",
+       "confirmed": false
+      },
+      "duration_s": 0.0019324590000167063
+     },
+     {
+      "at": 22.57197,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 405,
+       "prompt_tokens": 317,
+       "completion_tokens": 88
+      },
+      "prompt": "answer@bf47a8cf3becc3be",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "draft": {
+          "subject": "Загрузка очень медленная",
+          "priority": "P3",
+          "service_id": "upload",
+          "description": "Пользователь обращается с жалобой на медленную загрузку."
+         },
+         "proposal": "20f50821a51a4e13a1862f470b79cafa",
+         "confirmed": false
+        }
+       ],
+       "question": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+      },
+      "first_s": 1.63235,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 15.81236,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 24.20436,
+      "stage": "first_text"
+     },
+     {
+      "at": 38.3846,
+      "id": "20f50821a51a4e13a1862f470b79cafa",
+      "draft": {
+       "subject": "Загрузка очень медленная",
+       "priority": "P3",
+       "service_id": "upload",
+       "description": "Пользователь обращается с жалобой на медленную загрузку."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 38.39744,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "20f50821a51a4e13a1862f470b79cafa",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "20f50821a51a4e13a1862f470b79cafa",
+    "uid": "alice",
+    "dialog": "a842048e31ea448a908f875f87842d13",
+    "data": {
+     "subject": "Загрузка очень медленная",
+     "priority": "P3",
+     "service_id": "upload",
+     "description": "Пользователь обращается с жалобой на медленную загрузку."
+    },
+    "state": "pending",
+    "ticket": null
+   }
+  ],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "bf47a8cf3becc3be"
+}

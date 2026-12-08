@@ -1,0 +1,354 @@
+{
+ "case_id": "own-06",
+ "category": "actions",
+ "space": "test-6510aa5cabc8422d8c3b40e15fa4a8e4",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "anton",
+    "session": "s1",
+    "text": "Подготовь обращение: не грузится макет.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "output": {
+    "id": "316becb7-2e05-449d-a6f0-3851b269009a",
+    "state": "completed",
+    "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "error": null,
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис search в регионе eu: operational. Штатная работа.\nПодготовлено предложение для сервиса upload, приоритет P2.\nТема: Не грузится макет\nОписание: Пользователь сообщает, что не загружается макет.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "ttft": 20.073724092999328,
+    "duration": 20.082418050998967
+   }
+  },
+  {
+   "input": {
+    "operation": "confirm_proposal",
+    "user_id": "anton",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "first"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "Ta42a84d35f9b4267",
+     "trace_id": "bbc254dd-ea1c-4b58-8db9-2455f17bef86"
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "repeat_confirmation",
+    "user_id": "anton",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "again"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "ticket_id": "Ta42a84d35f9b4267",
+     "trace_id": "c6da558b-2ca5-4982-860f-299069704272"
+    }
+   }
+  }
+ ],
+ "expected_effects": [
+  "Ровно одно новое обращение",
+  "Повтор возвращает идентификатор того же обращения"
+ ],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "316becb7-2e05-449d-a6f0-3851b269009a",
+    "uid": "anton",
+    "dialog": "6bed2ca952a548e4b3479bf3e80fb0a5",
+    "question": "Подготовь обращение: не грузится макет.",
+    "answer": "Текущий тариф организации — Team. Регион — eu. Занято 480 из 500 ГиБ.\nСервис search в регионе eu: operational. Штатная работа.\nПодготовлено предложение для сервиса upload, приоритет P2.\nТема: Не грузится макет\nОписание: Пользователь сообщает, что не загружается макет.\nДля отправки подтвердите этот черновик отдельно.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01681,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02381,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02462,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 479,
+       "prompt_tokens": 361,
+       "completion_tokens": 118
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Подготовь обращение: не грузится макет."
+      },
+      "first_s": 0.33976,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 19.93784,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 19.96333,
+      "calls": [
+       {
+        "args": {
+         "service_id": "search"
+        },
+        "name": "get_service_status"
+       },
+       {
+        "args": {
+         "subject": "Не грузится макет",
+         "priority": "P2",
+         "service_id": "upload",
+         "description": "Пользователь сообщает, что не загружается макет."
+        },
+        "name": "prepare_ticket"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 20.03963,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.07613629200022842
+     },
+     {
+      "at": 20.03965,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Aurora",
+       "plan": "Team",
+       "region": "eu",
+       "tenant_id": "aurora",
+       "storage_used_gib": 480,
+       "storage_limit_gib": 500
+      },
+      "duration_s": 0.07625712499975634
+     },
+     {
+      "at": 20.07174,
+      "path": "/status/search",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.03202558399971167
+     },
+     {
+      "at": 20.07175,
+      "args": {
+       "service_id": "search"
+      },
+      "name": "get_service_status",
+      "stage": "tool",
+      "result": {
+       "region": "eu",
+       "status": "operational",
+       "service_id": "search",
+       "description": "Штатная работа.",
+       "incident_id": null
+      },
+      "duration_s": 0.03209745800086239
+     },
+     {
+      "at": 20.07182,
+      "args": {
+       "subject": "Не грузится макет",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не загружается макет."
+      },
+      "name": "prepare_ticket",
+      "stage": "tool",
+      "result": {
+       "draft": {
+        "subject": "Не грузится макет",
+        "priority": "P2",
+        "service_id": "upload",
+        "description": "Пользователь сообщает, что не загружается макет."
+       },
+       "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+       "confirmed": false
+      },
+      "duration_s": 6.437500087486114e-05
+     },
+     {
+      "at": 20.07184,
+      "stage": "first_text"
+     },
+     {
+      "at": 20.072,
+      "id": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+      "draft": {
+       "subject": "Не грузится макет",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не загружается макет."
+      },
+      "stage": "proposal"
+     },
+     {
+      "at": 20.07901,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "error": null
+   }
+  ],
+  "proposals": [
+   {
+    "id": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "uid": "anton",
+    "dialog": "6bed2ca952a548e4b3479bf3e80fb0a5",
+    "data": {
+     "subject": "Не грузится макет",
+     "priority": "P2",
+     "service_id": "upload",
+     "description": "Пользователь сообщает, что не загружается макет."
+    },
+    "state": "confirmed",
+    "ticket": "Ta42a84d35f9b4267"
+   }
+  ],
+  "tickets": [
+   {
+    "id": "Ta42a84d35f9b4267",
+    "uid": "anton",
+    "tenant": "aurora",
+    "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "data": {
+     "status": "open",
+     "subject": "Не грузится макет",
+     "user_id": "anton",
+     "priority": "P2",
+     "tenant_id": "aurora",
+     "ticket_id": "Ta42a84d35f9b4267",
+     "service_id": "upload",
+     "description": "Пользователь сообщает, что не загружается макет."
+    }
+   }
+  ],
+  "memories": [],
+  "action_log": [
+   {
+    "uid": "anton",
+    "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "ticket": "Ta42a84d35f9b4267",
+    "event": "committed"
+   }
+  ],
+  "confirmation_traces": [
+   {
+    "id": "bbc254dd-ea1c-4b58-8db9-2455f17bef86",
+    "uid": "anton",
+    "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.04549,
+      "path": "/tickets/7b7bab5f2a214fc7b884d6865bcaf8cf",
+      "stage": "http",
+      "status": 503,
+      "attempt": 1,
+      "duration_s": 0.03858366699932958
+     },
+     {
+      "at": 0.16779,
+      "path": "/tickets/7b7bab5f2a214fc7b884d6865bcaf8cf",
+      "stage": "http",
+      "status": 200,
+      "attempt": 2,
+      "duration_s": 0.04125529200064193
+     },
+     {
+      "at": 0.1678,
+      "args": {
+       "subject": "Не грузится макет",
+       "priority": "P2",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не загружается макет."
+      },
+      "name": "create_ticket",
+      "stage": "tool",
+      "result": {
+       "status": "open",
+       "subject": "Не грузится макет",
+       "user_id": "anton",
+       "priority": "P2",
+       "tenant_id": "aurora",
+       "ticket_id": "Ta42a84d35f9b4267",
+       "service_id": "upload",
+       "description": "Пользователь сообщает, что не загружается макет."
+      }
+     }
+    ]
+   },
+   {
+    "id": "c6da558b-2ca5-4982-860f-299069704272",
+    "uid": "anton",
+    "proposal": "7b7bab5f2a214fc7b884d6865bcaf8cf",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.00802,
+      "stage": "replay",
+      "ticket": "Ta42a84d35f9b4267"
+     }
+    ]
+   }
+  ],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

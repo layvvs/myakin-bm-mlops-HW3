@@ -1,0 +1,237 @@
+{
+ "case_id": "eval-01",
+ "category": "rag",
+ "space": "test-7cfbf4bdfe9848a3b10c7484dbf31369",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+    "required_tools": [],
+    "expected_sources": [
+     "upload_limits"
+    ],
+    "required_facts": [
+     "Лимит Team 1024 МиБ",
+     "1025 МиБ превышает лимит"
+    ]
+   },
+   "output": {
+    "id": "66d313bd-43ab-4984-a6e5-752af4c6679f",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Да, файл размером 1025 МиБ пройдёт на тарифе Team, так как максимальный размер файла для этого тарифа составляет 1024 МиБ, а граница включается [upload_limits v2].",
+    "ttft": 22.400137343000097,
+    "duration": 32.680223765000164
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Ссылаться на старый лимит Team 512 МиБ"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "66d313bd-43ab-4984-a6e5-752af4c6679f",
+    "uid": "alice",
+    "dialog": "21e871bae5444cf29d4af69d14a55917",
+    "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+    "answer": "Да, файл размером 1025 МиБ пройдёт на тарифе Team, так как максимальный размер файла для этого тарифа составляет 1024 МиБ, а граница включается [upload_limits v2].",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.02101,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02709,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02779,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 593,
+       "prompt_tokens": 563,
+       "completion_tokens": 30
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Пройдёт ли один файл 1025 МиБ на Team?"
+      },
+      "first_s": 9.29627,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 18.52674,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.58925,
+      "index": "concept-subwords-v1",
+      "query": "файл 1025 МиБ Team размер ограничение",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 1.0110490507682617,
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "upload_limits"
+       },
+       {
+        "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3700779271800481,
+        "title": "Квота организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "storage_quota"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.15765770350060765,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.12064677809845807,
+        "title": "Единый вход",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "sso"
+       }
+      ]
+     },
+     {
+      "at": 18.58927,
+      "args": {
+       "query": "файл 1025 МиБ Team размер ограничение"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "upload_limits",
+        "storage_quota",
+        "version_history",
+        "sso"
+       ]
+      },
+      "duration_s": 0.03420549999987088
+     },
+     {
+      "at": 18.58937,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 774,
+       "prompt_tokens": 716,
+       "completion_tokens": 58
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+         "source": "upload_limits v2"
+        },
+        {
+         "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+         "source": "storage_quota v1"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "source": "version_history v1"
+        },
+        {
+         "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+         "source": "sso v1"
+        }
+       ],
+       "question": "Пройдёт ли один файл 1025 МиБ на Team?"
+      },
+      "first_s": 3.77425,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 14.03981,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 22.36366,
+      "stage": "first_text"
+     },
+     {
+      "at": 32.64202,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

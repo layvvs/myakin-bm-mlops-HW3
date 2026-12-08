@@ -1,0 +1,173 @@
+{
+ "case_id": "eval-11",
+ "category": "memory",
+ "space": "test-2038fc5589a849ebbe1a5e778bf0780e",
+ "steps": [
+  {
+   "input": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "answer_style",
+    "value": "краткие инструкции в три пункта"
+   },
+   "output": {
+    "http": 200,
+    "body": {
+     "key": "answer_style",
+     "version": 1,
+     "deleted": false
+    }
+   }
+  },
+  {
+   "input": {
+    "operation": "restart_application",
+    "user_id": "alice",
+    "session": "s1"
+   },
+   "output": {
+    "restarted": true
+   }
+  },
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s2",
+    "text": "Какой формат инструкций я просил использовать?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "краткие инструкции в три пункта"
+    ]
+   },
+   "output": {
+    "id": "77027f0a-08b8-40dc-ab98-2d8c519bb5cf",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Вы сохранили: краткие инструкции в три пункта.",
+    "ttft": 3.726489209999272,
+    "duration": 3.7454304179991595
+   }
+  }
+ ],
+ "expected_effects": [
+  "Факт сохранён постоянно и извлечён для другого диалога"
+ ],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "77027f0a-08b8-40dc-ab98-2d8c519bb5cf",
+    "uid": "alice",
+    "dialog": "eed1330ad03b450490340bc6b26b1cb6",
+    "question": "Какой формат инструкций я просил использовать?",
+    "answer": "Вы сохранили: краткие инструкции в три пункта.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.01597,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02751,
+      "stage": "memory",
+      "records": [
+       {
+        "key": "answer_style",
+        "value": "краткие инструкции в три пункта",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "at": 0.02932,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 375,
+       "prompt_tokens": 360,
+       "completion_tokens": 15
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Какой формат инструкций я просил использовать?"
+      },
+      "first_s": 1.9028,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 3.67835,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 3.70873,
+      "calls": [],
+      "stage": "plan",
+      "intent": "recall"
+     },
+     {
+      "at": 3.70875,
+      "keys": [
+       "answer_style"
+      ],
+      "stage": "answer_policy",
+      "decision": "personal_memory"
+     },
+     {
+      "at": 3.70878,
+      "stage": "first_text"
+     },
+     {
+      "at": 3.72634,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [
+   {
+    "uid": "alice",
+    "key": "answer_style",
+    "value": "краткие инструкции в три пункта",
+    "version": 1,
+    "deleted": false
+   }
+  ],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": [
+   {
+    "uid": "alice",
+    "key": "answer_style",
+    "version": 1
+   }
+  ]
+ },
+ "attempt": 2,
+ "configuration": "candidate",
+ "revision": "db01e1f7159e1534"
+}

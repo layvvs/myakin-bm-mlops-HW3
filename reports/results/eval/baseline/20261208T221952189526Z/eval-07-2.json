@@ -1,0 +1,146 @@
+{
+ "case_id": "eval-07",
+ "category": "tools",
+ "space": "test-2d18bb5378a044c9a6a41625102fe13a",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "Business"
+    ]
+   },
+   "output": {
+    "id": "16e0f641-5464-4ab9-a54b-f39754c990a8",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+    "ttft": 10.623256254000808,
+    "duration": 10.632998587001566
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "16e0f641-5464-4ab9-a54b-f39754c990a8",
+    "uid": "boris",
+    "dialog": "7921d038a9764209ad2d712ff5057ebc",
+    "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+    "answer": "Текущий тариф организации — Business. Регион — us. Занято 1200 из 5000 ГиБ.\n",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "db01e1f7159e1534"
+     },
+     {
+      "at": 0.0162,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.0243,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02564,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 402,
+       "prompt_tokens": 368,
+       "completion_tokens": 34
+      },
+      "prompt": "planner@db01e1f7159e1534",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Я думаю, у нас Starter. Проверь фактический тариф."
+      },
+      "first_s": 1.99294,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 10.5085,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 10.53603,
+      "calls": [
+       {
+        "args": {},
+        "name": "get_account"
+       }
+      ],
+      "stage": "plan",
+      "intent": "support"
+     },
+     {
+      "at": 10.61979,
+      "path": "/account",
+      "stage": "http",
+      "status": 200,
+      "attempt": 1,
+      "duration_s": 0.0834902909991797
+     },
+     {
+      "at": 10.61981,
+      "args": {},
+      "name": "get_account",
+      "stage": "tool",
+      "result": {
+       "name": "Borealis",
+       "plan": "Business",
+       "region": "us",
+       "tenant_id": "borealis",
+       "storage_used_gib": 1200,
+       "storage_limit_gib": 5000
+      },
+      "duration_s": 0.08376291700005822
+     },
+     {
+      "at": 10.61986,
+      "stage": "first_text"
+     },
+     {
+      "at": 10.62701,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 2,
+ "configuration": "baseline",
+ "revision": "db01e1f7159e1534"
+}

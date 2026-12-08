@@ -1,0 +1,121 @@
+{
+ "provider": "controlled HTTP double",
+ "request": {
+  "id": "ac95eab8-3be9-46e8-ba30-3363aa47a8d9",
+  "state": "completed",
+  "proposal": null,
+  "error": null,
+  "answer": "[[], []]",
+  "ttft": 0.2139835000016319,
+  "duration": 0.22151812500123924
+ },
+ "trace": [
+  {
+   "at": 0.0,
+   "model": "nimbus-test-double",
+   "stage": "request",
+   "config": "candidate",
+   "revision": "db01e1f7159e1534"
+  },
+  {
+   "at": 0.01352,
+   "stage": "history",
+   "turns": 0
+  },
+  {
+   "at": 0.01948,
+   "stage": "memory",
+   "records": []
+  },
+  {
+   "at": 0.02004,
+   "cost": null,
+   "seed": 42,
+   "error": 429,
+   "model": "nimbus-test-double",
+   "phase": "planner",
+   "stage": "llm",
+   "usage": {},
+   "prompt": "planner@db01e1f7159e1534",
+   "status": "error",
+   "attempt": 1,
+   "context": {
+    "memory": [],
+    "history": [],
+    "question": "429 95bde3de5ebc4996a014a64daa0e3c39"
+   },
+   "first_s": null,
+   "cost_note": "no configured tariff or provider usage",
+   "duration_s": 0.14416,
+   "max_tokens": 180,
+   "temperature": 0.1
+  },
+  {
+   "at": 0.16426,
+   "cost": null,
+   "seed": 42,
+   "model": "nimbus-test-double",
+   "phase": "planner",
+   "stage": "llm",
+   "usage": {
+    "prompt_tokens": 25,
+    "completion_tokens": 6
+   },
+   "prompt": "planner@db01e1f7159e1534",
+   "status": "ok",
+   "attempt": 2,
+   "context": {
+    "memory": [],
+    "history": [],
+    "question": "429 95bde3de5ebc4996a014a64daa0e3c39"
+   },
+   "first_s": 0.02859,
+   "cost_note": "no configured tariff or provider usage",
+   "duration_s": 0.02885,
+   "max_tokens": 180,
+   "temperature": 0.1
+  },
+  {
+   "at": 0.19315,
+   "calls": [],
+   "stage": "plan",
+   "intent": "support"
+  },
+  {
+   "at": 0.19319,
+   "cost": null,
+   "seed": 42,
+   "model": "nimbus-test-double",
+   "phase": "answer",
+   "stage": "llm",
+   "usage": {
+    "prompt_tokens": 25,
+    "completion_tokens": 6
+   },
+   "prompt": "answer@db01e1f7159e1534",
+   "status": "ok",
+   "attempt": 1,
+   "context": {
+    "intent": "support",
+    "memory": [],
+    "history": [],
+    "evidence": [],
+    "question": "429 95bde3de5ebc4996a014a64daa0e3c39"
+   },
+   "first_s": 0.01959,
+   "cost_note": "no configured tariff or provider usage",
+   "duration_s": 0.01989,
+   "max_tokens": 180,
+   "temperature": 0.1
+  },
+  {
+   "at": 0.21277,
+   "stage": "first_text"
+  },
+  {
+   "at": 0.21927,
+   "stage": "persist",
+   "state": "completed"
+  }
+ ]
+}

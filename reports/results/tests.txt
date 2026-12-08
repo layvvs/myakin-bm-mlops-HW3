@@ -1,0 +1,25 @@
+test_all_imported_notes_reach_filter (tests.test_contracts.Contracts.test_all_imported_notes_reach_filter) ... ok
+test_apply_only_a_named_policy_and_an_explicit_operand (tests.test_contracts.Contracts.test_apply_only_a_named_policy_and_an_explicit_operand) ... ok
+test_bounded_context_preserves_question (tests.test_contracts.Contracts.test_bounded_context_preserves_question) ... ok
+test_confirm_retry_acl_and_seed (tests.test_contracts.Contracts.test_confirm_retry_acl_and_seed) ... ok
+test_dialog_idempotency_and_parallelism (tests.test_contracts.Contracts.test_dialog_idempotency_and_parallelism) ... ok
+test_domain_requires_trusted_confirmation (tests.test_contracts.Contracts.test_domain_requires_trusted_confirmation) ... ok
+test_explicit_draft_service_and_revision (tests.test_contracts.Contracts.test_explicit_draft_service_and_revision) ... ok
+test_http_and_vector_failures (tests.test_contracts.Contracts.test_http_and_vector_failures) ... ok
+test_index_update_scope_and_quarantine (tests.test_contracts.Contracts.test_index_update_scope_and_quarantine) ... ok
+test_live_account_tracks_changed_domain_data (tests.test_contracts.Contracts.test_live_account_tracks_changed_domain_data) ... ok
+test_memory_restart_deletion_and_rebuild (tests.test_contracts.Contracts.test_memory_restart_deletion_and_rebuild) ... ok
+test_model_retries_and_partial (tests.test_contracts.Contracts.test_model_retries_and_partial) ... ok
+test_revised_draft (tests.test_contracts.Contracts.test_revised_draft) ... ok
+test_stream_disconnect (tests.test_contracts.Contracts.test_stream_disconnect) ... ok
+test_ticket_acl (tests.test_contracts.Contracts.test_ticket_acl) ... ok
+test_tool_validation_and_limits (tests.test_contracts.Contracts.test_tool_validation_and_limits) ... ok
+test_contradictions_override_matching_words (tests.test_scoring.Grading.test_contradictions_override_matching_words) ... ok
+test_correct_citation_cannot_rescue_wrong_conclusion (tests.test_scoring.Grading.test_correct_citation_cannot_rescue_wrong_conclusion) ... ok
+test_negated_tier_is_not_a_correct_answer (tests.test_scoring.Grading.test_negated_tier_is_not_a_correct_answer) ... ok
+test_ticket_with_wrong_service_fails_even_with_confirmation (tests.test_scoring.Grading.test_ticket_with_wrong_service_fails_even_with_confirmation) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 6.652s
+
+OK

@@ -1,0 +1,122 @@
+{
+ "baseline": {
+  "counts": {
+   "requests": 78,
+   "completed": 78,
+   "llm_calls": 116,
+   "completion_tokens": 5037,
+   "prompt_tokens": 46306,
+   "llm_error": 0,
+   "llm_retry": 0,
+   "usage_reported": 116,
+   "http_write_retries": 6
+  },
+  "latencies": {
+   "llm_first_s": {
+    "n": 116,
+    "p50": 1.866,
+    "p95": 4.1646
+   },
+   "llm_s": {
+    "n": 116,
+    "p50": 7.8607,
+    "p95": 21.6619
+   },
+   "search_knowledge_s": {
+    "n": 32,
+    "p50": 0.031,
+    "p95": 0.0418
+   },
+   "server_first_text_s": {
+    "n": 78,
+    "p50": 11.7142,
+    "p95": 27.499
+   },
+   "server_end_s": {
+    "n": 78,
+    "p50": 12.45,
+    "p95": 38.3503
+   },
+   "get_account_s": {
+    "n": 14,
+    "p50": 0.068,
+    "p95": 0.095
+   },
+   "get_service_status_s": {
+    "n": 6,
+    "p50": 0.0337,
+    "p95": 0.0372
+   },
+   "get_ticket_s": {
+    "n": 8,
+    "p50": 0.0637,
+    "p95": 0.075
+   },
+   "prepare_ticket_s": {
+    "n": 18,
+    "p50": 0.0002,
+    "p95": 0.0007
+   }
+  }
+ },
+ "candidate": {
+  "counts": {
+   "requests": 78,
+   "completed": 78,
+   "llm_calls": 102,
+   "completion_tokens": 4337,
+   "prompt_tokens": 41258,
+   "llm_error": 0,
+   "llm_retry": 0,
+   "usage_reported": 102,
+   "http_write_retries": 6
+  },
+  "latencies": {
+   "llm_first_s": {
+    "n": 102,
+    "p50": 1.3829,
+    "p95": 3.2945
+   },
+   "llm_s": {
+    "n": 102,
+    "p50": 7.3182,
+    "p95": 22.7858
+   },
+   "search_knowledge_s": {
+    "n": 32,
+    "p50": 0.0338,
+    "p95": 0.0507
+   },
+   "server_first_text_s": {
+    "n": 78,
+    "p50": 12.6055,
+    "p95": 27.1304
+   },
+   "server_end_s": {
+    "n": 78,
+    "p50": 12.7676,
+    "p95": 27.3356
+   },
+   "get_account_s": {
+    "n": 14,
+    "p50": 0.074,
+    "p95": 0.0943
+   },
+   "get_service_status_s": {
+    "n": 6,
+    "p50": 0.0404,
+    "p95": 0.0683
+   },
+   "get_ticket_s": {
+    "n": 8,
+    "p50": 0.0581,
+    "p95": 0.0806
+   },
+   "prepare_ticket_s": {
+    "n": 18,
+    "p50": 0.0003,
+    "p95": 0.0007
+   }
+  }
+ }
+}

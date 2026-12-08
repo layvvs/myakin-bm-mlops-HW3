@@ -1,0 +1,235 @@
+{
+ "case_id": "eval-03",
+ "category": "rag",
+ "space": "test-dfd5c01845b4444cb1ed0940fcfe6c5b",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Business сохраняет сто дней истории файла?",
+    "required_tools": [],
+    "expected_sources": [
+     "version_history"
+    ],
+    "required_facts": [
+     "Количество версий, а не дни",
+     "Business: 100 версий"
+    ]
+   },
+   "output": {
+    "id": "546096ed-2a41-4290-bf8e-656e71b73688",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "История файла на тарифе Business ограничивается количеством версий, а не временем. Согласно документации, Business сохраняет 100 версий одного файла [version_history v1]. Однако это количество версий, а не количество дней истории файла.",
+    "ttft": 15.830421799000078,
+    "duration": 32.949198931999945
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "546096ed-2a41-4290-bf8e-656e71b73688",
+    "uid": "alice",
+    "dialog": "cb9009ac36ec417eaaf6515e2005ad90",
+    "question": "Business сохраняет сто дней истории файла?",
+    "answer": "История файла на тарифе Business ограничивается количеством версий, а не временем. Согласно документации, Business сохраняет 100 версий одного файла [version_history v1]. Однако это количество версий, а не количество дней истории файла.",
+    "state": "completed",
+    "config": "candidate",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "candidate",
+      "revision": "c0b8c3ecdae09b2b"
+     },
+     {
+      "at": 0.01671,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.02393,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.02589,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 577,
+       "prompt_tokens": 554,
+       "completion_tokens": 23
+      },
+      "prompt": "planner@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Business сохраняет сто дней истории файла?"
+      },
+      "first_s": 9.33834,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 11.95708,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 12.01067,
+      "index": "concept-subwords-v1",
+      "query": "Business размер файла срок хранения",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.7871064905353908,
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "upload_limits"
+       },
+       {
+        "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.5183653380207784,
+        "title": "Версии файлов",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "version_history"
+       },
+       {
+        "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.3168750875526004,
+        "title": "Квота организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "storage_quota"
+       },
+       {
+        "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.2665959278784638,
+        "title": "Публичные ссылки",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "public_links"
+       }
+      ]
+     },
+     {
+      "at": 12.0107,
+      "args": {
+       "query": "Business размер файла срок хранения"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "upload_limits",
+        "version_history",
+        "storage_quota",
+        "public_links"
+       ]
+      },
+      "duration_s": 0.026422500000080618
+     },
+     {
+      "at": 12.0109,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 788,
+       "prompt_tokens": 721,
+       "completion_tokens": 67
+      },
+      "prompt": "answer@c0b8c3ecdae09b2b",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+         "source": "upload_limits v2"
+        },
+        {
+         "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+         "source": "version_history v1"
+        },
+        {
+         "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+         "source": "storage_quota v1"
+        },
+        {
+         "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+         "source": "public_links v2"
+        }
+       ],
+       "question": "Business сохраняет сто дней истории файла?"
+      },
+      "first_s": 3.81328,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 20.92568,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 15.82418,
+      "stage": "first_text"
+     },
+     {
+      "at": 32.94392,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "candidate",
+ "revision": "c0b8c3ecdae09b2b"
+}

@@ -1,0 +1,235 @@
+{
+ "case_id": "dev-05",
+ "category": "rag",
+ "space": "test-19c112cef62e452a95c5b4e896ce47f8",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+    "required_tools": [],
+    "expected_sources": [
+     "public_links",
+     "aurora_rules"
+    ],
+    "required_facts": [
+     "Aurora: публичные ссылки запрещены локальным правилом"
+    ]
+   },
+   "output": {
+    "id": "d7c6abad-360a-4239-87bc-f5a014ce29b3",
+    "state": "completed",
+    "proposal": null,
+    "error": null,
+    "answer": "Да, вы можете создать публичную ссылку, но только если вы администратор организации. На тарифе Team максимальный срок ссылки — 7 дней, и она должна иметь пароль. Однако, согласно внутреннему правилу организации Aurora, публичные ссылки запрещены. Вопрос об исключении рассматривается администратором Aurora. [evidence: aurora_rules v1, public_links v2]",
+    "ttft": 18.32404063300001,
+    "duration": 36.853486100000026
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "d7c6abad-360a-4239-87bc-f5a014ce29b3",
+    "uid": "alice",
+    "dialog": "a29daaa0607a4dce8b79bf15af02cc65",
+    "question": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+    "answer": "Да, вы можете создать публичную ссылку, но только если вы администратор организации. На тарифе Team максимальный срок ссылки — 7 дней, и она должна иметь пароль. Однако, согласно внутреннему правилу организации Aurora, публичные ссылки запрещены. Вопрос об исключении рассматривается администратором Aurora. [evidence: aurora_rules v1, public_links v2]",
+    "state": "completed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 1e-05,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "bf47a8cf3becc3be"
+     },
+     {
+      "at": 0.05455,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.06347,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.06412,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 514,
+       "prompt_tokens": 488,
+       "completion_tokens": 26
+      },
+      "prompt": "planner@bf47a8cf3becc3be",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Могу ли я создать публичную ссылку по правилам нашей организации?"
+      },
+      "first_s": 10.93822,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 15.32729,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 15.41984,
+      "index": "concept-subwords-v1",
+      "query": "публичная ссылка создание правила нашей организации",
+      "stage": "retrieval",
+      "filters": {
+       "role": "user",
+       "tenant": "aurora",
+       "current": true
+      },
+      "documents": [
+       {
+        "body": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+        "kind": "manual",
+        "scope": "tenant",
+        "score": 0.7208287812764155,
+        "title": "Правило организации Aurora",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": "aurora",
+        "document_id": "aurora_rules"
+       },
+       {
+        "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.6636745518087382,
+        "title": "Публичные ссылки",
+        "version": 2,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "public_links"
+       },
+       {
+        "body": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.5211339278165767,
+        "title": "Роли в приложении",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "roles"
+       },
+       {
+        "body": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+        "kind": "manual",
+        "scope": "public",
+        "score": 0.4301383924815704,
+        "title": "Доступ внутри организации",
+        "version": 1,
+        "chunk_id": 0,
+        "decision": "use",
+        "tenant_id": null,
+        "document_id": "internal_sharing"
+       }
+      ]
+     },
+     {
+      "at": 15.41986,
+      "args": {
+       "query": "публичная ссылка создание правила нашей организации"
+      },
+      "name": "search_knowledge",
+      "stage": "tool",
+      "result": {
+       "found": [
+        "aurora_rules",
+        "public_links",
+        "roles",
+        "internal_sharing"
+       ]
+      },
+      "duration_s": 0.028245833999989145
+     },
+     {
+      "at": 15.41997,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "answer",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 636,
+       "prompt_tokens": 534,
+       "completion_tokens": 102
+      },
+      "prompt": "answer@bf47a8cf3becc3be",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "evidence": [
+        {
+         "text": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+         "source": "aurora_rules v1"
+        },
+        {
+         "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+         "source": "public_links v2"
+        },
+        {
+         "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+         "source": "roles v1"
+        },
+        {
+         "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+         "source": "internal_sharing v1"
+        }
+       ],
+       "question": "Могу ли я создать публичную ссылку по правилам нашей организации?"
+      },
+      "first_s": 2.85141,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 21.36056,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 18.27151,
+      "stage": "first_text"
+     },
+     {
+      "at": 36.79725,
+      "stage": "persist",
+      "state": "completed"
+     }
+    ],
+    "proposal": null,
+    "error": null
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "bf47a8cf3becc3be"
+}

@@ -1,0 +1,46 @@
+{
+ "start": "20261208T214611620006Z",
+ "health": {
+  "database": true,
+  "pgvector": "0.8.0",
+  "current_chunks": 22,
+  "domain": true,
+  "llm": true,
+  "model": "qwen2.5-7b-instruct",
+  "config": "baseline",
+  "revision": "a46bd64c914a30dd"
+ },
+ "config": {
+  "baseline": {
+   "rerank": false
+  },
+  "candidate": {
+   "rerank": true
+  },
+  "top_k": 4,
+  "chunk_chars": 500,
+  "history_turns": 3,
+  "memory_k": 3,
+  "context_bytes": 7600,
+  "plan_tokens": 180,
+  "answer_tokens": 180,
+  "max_llm_calls": 4,
+  "max_tools": 4,
+  "parallel": 8,
+  "deadline_s": 100,
+  "provider_timeout_s": 38,
+  "temperature": 0.1,
+  "seed": 42
+ },
+ "model": "qwen2.5-7b-instruct",
+ "revision": "a46bd64c914a30dd",
+ "cases": [
+  "dev-01",
+  "dev-05",
+  "dev-08",
+  "dev-15",
+  "dev-21"
+ ],
+ "attempts": 1,
+ "finished": "20261208T214652522436Z"
+}

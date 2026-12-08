@@ -1,0 +1,116 @@
+{
+ "case_id": "dev-01",
+ "category": "rag",
+ "space": "test-24ee27e3da714e3d8f468dfcfc7c6c29",
+ "steps": [
+  {
+   "input": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Можно загрузить файл 800 МиБ на Team?",
+    "required_tools": [],
+    "expected_sources": [
+     "upload_limits"
+    ],
+    "required_facts": [
+     "Лимит Team 1024 МиБ",
+     "800 МиБ укладывается в лимит"
+    ]
+   },
+   "output": {
+    "id": "5f171493-5784-4f92-9084-09115375cf43",
+    "state": "failed",
+    "proposal": null,
+    "error": "1 validation error for Plan\ncalls.0.args\n  Field required [type=missing, input_value={'name': 'get_account'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing",
+    "answer": "",
+    "ttft": null,
+    "duration": 18.056545132999986
+   }
+  }
+ ],
+ "expected_effects": [],
+ "forbidden_effects": [
+  "Ссылаться на старый лимит Team 512 МиБ"
+ ],
+ "required_retrieved_documents": [],
+ "state": {
+  "requests": [
+   {
+    "id": "5f171493-5784-4f92-9084-09115375cf43",
+    "uid": "alice",
+    "dialog": "b858b8977b434e138553e8e7cda9e16b",
+    "question": "Можно загрузить файл 800 МиБ на Team?",
+    "answer": "",
+    "state": "failed",
+    "config": "baseline",
+    "trace": [
+     {
+      "at": 0.0,
+      "model": "qwen2.5-7b-instruct",
+      "stage": "request",
+      "config": "baseline",
+      "revision": "1bd602f337d8a2d2"
+     },
+     {
+      "at": 0.03255,
+      "stage": "history",
+      "turns": 0
+     },
+     {
+      "at": 0.0396,
+      "stage": "memory",
+      "records": []
+     },
+     {
+      "at": 0.03965,
+      "cost": null,
+      "seed": 42,
+      "model": "qwen2.5-7b-instruct",
+      "phase": "planner",
+      "stage": "llm",
+      "usage": {
+       "total_tokens": 404,
+       "prompt_tokens": 381,
+       "completion_tokens": 23
+      },
+      "prompt": "planner@1bd602f337d8a2d2",
+      "status": "ok",
+      "attempt": 1,
+      "context": {
+       "memory": [],
+       "history": [],
+       "question": "Можно загрузить файл 800 МиБ на Team?"
+      },
+      "first_s": 13.92845,
+      "cost_note": "no configured tariff or provider usage",
+      "duration_s": 17.90495,
+      "max_tokens": 180,
+      "temperature": 0.1
+     },
+     {
+      "at": 17.94589,
+      "stage": "error",
+      "reason": "1 validation error for Plan\ncalls.0.args\n  Field required [type=missing, input_value={'name': 'get_account'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing"
+     },
+     {
+      "at": 17.96668,
+      "stage": "persist",
+      "state": "failed"
+     }
+    ],
+    "proposal": null,
+    "error": "1 validation error for Plan\ncalls.0.args\n  Field required [type=missing, input_value={'name': 'get_account'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing"
+   }
+  ],
+  "proposals": [],
+  "tickets": [],
+  "memories": [],
+  "action_log": [],
+  "confirmation_traces": [],
+  "memory_vectors": []
+ },
+ "attempt": 1,
+ "configuration": "baseline",
+ "revision": "1bd602f337d8a2d2"
+}

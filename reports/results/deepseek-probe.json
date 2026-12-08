@@ -1,0 +1,25 @@
+{
+  "purpose": "Single diagnostic on a fictional SSO question, outside the quality and load experiment",
+  "model": "deepseek-v4-pro",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Отвечай кратко по-русски. Учти только применимые к вопросу правила и укажи использованные идентификаторы."
+    },
+    {
+      "role": "user",
+      "content": "Учебный пример. По API текущий тариф Business. Память пользователя: предположение о Team. Документ sso v1: SAML SSO доступен только на Business. Документ links v1: организация запрещает публичные ссылки. Вопрос: доступен ли организации SAML SSO?"
+    }
+  ],
+  "answer": "Да.",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 2,
+    "total_tokens": 107,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  }
+}
